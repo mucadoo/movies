@@ -1,0 +1,2 @@
+sequelize model:create --name movie --attributes name:string,year:integer,running_time:integer,poster_link:string,release_date:date,summary_text:string,storyline:string,country:string,language:string
+
