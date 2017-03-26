@@ -2,26 +2,22 @@ var epilogue = require('epilogue'),
     http = require('http');
 
 // Define your models
-var model = require('./server/models/index');
+var model = require('./models/index');
 var database = model.sequelize;
 
 // Initialize server
-var server, app;
-if (process.env.USE_RESTIFY) {
-    var restify = require('restify');
+var express = require('express'),
+    bodyParser = require('body-parser');
 
-    app = server = restify.createServer()
-    app.use(restify.queryParser());
-    app.use(restify.bodyParser());
-} else {
-    var express = require('express'),
-        bodyParser = require('body-parser');
-
-    var app = express();
-    app.use(bodyParser.json());
-    app.use(bodyParser.urlencoded({extended: false}));
-    server = http.createServer(app);
-}
+var app = express();
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: false}));
+app.use(function (req, res, next) {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+    next();
+});
+var server = http.createServer(app);
 
 // Initialize epilogue
 epilogue.initialize({
