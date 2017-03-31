@@ -1,6 +1,7 @@
 var RESTFUL_HOST = "http://localhost:3000/";
 
 var MovieViewModel = function (data) {
+    var self = this;
     this.name = ko.observable(data.name);
 };
 
@@ -8,14 +9,15 @@ var MovieListViewModel = function () {
     var self = this;
     var restPath = "movies";
     var childView = "MovieViewModel";
+    this.title = ko.observable();
     this.movies = ko.observableArray();
-    $.getJSON(RESTFUL_HOST + restPath).done(function (items) {
-        self.movies(jsonToArray(items, childView));
-    });
-    self.replaceIt = function () {
+    self.updateMovieList = function () {
         $.getJSON(RESTFUL_HOST + restPath).done(function (items) {
             self.movies(jsonToArray(items, childView));
         });
+    }
+    self.showMovie = function(movie) {
+        self.title(movie.name());
     }
 };
 
@@ -28,9 +30,7 @@ function jsonToArray(items, view) {
 }
 
 $(function () {
-    var viewModel = new MovieListViewModel();
-    ko.applyBindings(viewModel);
-    $(".btn").click(function () {
-        viewModel.replaceIt();
-    });
+    var movieListVM = new MovieListViewModel();
+    ko.applyBindings(movieListVM);
+    //viewModel.update();
 });

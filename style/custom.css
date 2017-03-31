@@ -1,0 +1,11 @@
+body{
+    padding-top: 20px;
+}
+
+img.text-surrounded {
+    margin: 0 10px 0 0;
+}
+
+.movie-list {
+    cursor: pointer;
+}
