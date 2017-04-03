@@ -9,3 +9,8 @@ img.text-surrounded {
 .movie-list {
     cursor: pointer;
 }
+
+.movie-list > .img-thumbnail{
+	width: 25%;
+	padding-right: 4px !important;
+}

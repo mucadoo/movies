@@ -7,7 +7,6 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <title>Movies</title>
-    <!-- Bootstrap Core CSS -->
     <link href="style/bootstrap.min.css" rel="stylesheet">
     <link href="style/custom.css" rel="stylesheet">
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -61,9 +60,7 @@
                         </div>
                         <div class="media" data-bind="foreach: movies">
                             <div data-bind="click: $parent.showMovie" class="media movie-list">
-                                <a class="pull-left" href="#">
-                                    <img class="media-object" src="http://placehold.it/64x64" alt="">
-                                </a>
+                                <img class="media-object img-thumbnail pull-left text-surrounded" data-bind="attr: { src: poster_link() }" alt="">
                                 <div class="media-body">
                                     <h4 class="media-heading" data-bind="text: name"></h4>
                                 </div>
@@ -81,7 +78,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="input-group">
-                                    <button type="button" class="btn btn-default">
+                                    <button data-bind='click: addStaff' type="button" class="btn btn-default">
                                         <span class="glyphicon glyphicon-plus"></span>
                                     </button>
                                 </div>
@@ -89,9 +86,7 @@
                         </div>
                         <div class="media" data-bind="foreach: staffs">
                             <div data-bind="click: $parent.showStaff" class="media movie-list">
-                                <a class="pull-left" href="#">
-                                    <img class="media-object" src="http://placehold.it/64x64" alt="">
-                                </a>
+                                <img class="media-object img-thumbnail pull-left text-surrounded" data-bind="attr: { src: poster_link() }" alt="">
                                 <div class="media-body">
                                     <h4 class="media-heading" data-bind="text: name"></h4>
                                 </div>
@@ -101,51 +96,124 @@
                 </div>
             </div>
         </div>
-        <div id="showMovie" class="col-lg-8 mainContent" data-bind="with: movie">
-            <div class="row">
-                <div class="col-md-9">
-                    <h2 data-bind="text: name"></h2>
-                </div>
-                <div class="col-md-3">
-                    <div class="btn-group pull-right">
-                        <button type="button" class="btn btn-default btn-lg" data-bind="click: $parent.editMovie">
-                            <span class="glyphicon glyphicon-edit"></span>
-                        </button>
-                        <button type="button" class="btn btn-default btn-lg">
-                            <span class="glyphicon glyphicon-trash"></span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <img class="img-responsive pull-left text-surrounded" src="http://placehold.it/182x268" alt="">
-            <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
-                error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni recusandae
-                laborum minus inventore?
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos iste
-                ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
-                voluptatibus.
-            </p>
-            <div>
-                <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
-                    <li role="presentation" class="nav-tab active"><a
-                            data-bind="attr: { href: '#' + name(), 'aria-controls': name }, text: name" role="tab"
-                            data-toggle="tab"></a></li>
-                </ul>
-                <!-- Tab panes -->
-                <div class="tab-content" data-bind="foreach: filmographyTypes">
-                    <div role="tabpanel" class="tab-pane active" data-bind="attr: { id: name }, foreach: staffs">
-                        <p data-bind="text: name"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="CUMovie" class="col-lg-8 mainContent" data-bind="with: CUMovie">
+			<div id="showMovie" class="col-lg-8 mainContent" data-bind="with: movie">
+				<div class="well">
+					<div class="row">
+						<div class="col-md-9">
+							<h2 data-bind="text: name"></h2>
+						</div>
+						<div class="col-md-3">
+							<div class="btn-group pull-right">
+								<button type="button" class="btn btn-default btn-lg" data-bind="click: $parent.editMovie">
+									<span class="glyphicon glyphicon-edit"></span>
+								</button>
+								<button type="button" class="btn btn-default btn-lg">
+									<span class="glyphicon glyphicon-trash"></span>
+								</button>
+							</div>
+						</div>
+					</div>
+					<hr>
+					<img class="img-responsive img-thumbnail pull-left text-surrounded" data-bind="attr: { src: poster_link() }" alt="">
+					<p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
+						error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni recusandae
+						laborum minus inventore?
+					</p>
+					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos iste
+						ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
+						voluptatibus.
+					</p>
+					<div>
+						<!-- Nav tabs -->
+						<ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
+							<li role="presentation" class="nav-tab active"><a
+									data-bind="attr: { href: '#' + name(), 'aria-controls': name }, text: name" role="tab"
+									data-toggle="tab"></a></li>
+						</ul>
+						<!-- Tab panes -->
+						<div class="tab-content" data-bind="foreach: filmographyTypes">
+							<div role="tabpanel" class="tab-pane active" data-bind="attr: { id: name }, foreach: staffs">
+								<p data-bind="text: name"></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="CUMovie" class="col-lg-8 mainContent" data-bind="with: CUMovie">
+				<h2 data-bind="text: headerText"></h2>
+				<hr>
+				<form data-bind="submit: function() { $('#confirm-submit').modal('show'); }">
+					<div class="form-group">
+						<label for="name">Name</label>
+						<input type="text" class="form-control" id="name" placeholder="Name" name="name"
+							   data-bind="textInput: name">
+					</div>
+					<button class="btn btn-default" data-bind="text: btnText"></button>
+					<div class="modal fade" id="confirm-submit" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog">
+							<div class="modal-content">
+								<div class="modal-header">
+									Confirm Submit
+								</div>
+								<div class="modal-body">
+									Are you sure you want to submit the following details?
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+									<a href="#" id="submit" class="btn btn-success success" data-bind="submit: btnText == 'Create' ? function(data, event) { $parent.createMovie($data, event) } : function(data, event) { $parent.updateMovie($data, event) }">Submit</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div id="showStaff" class="col-lg-8 mainContent" data-bind="with: staff">
+			<div class="well">
+				<div class="row">
+					<div class="col-md-9">
+						<h2 data-bind="text: name"></h2>
+					</div>
+					<div class="col-md-3">
+						<div class="btn-group pull-right">
+							<button type="button" class="btn btn-default btn-lg" data-bind="click: $parent.editStaff">
+								<span class="glyphicon glyphicon-edit"></span>
+							</button>
+							<button type="button" class="btn btn-default btn-lg">
+								<span class="glyphicon glyphicon-trash"></span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<hr>
+				<img class="img-responsive img-thumbnail pull-left text-surrounded" data-bind="attr: { src: poster_link() }" alt="">
+				<p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
+					error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni recusandae
+					laborum minus inventore?
+				</p>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos iste
+					ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
+					voluptatibus.
+				</p>
+				<div>
+					<!-- Nav tabs -->
+					<ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
+						<li role="presentation" class="nav-tab active"><a
+								data-bind="attr: { href: '#' + name(), 'aria-controls': name }, text: name" role="tab"
+								data-toggle="tab"></a></li>
+					</ul>
+					<!-- Tab panes -->
+					<div class="tab-content" data-bind="foreach: filmographyTypes">
+						<div role="tabpanel" class="tab-pane active" data-bind="attr: { id: name }, foreach: movies">
+							<p data-bind="text: name"></p>
+						</div>
+					</div>
+				</div>
+			</div>
+			</div>
+			<div id="CUStaff" class="col-lg-8 mainContent" data-bind="with: CUStaff">
             <h2 data-bind="text: headerText"></h2>
             <hr>
-            <form data-bind="submit: btnText == 'Create' ? function(data, event) { $parent.createMovie($data, event) } : function(data, event) { $parent.updateMovie($data, event) }">
+            <form data-bind="submit: btnText == 'Create' ? function(data, event) { $parent.createStaff($data, event) } : function(data, event) { $parent.updateStaff($data, event) }">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" class="form-control" id="name" placeholder="Name" name="name"
@@ -153,108 +221,15 @@
                 </div>
                 <button class="btn btn-default" data-bind="text: btnText"></button>
             </form>
-        </div>
-        <div class="col-lg-8 mainContent hidden">
-            <h2></h2>
-            <hr>
-            <!-- Preview Image -->
-            <img class="img-responsive pull-left text-surrounded" src="http://placehold.it/182x268" alt="">
-            <!-- Post Content -->
-            <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
-                error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni recusandae
-                laborum minus inventore?
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos iste
-                ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
-                voluptatibus.
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eos, doloribus, dolorem iusto blanditiis unde
-                eius illum consequuntur neque dicta incidunt ullam ea hic porro optio ratione repellat perspiciatis.
-                Enim, iure!
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Error, nostrum, aliquid, animi, ut quas placeat
-                totam sunt tempora commodi nihil ullam alias modi dicta saepe minima ab quo voluptatem obcaecati?
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Harum, dolor quis. Sunt, ut, explicabo, aliquam
-                tenetur ratione tempore quidem voluptates cupiditate voluptas illo saepe quaerat numquam recusandae?
-                Qui, necessitatibus, est!
-            </p>
-            <div>
-                <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"><a href="#home" aria-controls="home" role="tab"
-                                                              data-toggle="tab">Home</a></li>
-                    <li role="presentation"><a href="#profile" aria-controls="profile" role="tab" data-toggle="tab">Profile</a>
-                    </li>
-                    <li role="presentation"><a href="#messages" aria-controls="messages" role="tab" data-toggle="tab">Messages</a>
-                    </li>
-                    <li role="presentation"><a href="#settings" aria-controls="settings" role="tab" data-toggle="tab">Settings</a>
-                    </li>
-                </ul>
-                <!-- Tab panes -->
-                <div class="tab-content">
-                    <div role="tabpanel" class="tab-pane active" id="home">...</div>
-                    <div role="tabpanel" class="tab-pane" id="profile">...</div>
-                    <div role="tabpanel" class="tab-pane" id="messages">...</div>
-                    <div role="tabpanel" class="tab-pane" id="settings">...</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-8 mainContent hidden">
-            <h2></h2>
-            <hr>
-            <!-- Preview Image -->
-            <img class="img-responsive pull-left text-surrounded" src="http://placehold.it/182x268" alt="">
-            <!-- Post Content -->
-            <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
-                error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni recusandae
-                laborum minus inventore?
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos iste
-                ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
-                voluptatibus.
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eos, doloribus, dolorem iusto blanditiis unde
-                eius illum consequuntur neque dicta incidunt ullam ea hic porro optio ratione repellat perspiciatis.
-                Enim, iure!
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Error, nostrum, aliquid, animi, ut quas placeat
-                totam sunt tempora commodi nihil ullam alias modi dicta saepe minima ab quo voluptatem obcaecati?
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Harum, dolor quis. Sunt, ut, explicabo, aliquam
-                tenetur ratione tempore quidem voluptates cupiditate voluptas illo saepe quaerat numquam recusandae?
-                Qui, necessitatibus, est!
-            </p>
-            <div>
-                <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"><a href="#home" aria-controls="home" role="tab"
-                                                              data-toggle="tab">Home</a></li>
-                    <li role="presentation"><a href="#profile" aria-controls="profile" role="tab" data-toggle="tab">Profile</a>
-                    </li>
-                    <li role="presentation"><a href="#messages" aria-controls="messages" role="tab" data-toggle="tab">Messages</a>
-                    </li>
-                    <li role="presentation"><a href="#settings" aria-controls="settings" role="tab" data-toggle="tab">Settings</a>
-                    </li>
-                </ul>
-                <!-- Tab panes -->
-                <div class="tab-content">
-                    <div role="tabpanel" class="tab-pane active" id="home">...</div>
-                    <div role="tabpanel" class="tab-pane" id="profile">...</div>
-                    <div role="tabpanel" class="tab-pane" id="messages">...</div>
-                    <div role="tabpanel" class="tab-pane" id="settings">...</div>
-                </div>
-            </div>
-        </div>
-    </div>
+			</div>
+		</div>
     <hr>
     <footer>
         <div class="row">
             <div class="col-lg-12">
-                <p>Copyright &copy; Your Website 2014</p>
+                <p></p>
             </div>
         </div>
-        <!-- /.row -->
     </footer>
 </div>
 </body>
