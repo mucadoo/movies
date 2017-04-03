@@ -14,6 +14,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: false}));
 app.use(function (req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT ,DELETE");
     res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
     next();
 });
@@ -29,7 +30,11 @@ epilogue.initialize({
 var movieResource = epilogue.resource({
     model: model.movie,
     endpoints: ['/movies', '/movies/:id'],
-    associations: true
+    associations: true,
+    search: {
+        param: 'searchNames',
+        attributes: ['name']
+    }
 });
 
 var genreResource = epilogue.resource({
@@ -53,7 +58,11 @@ var filmography = epilogue.resource({
 var personResource = epilogue.resource({
     model: model.person,
     endpoints: ['/people', '/people/:id'],
-    associations: true
+    associations: true,
+    search: {
+        param: 'searchNames',
+        attributes: ['name']
+    }
 });
 
 var filmographyTypeResource = epilogue.resource({
