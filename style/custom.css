@@ -20,8 +20,7 @@ img.text-surrounded {
     /*padding-right: 4px !important;*/
 }
 
-.thumbnail .glyphicon-remove
-{
+.thumbnail .glyphicon-remove {
     position:absolute;
     top: 5%;
     right: 20%;
@@ -29,6 +28,10 @@ img.text-surrounded {
     display:block;
     color: darkred;
     cursor: pointer;
+}
+
+.list-group-item {
+	cursor: pointer;
 }
 
 ul.list-group:after {
@@ -39,4 +42,16 @@ ul.list-group:after {
 
 .list-group-item {
     float: left;
+}
+
+.tab-pictures {
+	border-color: #dedede;
+	border-style: solid;
+	border-width: 0 1px 1px 1px;
+    overflow: hidden;
+    background: white;
+}
+
+.picture-margin {
+    margin: 10px 10px 10px 6px;
 }

@@ -1,6 +1,7 @@
 var RESTFUL_HOST = "http://localhost:3000/";
 
 var MovieViewModel = function (data, data2) {
+	var self = this;
     this.headerText = "Add Movie";
     this.btnText = "Create";
     this.name = ko.observable();
@@ -10,7 +11,7 @@ var MovieViewModel = function (data, data2) {
         this.id = ko.observable(data.id);
         this.name = ko.observable(data.name);
         this.year = ko.observable(data.year);
-        this.runnig_time = ko.observable(data.runnig_time);
+        this.running_time = ko.observable(data.running_time);
 		this.poster_link = ko.observable(data.poster_link);
         this.release_date = ko.observable(data.release_date);
         this.summary_text = ko.observable(data.summary_text);
@@ -31,6 +32,27 @@ var MovieViewModel = function (data, data2) {
             this.filmographyTypes = ko.observableArray(jsonToModelArray(newData, "FilmographyTypeViewModel", data2));
         }
     }
+	self.removeStaff = function(data, par) {
+		var match = ko.utils.arrayFirst(self.filmographyTypes(), function(item) {
+			return par.id() === item.id();
+		});
+		if(match.staffs().length == 1){
+			self.filmographyTypes.remove(par);
+		} else {
+			match.staffs.remove(data);
+		}
+	}
+	self.removeGenre = function(data) {
+		self.genres.remove(data);
+	}
+	self.addGenre = function (genres) {
+		var id = $("select[name='genre'] option:selected").val();
+		var match = ko.utils.arrayFirst(genres(), function(item) {
+			return id == item.id();
+		});
+		self.genres.push(match);
+		$('#add-genre').modal('hide');
+    };
 };
 
 var StaffViewModel = function (data, data2) {
@@ -69,10 +91,6 @@ var FilmographyTypeViewModel = function (data, data2) {
     }
 	this.staffs = ko.observableArray(jsonToModelArray(staffs, "StaffViewModel", null));
     this.movies = ko.observableArray(jsonToModelArray(movies, "MovieViewModel", null));
-
-    self.removeStaff = function() {
-        self.staffs.remove(this);
-    }
 };
 
 var GenreViewModel = function (data, data2) {
@@ -84,6 +102,8 @@ var ViewModel = function () {
     var self = this;
 	this.movies = ko.observableArray();
 	this.staffs = ko.observableArray();
+	this.genres = ko.observableArray();
+	this.filmographyTypes = ko.observableArray();
 	this.searchMovie = ko.observable("");
 	this.searchStaff = ko.observable("");
     this.movie = ko.observable();
@@ -183,6 +203,19 @@ var ViewModel = function () {
             contentType: "application/json; charset=utf-8",
             data: ko.toJSON(data),
             dataType: "json"
+        });
+    };
+	self.showGenres = function (data) {
+         $.getJSON(RESTFUL_HOST + "genres").done(function (items) {
+            self.genres(jsonToModelArray(items, "GenreViewModel", null));
+			$('#add-genre').modal('show');
+        });
+    };
+	self.showStaffModal = function (data) {
+		self.updateStaffList();
+        $.getJSON(RESTFUL_HOST + "filmographyTypes").done(function (items) {
+			self.filmographyTypes(jsonToModelArray(items, "FilmographyTypeViewModel", null));
+			$('#add-staff').modal('show');
         });
     };
 };
