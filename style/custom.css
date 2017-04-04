@@ -1,4 +1,4 @@
-body{
+body {
     padding-top: 20px;
 }
 
@@ -10,7 +10,33 @@ img.text-surrounded {
     cursor: pointer;
 }
 
-.movie-list > .img-thumbnail{
-	width: 25%;
-	padding-right: 4px !important;
+.movie-list > .img-thumbnail {
+    width: 25%;
+    padding-right: 4px !important;
+}
+
+.movie-list-tab > .img-thumbnail {
+    width: 10%;
+    /*padding-right: 4px !important;*/
+}
+
+.thumbnail .glyphicon-remove
+{
+    position:absolute;
+    top: 5%;
+    right: 20%;
+    text-align:right;
+    display:block;
+    color: darkred;
+    cursor: pointer;
+}
+
+ul.list-group:after {
+    clear: both;
+    display: block;
+    content: "";
+}
+
+.list-group-item {
+    float: left;
 }

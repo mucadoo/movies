@@ -9,7 +9,17 @@ var MovieViewModel = function (data, data2) {
         this.btnText = "Update";
         this.id = ko.observable(data.id);
         this.name = ko.observable(data.name);
+        this.year = ko.observable(data.year);
+        this.runnig_time = ko.observable(data.runnig_time);
 		this.poster_link = ko.observable(data.poster_link);
+        this.release_date = ko.observable(data.release_date);
+        this.summary_text = ko.observable(data.summary_text);
+        this.storyline = ko.observable(data.storyline);
+        this.country = ko.observable(data.country);
+        this.language = ko.observable(data.language);
+        if(data.genres){
+            this.genres = ko.observableArray(jsonToModelArray(data.genres, "GenreViewModel", null));
+        }
         if (data2 != null) {
             var aux = [], newData = [];
             for (var i in data2) {
@@ -47,6 +57,7 @@ var StaffViewModel = function (data, data2) {
 };
 
 var FilmographyTypeViewModel = function (data, data2) {
+    var self = this;
     this.id = ko.observable(data.id);
     this.name = ko.observable(data.name);
     var movies = [], staffs = [];
@@ -58,6 +69,15 @@ var FilmographyTypeViewModel = function (data, data2) {
     }
 	this.staffs = ko.observableArray(jsonToModelArray(staffs, "StaffViewModel", null));
     this.movies = ko.observableArray(jsonToModelArray(movies, "MovieViewModel", null));
+
+    self.removeStaff = function() {
+        self.staffs.remove(this);
+    }
+};
+
+var GenreViewModel = function (data, data2) {
+    this.id = ko.observable(data.id);
+    this.name = ko.observable(data.name);
 };
 
 var ViewModel = function () {
@@ -134,6 +154,7 @@ var ViewModel = function () {
             $.getJSON(RESTFUL_HOST + "filmographies?movieId=" + movie.id()).done(function (item2) {
                 self.CUMovie(new MovieViewModel(item, item2));
                 $("#CUMovie").show();
+                $('.nav-tab').tab('show');
             });
         });
     };
