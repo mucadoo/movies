@@ -8,6 +8,7 @@ var database = model.sequelize;
 // Initialize server
 var express = require('express'),
     bodyParser = require('body-parser');
+var router = express.Router();  
 
 var app = express();
 app.use(bodyParser.json());
@@ -18,6 +19,7 @@ app.use(function (req, res, next) {
     res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
     next();
 });
+app.use(router);
 var server = http.createServer(app);
 
 // Initialize epilogue
@@ -69,6 +71,33 @@ var filmographyTypeResource = epilogue.resource({
     model: model.filmographyType,
     endpoints: ['/filmographyTypes', '/filmographyTypes/:id'],
     associations: true
+});
+
+router.delete('/movies/:id/genres', function(req, res) {
+	model.movieGenres.destroy({ where: { movieId: req.params.id } })
+	.then(function(todo) {
+    res.json(todo);
+  });
+});
+
+router.post('/movies/:id/genres', function(req, res) {
+	for (var key in req.body) {
+	  if (req.body.hasOwnProperty(key)) {
+		item = req.body[key];
+		console.log(item.id);
+	  }
+	}
+	/*model.movieGenres.destroy({ where: { movieId: req.params.id } })
+	.then(function(todo) {
+    res.json(todo);
+  });*/
+});
+
+router.delete('/movies/:id/filmographies', function(req, res) {
+	model.filmography.destroy({ where: { movieId: req.params.id } })
+	.then(function(todo) {
+    res.json(todo);
+	});
 });
 
 // Create database and listen
