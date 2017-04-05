@@ -32,19 +32,9 @@ var MovieViewModel = function (data, data2) {
             this.filmographyTypes = ko.observableArray(jsonToModelArray(newData, "FilmographyTypeViewModel", data2));
         }
     }
-	self.removeStaff = function(data, par) {
-		var match = ko.utils.arrayFirst(self.filmographyTypes(), function(item) {
-			return par.id() === item.id();
-		});
-		if(match.staffs().length == 1){
-			self.filmographyTypes.remove(par);
-		} else {
-			match.staffs.remove(data);
-		}
-	}
 	self.removeGenre = function(data) {
 		self.genres.remove(data);
-	}
+	};
 	self.addGenre = function (genres) {
 		var id = $("select[name='genre'] option:selected").val();
 		var match = ko.utils.arrayFirst(genres(), function(item) {
@@ -52,6 +42,29 @@ var MovieViewModel = function (data, data2) {
 		});
 		self.genres.push(match);
 		$('#add-genre').modal('hide');
+    };
+    self.removeFilmography = function(data) {
+        self.filmographyTypes.remove(data);
+    };
+    self.addStaff = function (types, people) {
+        var typeId = $("select[name='type'] option:selected").val();
+        var personId = $("select[name='person'] option:selected").val();
+        var check = ko.utils.arrayFirst(self.filmographyTypes(), function(item) {
+            return typeId == item.id();
+        });
+        var personTarget = ko.utils.arrayFirst(people(), function(item) {
+            return personId == item.id();
+        });
+        if(!check){
+            var typeTarget = ko.utils.arrayFirst(types(), function(item) {
+                return typeId == item.id();
+            });
+            typeTarget.staffs.push(personTarget);
+            self.filmographyTypes.push(typeTarget);
+        } else {
+            check.staffs.push(personTarget);
+        }
+        $('#add-staff').modal('hide');
     };
 };
 
@@ -91,6 +104,9 @@ var FilmographyTypeViewModel = function (data, data2) {
     }
 	this.staffs = ko.observableArray(jsonToModelArray(staffs, "StaffViewModel", null));
     this.movies = ko.observableArray(jsonToModelArray(movies, "MovieViewModel", null));
+    self.removeStaff = function(data) {
+        self.staffs.remove(data);
+    };
 };
 
 var GenreViewModel = function (data, data2) {
@@ -193,6 +209,13 @@ var ViewModel = function () {
             url: RESTFUL_HOST + "movies/" + data.id(),
             contentType: "application/json; charset=utf-8",
             data: ko.toJSON(data),
+            dataType: "json"
+        });
+        $.ajax({
+            type: "PUT",
+            url: RESTFUL_HOST + "movies/" + data.id() + "/genres/",
+            contentType: "application/json; charset=utf-8",
+            data: ko.toJSON(data.genres),
             dataType: "json"
         });
     };
