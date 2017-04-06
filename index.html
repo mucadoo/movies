@@ -63,7 +63,7 @@
                                 <img class="media-object img-thumbnail pull-left text-surrounded"
                                      data-bind="attr: { src: poster_link() }" alt="">
                                 <div class="media-body">
-                                    <h4 class="media-heading" data-bind="text: name"></h4>
+                                    <h4 class="media-heading" data-bind="text: name() + ' (' + year() + ')'"></h4>
                                 </div>
                             </div>
                         </div>
@@ -102,14 +102,15 @@
             <div class="well">
                 <div class="row">
                     <div class="col-md-9">
-                        <h2 data-bind="text: name"></h2>
+                        <h2 data-bind="text: name() + ' (' + year() + ')'"></h2>
                     </div>
                     <div class="col-md-3">
                         <div class="btn-group pull-right">
                             <button type="button" class="btn btn-default btn-lg" data-bind="click: $parent.editMovie">
                                 <span class="glyphicon glyphicon-edit"></span>
                             </button>
-                            <button type="button" class="btn btn-default btn-lg">
+                            <button type="button" class="btn btn-default btn-lg"
+                                    data-bind="click: function() { $('#confirm-delete-movie').modal('show'); }">
                                 <span class="glyphicon glyphicon-trash"></span>
                             </button>
                         </div>
@@ -118,30 +119,58 @@
                 <hr>
                 <img class="img-responsive img-thumbnail pull-left text-surrounded"
                      data-bind="attr: { src: poster_link() }" alt="">
-                <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
-                    error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni
-                    recusandae
-                    laborum minus inventore?
-                </p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos
-                    iste
-                    ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
-                    voluptatibus.
-                </p>
+                <p class="lead" data-bind="html: '<strong>Summary:</strong> ' + summary_text()"></p>
+                <p data-bind="html: '<strong>Storyline:</strong> ' + storyline()"></p>
+                <p data-bind="html: '<strong>Country:</strong> ' + country()"></p>
+                <p data-bind="html: '<strong>Language:</strong> ' + language()"></p>
+                <p data-bind="html: '<strong>Release Date:</strong> ' + release_date()"></p>
+                <p data-bind="html: '<strong>Runtime (min):</strong> ' + running_time()"></p>
                 <div>
-                    <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
-                        <li role="presentation" class="nav-tab active"><a
-                                data-bind="attr: { href: '#' + name(), 'aria-controls': name }, text: name" role="tab"
-                                data-toggle="tab"></a></li>
+                    <label for="">Genres</label>
+                    <ul class="list-group" data-bind="foreach: genres">
+                        <li class="list-group-item" data-bind="text: name"></li>
                     </ul>
-                    <div class="tab-content" data-bind="foreach: filmographyTypes">
-                        <div role="tabpanel" class="tab-pane active" data-bind="attr: { id: name }, foreach: staffs">
-                            <div class="media movie-list">
-                                <img class="media-object img-thumbnail" data-bind="attr: { src: poster_link() }" alt="">
-                                <div class="media-body">
-                                    <h4 class="media-heading" data-bind="text: name"></h4>
+                </div>
+                <div>
+                    <label for="">Staff</label>
+                    <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
+                        <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
+                                data-bind="attr: { href: '#ShowMovie' + name(), 'aria-controls': 'ShowMovie' + name() }, text: name"
+                                role="tab" data-toggle="tab"></a></li>
+                    </ul>
+                    <div class="tab-content tab-pictures" data-bind="foreach: filmographyTypes">
+                        <div role="tabpanel"
+                             data-bind="attr: { id: 'ShowMovie' + name(), class: $index() == 0 ? 'tab-pane fade in active' : 'tab-pane fade'  }, foreach: staffs">
+                            <div class="col-md-2 picture-margin">
+                                <div class="thumbnail">
+                                    <img data-bind="attr: { src: poster_link() }" alt="">
+                                    <div class="caption">
+                                        <h6 data-bind="text: name"></h6>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="confirm-delete-movie" tabindex="-1" role="dialog"
+                 aria-labelledby="myModalLabel"
+                 aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4>Are you sure?</h4>
+                        </div>
+                        <div class="modal-body">
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel
+                            </button>
+                            <button type="submit" class="btn btn-success success"
+                                    data-bind="click: function(data) { $parent.deleteMovie($data) }">
+                                Confirm
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -151,7 +180,7 @@
             <div class="well">
                 <h2 data-bind="text: headerText"></h2>
                 <hr>
-                <form data-bind="submit: function() { $('#confirm-submit').modal('show'); }">
+                <form data-bind="submit: function() { $('#confirm-movie').modal('show'); }">
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label for="">Title</label>
@@ -198,22 +227,24 @@
                             <input type="text" class="form-control" placeholder="Country" name="language"
                                    data-bind="textInput: language">
                         </div>
-						<hr>
+                        <hr>
                         <div class="form-group col-md-12">
-							<label for="">Genres</label>
-							<button data-bind="click: $parent.showGenres" type="button" class="btn btn-default pull-right">
-								<span class="glyphicon glyphicon-plus"></span> Genre
-							</button>
+                            <label for="">Genres</label>
+                            <button data-bind="click: $parent.showGenreModal" type="button"
+                                    class="btn btn-default pull-right">
+                                <span class="glyphicon glyphicon-plus"></span> Genre
+                            </button>
                             <ul class="list-group" data-bind="foreach: genres">
                                 <li class="list-group-item" data-bind="click: $parent.removeGenre, text: name"></li>
                             </ul>
                         </div>
-						<hr>
+                        <hr>
                         <div class="form-group col-md-12">
-							<label for="">Staff</label>
-							<button data-bind="click: $parent.showStaffModal" type="button" class="btn btn-default pull-right">
-								<span class="glyphicon glyphicon-plus"></span> Staff
-							</button>
+                            <label for="">Staff</label>
+                            <button data-bind="click: $parent.showStaffModal" type="button"
+                                    class="btn btn-default pull-right">
+                                <span class="glyphicon glyphicon-plus"></span> Staff
+                            </button>
                             <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
                                 <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
                                         data-bind="attr: { href: '#CUMovie' + name(), 'aria-controls': 'CUMovie' + name() }, text: name"
@@ -225,7 +256,8 @@
                                     <div class="col-md-2 picture-margin">
                                         <div class="thumbnail">
                                             <img data-bind="attr: { src: poster_link() }" alt="">
-                                            <span data-bind="click: $parent.staffs().length == 1 ? function(data) { $parents[1].removeFilmography($parent) } : function(data) { $parent.removeStaff($data) }" class="glyphicon glyphicon-remove"></span>
+                                            <span data-bind="click: $parent.staffs().length == 1 ? function(data) { $parents[1].removeFilmography($parent) } : function(data) { $parent.removeStaff($data) }"
+                                                  class="glyphicon glyphicon-remove"></span>
                                             <div class="caption">
                                                 <h6 data-bind="text: name"></h6>
                                             </div>
@@ -237,82 +269,91 @@
                         <div class="form-group col-md-6">
                             <button class="btn btn-default" data-bind="text: btnText"></button>
                         </div>
-                        <div class="modal fade" id="confirm-submit" tabindex="-1" role="dialog"
+                        <div class="modal fade" id="confirm-movie" tabindex="-1" role="dialog"
                              aria-labelledby="myModalLabel"
                              aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        Confirm Submit
+                                        <h4>Are You sure?</h4>
                                     </div>
                                     <div class="modal-body">
-                                        
+
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="btn btn-success success" data-bind="click: btnText == 'Create' ? function(data, event) { $parent.createMovie($data, event) } : function(data, event) { $parent.updateMovie($data, event) }">Submit</button>
+                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-success success"
+                                                data-bind="click: btnText == 'Create' ? function(data, event) { $parent.createMovie($data, event) } : function(data, event) { $parent.updateMovie($data, event) }">
+                                            Confirm
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </form>
-				<div class="modal fade" id="add-genre" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-					<div class="modal-dialog modal-sm">
-						<form data-bind="submit: function(genres) { addGenre($parent.genres) } ">
-							<div class="modal-content">
-								<div class="modal-header">
-									<h3>Add Genre</h3>
-								</div>
-								<div class="modal-body">                                        
-									<div class="row">
-										<div class="form-group col-md-12">
-											<label for="">Genres</label>
-											<select name="genre" class="form-control" data-bind="foreach: $parent.genres">
-												<option data-bind="value: id, text: name"></option>
-											</select>
-										</div>
-									</div>
-								</div>
-								<div class="modal-footer">
-									<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-									<button type="submit" class="btn btn-success success">Add</button>
-								</div>
-							</div>
-						</form>
-					</div>
-				</div>
-				<div class="modal fade" id="add-staff" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-					<div class="modal-dialog">
-						<form data-bind="submit: function(types, people) { addStaff($root.filmographyTypes, $root.staffs) }">
-							<div class="modal-content">
-								<div class="modal-header">
-									<h3>Add Staff</h3>
-								</div>
-								<div class="modal-body">
-									<div class="row">
-										<div class="form-group col-md-6">
-											<label for="">Person</label>
-											<select name="person" class="form-control" data-bind="foreach: $parent.staffs">
-												<option data-bind="value: id, text: name"></option>
-											</select>
-										</div>
-										<div class="form-group col-md-6">
-											<label for="">Type</label>
-											<select name="type" class="form-control" data-bind="foreach: $parent.filmographyTypes">
-												<option data-bind="value: id, text: name"></option>
-											</select>
-										</div>
-									</div>
-								</div>
-								<div class="modal-footer">
-									<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-									<button type="submit" class="btn btn-success success">Add</button>
-								</div>
-							</div>
-						</form>
-					</div>
-				</div>
+                <div class="modal fade" id="add-genre" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                     aria-hidden="true">
+                    <div class="modal-dialog modal-sm">
+                        <form data-bind="submit: function(genres) { addGenre($parent.genres) } ">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3>Add Genre</h3>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-12">
+                                            <label for="">Genres</label>
+                                            <select name="genre" class="form-control"
+                                                    data-bind="foreach: $parent.genres">
+                                                <option data-bind="value: id, text: name"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-success success">Add</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal fade" id="add-staff" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                     aria-hidden="true">
+                    <div class="modal-dialog">
+                        <form data-bind="submit: function(types, people) { addStaff($root.filmographyTypes, $root.staffs) }">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3>Add Staff</h3>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="">Person</label>
+                                            <select name="person" class="form-control"
+                                                    data-bind="foreach: $parent.staffs">
+                                                <option data-bind="value: id, text: name"></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="">Type</label>
+                                            <select name="type" class="form-control"
+                                                    data-bind="foreach: $parent.filmographyTypes">
+                                                <option data-bind="value: id, text: name"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-success success">Add</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
         <div id="showStaff" class="col-lg-8 mainContent" data-bind="with: staff">
@@ -326,7 +367,8 @@
                             <button type="button" class="btn btn-default btn-lg" data-bind="click: $parent.editStaff">
                                 <span class="glyphicon glyphicon-edit"></span>
                             </button>
-                            <button type="button" class="btn btn-default btn-lg">
+                            <button type="button" class="btn btn-default btn-lg"
+                                    data-bind="click: function() { $('#confirm-delete-staff').modal('show'); }">
                                 <span class="glyphicon glyphicon-trash"></span>
                             </button>
                         </div>
@@ -335,27 +377,48 @@
                 <hr>
                 <img class="img-responsive img-thumbnail pull-left text-surrounded"
                      data-bind="attr: { src: poster_link() }" alt="">
-                <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus, vero, obcaecati, aut,
-                    error quam sapiente nemo saepe quibusdam sit excepturi nam quia corporis eligendi eos magni
-                    recusandae
-                    laborum minus inventore?
-                </p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut, tenetur natus doloremque laborum quos
-                    iste
-                    ipsum rerum obcaecati impedit odit illo dolorum ab tempora nihil dicta earum fugiat. Temporibus,
-                    voluptatibus.
-                </p>
+                <p class="lead" data-bind="html: '<strong>Resume:</strong> ' + resume()"></p>
+                <p data-bind="html: '<strong>Born:</strong> ' + born()"></p>
                 <div>
-                    <!-- Nav tabs -->
+                    <label for="">Movies</label>
                     <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
-                        <li role="presentation" class="nav-tab active"><a
-                                data-bind="attr: { href: '#' + name(), 'aria-controls': name }, text: name" role="tab"
-                                data-toggle="tab"></a></li>
+                        <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
+                                data-bind="attr: { href: '#ShowStaff' + name(), 'aria-controls': 'ShowStaff' + name() }, text: name"
+                                role="tab" data-toggle="tab"></a></li>
                     </ul>
-                    <!-- Tab panes -->
-                    <div class="tab-content" data-bind="foreach: filmographyTypes">
-                        <div role="tabpanel" class="tab-pane active" data-bind="attr: { id: name }, foreach: movies">
-                            <p data-bind="text: name"></p>
+                    <div class="tab-content tab-pictures" data-bind="foreach: filmographyTypes">
+                        <div role="tabpanel"
+                             data-bind="attr: { id: 'ShowStaff' + name(), class: $index() == 0 ? 'tab-pane fade in active' : 'tab-pane fade'  }, foreach: movies">
+                            <div class="col-md-2 picture-margin">
+                                <div class="thumbnail">
+                                    <img data-bind="attr: { src: poster_link() }" alt="">
+                                    <div class="caption">
+                                        <h6 data-bind="text: name"></h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="confirm-delete-staff" tabindex="-1" role="dialog"
+                 aria-labelledby="myModalLabel"
+                 aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4>Are you sure?</h4>
+                        </div>
+                        <div class="modal-body">
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel
+                            </button>
+                            <button type="submit" class="btn btn-success success"
+                                    data-bind="click: function(data) { $parent.deleteStaff($data) }">
+                                Confirm
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -365,14 +428,116 @@
             <div class="well">
                 <h2 data-bind="text: headerText"></h2>
                 <hr>
-                <form data-bind="submit: btnText == 'Create' ? function(data, event) { $parent.createStaff($data, event) } : function(data, event) { $parent.updateStaff($data, event) }">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" class="form-control" id="name" placeholder="Name" name="name"
-                               data-bind="textInput: name">
+                <form data-bind="submit: function() { $('#confirm-staff').modal('show'); }">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Name</label>
+                            <input type="text" class="form-control" placeholder="Name" name="name"
+                                   data-bind="textInput: name">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Poster Link</label>
+                            <input type="text" class="form-control" placeholder="Poster Link" name="poster_link"
+                                   data-bind="textInput: poster_link">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Born</label>
+                            <input type="text" class="form-control" placeholder="Born" name="born"
+                                   data-bind="textInput: born">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Resume</label>
+                            <textarea class="form-control" rows="2" placeholder="Resume" name="resume"
+                                      data-bind="textInput: resume"></textarea>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="">Movie</label>
+                            <button data-bind="click: $parent.showMovieModal" type="button"
+                                    class="btn btn-default pull-right">
+                                <span class="glyphicon glyphicon-plus"></span> Movie
+                            </button>
+                            <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
+                                <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
+                                        data-bind="attr: { href: '#CUStaff' + name(), 'aria-controls': 'CUStaff' + name() }, text: name"
+                                        role="tab" data-toggle="tab"></a></li>
+                            </ul>
+                            <div class="tab-content tab-pictures" data-bind="foreach: filmographyTypes">
+                                <div role="tabpanel"
+                                     data-bind="attr: { id: 'CUStaff' + name(), class: $index() == 0 ? 'tab-pane fade in active' : 'tab-pane fade'  }, foreach: movies">
+                                    <div class="col-md-2 picture-margin">
+                                        <div class="thumbnail">
+                                            <img data-bind="attr: { src: poster_link() }" alt="">
+                                            <span data-bind="click: $parent.movies().length == 1 ? function(data) { $parents[1].removeFilmography($parent) } : function(data) { $parent.removeMovie($data) }"
+                                                  class="glyphicon glyphicon-remove"></span>
+                                            <div class="caption">
+                                                <h6 data-bind="text: name"></h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <button class="btn btn-default" data-bind="text: btnText"></button>
+                        </div>
+                        <div class="modal fade" id="confirm-staff" tabindex="-1" role="dialog"
+                             aria-labelledby="myModalLabel"
+                             aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        Confirm Submit
+                                    </div>
+                                    <div class="modal-body">
+
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-success success"
+                                                data-bind="click: btnText == 'Create' ? function(data, event) { $parent.createStaff($data, event) } : function(data, event) { $parent.updateStaff($data, event) }">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <button class="btn btn-default" data-bind="text: btnText"></button>
                 </form>
+                <div class="modal fade" id="add-movie" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                     aria-hidden="true">
+                    <div class="modal-dialog">
+                        <form data-bind="submit: function(types, people) { addMovie($root.filmographyTypes, $root.movies) }">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3>Add Movie</h3>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="">Movie</label>
+                                            <select name="movie" class="form-control"
+                                                    data-bind="foreach: $parent.movies">
+                                                <option data-bind="value: id, text: name"></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="">Type</label>
+                                            <select name="type" class="form-control"
+                                                    data-bind="foreach: $parent.filmographyTypes">
+                                                <option data-bind="value: id, text: name"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-success success">Add</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -385,5 +550,23 @@
         </div>
     </footer>
 </div>
+<div class="modal fade" id="success" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Operation completed successfully!</h4>
+            </div>
+            <div class="modal-body">
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success success" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="load-overlay"></div>
 </body>
 </html>

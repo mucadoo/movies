@@ -8,7 +8,7 @@ var database = model.sequelize;
 // Initialize server
 var express = require('express'),
     bodyParser = require('body-parser');
-var router = express.Router();  
+var router = express.Router();
 
 var app = express();
 app.use(bodyParser.json());
@@ -73,31 +73,71 @@ var filmographyTypeResource = epilogue.resource({
     associations: true
 });
 
-router.delete('/movies/:id/genres', function(req, res) {
-	model.movieGenres.destroy({ where: { movieId: req.params.id } })
-	.then(function(todo) {
-    res.json(todo);
-  });
+router.delete('/movies/:id/genres', function (req, res) {
+    model.movieGenres.destroy({where: {movieId: req.params.id}})
+        .then(function (todo) {
+            res.json(todo);
+        });
 });
 
-router.post('/movies/:id/genres', function(req, res) {
-	for (var key in req.body) {
-	  if (req.body.hasOwnProperty(key)) {
-		item = req.body[key];
-		console.log(item.id);
-	  }
-	}
-	/*model.movieGenres.destroy({ where: { movieId: req.params.id } })
-	.then(function(todo) {
-    res.json(todo);
-  });*/
+router.post('/movies/:id/genres', function (req, res) {
+    var ret = "";
+    var item;
+    for (var key in req.body) {
+        if (req.body.hasOwnProperty(key)) {
+            item = req.body[key];
+            model.genre.findOne({where: {id: item.id}}).then(function (genre) {
+                model.movie.findOne({where: {id: req.params.id}}).then(function (movie) {
+                    movie.addGenre(genre).then(function (todo) {
+                        ret += todo;
+                    });
+                });
+            });
+        }
+    }
+    res.json(ret);
 });
 
-router.delete('/movies/:id/filmographies', function(req, res) {
-	model.filmography.destroy({ where: { movieId: req.params.id } })
-	.then(function(todo) {
-    res.json(todo);
-	});
+router.delete('/movies/:id/filmographies', function (req, res) {
+    model.filmography.destroy({where: {movieId: req.params.id}})
+        .then(function (todo) {
+            res.json(todo);
+        });
+});
+
+router.post('/movies/:id/filmographies', function (req, res) {
+    var ret = "";
+    var item;
+    for (var key in req.body) {
+        if (req.body.hasOwnProperty(key)) {
+            item = req.body[key];
+            model.filmography.create({movieId: req.params.id, personId: item.personId, filmographyTypeId: item.filmographyTypeId}).then(function (todo) {
+                ret += todo;
+            });
+        }
+    }
+    res.json(ret);
+});
+
+router.delete('/people/:id/filmographies', function (req, res) {
+    model.filmography.destroy({where: {personId: req.params.id}})
+        .then(function (todo) {
+            res.json(todo);
+        });
+});
+
+router.post('/people/:id/filmographies', function (req, res) {
+    var ret = "";
+    var item;
+    for (var key in req.body) {
+        if (req.body.hasOwnProperty(key)) {
+            item = req.body[key];
+            model.filmography.create({movieId: item.movieId, personId: req.params.id, filmographyTypeId: item.filmographyTypeId}).then(function (todo) {
+                ret += todo;
+            });
+        }
+    }
+    res.json(ret);
 });
 
 // Create database and listen

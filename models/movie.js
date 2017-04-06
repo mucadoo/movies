@@ -6,8 +6,8 @@ module.exports = function (sequelize, DataTypes) {
         running_time: DataTypes.INTEGER,
         poster_link: DataTypes.STRING,
         release_date: DataTypes.DATE,
-        summary_text: DataTypes.STRING,
-        storyline: DataTypes.STRING,
+        summary_text: DataTypes.TEXT,
+        storyline: DataTypes.TEXT,
         country: DataTypes.STRING,
         language: DataTypes.STRING
     }, {
