@@ -288,11 +288,6 @@ var ViewModel = function () {
                 self.CUMovie(new MovieViewModel(item, item2));
                 $("#CUMovie").show();
                 $('.nav-tab').tab('show');
-            }).done(function () {
-                $('#confirm-movie').modal('hide');
-                $('#success').modal('show');
-                self.updateMovieList();
-                self.showMovie(new MovieViewModel(movie, null));
             });
         });
     };
@@ -303,11 +298,6 @@ var ViewModel = function () {
                 self.CUStaff(new StaffViewModel(item, item2));
                 $("#CUStaff").show();
                 $('.nav-tab').tab('show');
-            }).done(function () {
-                $('#confirm-staff').modal('hide');
-                $('#success').modal('show');
-                self.updateStaffList();
-                self.showStaff(new StaffViewModel(person, null));
             });
         });
     };
@@ -349,10 +339,13 @@ var ViewModel = function () {
                 contentType: "application/json; charset=utf-8",
                 data: ko.toJSON(aux),
                 dataType: "json"
+            }).done(function () {
+                $('#confirm-movie').modal('hide');
+                $('#success').modal('show');
+                self.updateMovieList();
+                self.showMovie(new MovieViewModel(data, null));
             });
         });
-        $('#confirm-movie').modal('hide');
-        $('#success').modal('show');
     };
     self.updateStaff = function (data, event) {
         var aux = [];
@@ -379,10 +372,13 @@ var ViewModel = function () {
                 contentType: "application/json; charset=utf-8",
                 data: ko.toJSON(aux),
                 dataType: "json"
+            }).done(function () {
+                $('#confirm-staff').modal('hide');
+                $('#success').modal('show');
+                self.updateStaffList();
+                self.showStaff(new StaffViewModel(person, null));
             });
         });
-        $('#confirm-staff').modal('hide');
-        $('#success').modal('show');
     };
     self.showGenreModal = function (data) {
         $.getJSON(RESTFUL_HOST + "genres").done(function (items) {
@@ -419,11 +415,14 @@ var ViewModel = function () {
                     type: "DELETE",
                     url: RESTFUL_HOST + "movies/" + data.id(),
                     contentType: "application/json; charset=utf-8",
+                }).done(function () {
+                    $('#confirm-delete-movie').modal('hide');
+                    $('#success').modal('show');
+                    self.updateMovieList();
+                    ko.cleanNode($("#showMovie")[0]);
                 });
             });
         });
-        $('#confirm-delete-movie').modal('hide');
-        $('#success').modal('show');
     };
     self.deleteStaff = function (data) {
         $.ajax({
