@@ -77,3 +77,7 @@ body.loading {
 body.loading #load-overlay {
     display: block;
 }
+
+.glyphicon-star-empty, glyphicon-star {
+    cursor: pointer;
+}

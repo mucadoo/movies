@@ -413,13 +413,19 @@ var ViewModel = function () {
             }).done(function () {
                 $.ajax({
                     type: "DELETE",
-                    url: RESTFUL_HOST + "movies/" + data.id(),
+                    url: RESTFUL_HOST + "movies/" + data.id() + "/votes",
                     contentType: "application/json; charset=utf-8",
                 }).done(function () {
-                    $('#confirm-delete-movie').modal('hide');
-                    $('#success').modal('show');
-                    self.updateMovieList();
-                    ko.cleanNode($("#showMovie")[0]);
+                    $.ajax({
+                        type: "DELETE",
+                        url: RESTFUL_HOST + "movies/" + data.id(),
+                        contentType: "application/json; charset=utf-8",
+                    }).done(function () {
+                        $('#confirm-delete-movie').modal('hide');
+                        $('#success').modal('show');
+                        self.updateMovieList();
+                        $("#showMovie").hide();
+                    });
                 });
             });
         });
@@ -434,10 +440,25 @@ var ViewModel = function () {
                 type: "DELETE",
                 url: RESTFUL_HOST + "people/" + data.id(),
                 contentType: "application/json; charset=utf-8",
+            }).done(function () {
+                $('#confirm-delete-staff').modal('hide');
+                $('#success').modal('show');
+                self.updateStaffList();
+                $("#showStaff").hide();
             });
         });
-        $('#confirm-delete-staff').modal('hide');
-        $('#success').modal('show');
+    };
+    self.manageStars = function (ele) {
+        var parentIndex = $(ele).index();
+        $(".rate-star").each(function () {
+            if ($(this).index() > parentIndex) {
+                $(this).find(">:first-child").removeClass("glyphicon-star");
+                $(this).find(">:first-child").addClass("glyphicon-star-empty");
+            } else {
+                $(this).find(">:first-child").removeClass("glyphicon-star-empty");
+                $(this).find(">:first-child").addClass("glyphicon-star");
+            }
+        });
     };
 };
 
