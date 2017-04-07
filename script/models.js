@@ -15,9 +15,9 @@ var MovieViewModel = function (data, data2) {
     this.language = ko.observable(null);
     this.genres = ko.observableArray([]);
     this.filmographyTypes = ko.observableArray([]);
-	this.votes = ko.observableArray([]);
-	this.vote = ko.observable(new VoteViewModel());
-	this.grade = ko.observable(null);
+    this.votes = ko.observableArray([]);
+    this.vote = ko.observable(new VoteViewModel());
+    this.grade = ko.observable(null);
     if (data != null) {
         this.headerText = "Edit Movie";
         this.btnText = "Update";
@@ -31,13 +31,13 @@ var MovieViewModel = function (data, data2) {
         this.storyline = ko.observable(data.storyline);
         this.country = ko.observable(data.country);
         this.language = ko.observable(data.language);
-		this.vote = ko.observable(new VoteViewModel(null, this.id));
+        this.vote = ko.observable(new VoteViewModel(null, this.id));
         if (data.genres) {
             this.genres = ko.observableArray(jsonToModelArray(data.genres, "GenreViewModel", null));
         }
-		if (data.votes) {
+        if (data.votes) {
             this.votes = ko.observableArray(jsonToModelArray(data.votes, "VoteViewModel", null));
-			this.grade = ko.observable(votesToGrade(this.votes()));
+            this.grade = ko.observable(votesToGrade(this.votes()));
         }
         if (data2 != null) {
             var aux = [], newData = [];
@@ -172,13 +172,13 @@ var FilmographyViewModel = function (movie, person, filmographyType) {
 };
 
 var VoteViewModel = function (data, id) {
-	this.movieId = id ? ko.observable(id): ko.observable();
+    this.movieId = id ? ko.observable(id) : ko.observable();
     this.email = ko.observable("");
-	this.grade = ko.observable(0);
-	if(data){
-		this.email = ko.observable(data.email);
-		this.grade = ko.observable(data.grade);
-	}
+    this.grade = ko.observable(0);
+    if (data) {
+        this.email = ko.observable(data.email);
+        this.grade = ko.observable(data.grade);
+    }
 };
 
 var ViewModel = function () {
@@ -234,9 +234,10 @@ var ViewModel = function () {
         $("#CUStaff").show();
     };
     self.createMovie = function (data, event) {
-        var aux = [];
+        var d = JSON.parse(ko.toJSON(data));
+        delete d.genres;
         var genres = data.genres;
-        data.genres = [];
+        var aux = [];
         for (var i in data.filmographyTypes()) {
             for (var j in data.filmographyTypes()[i].staffs()) {
                 aux.push(new FilmographyViewModel(data, data.filmographyTypes()[i].staffs()[j], data.filmographyTypes()[i]));
@@ -246,7 +247,7 @@ var ViewModel = function () {
             type: "POST",
             url: RESTFUL_HOST + "movies",
             contentType: "application/json; charset=utf-8",
-            data: ko.toJSON(data),
+            data: JSON.stringify(d),
             dataType: "json"
         }).done(function (item) {
             $.ajax({
@@ -262,12 +263,12 @@ var ViewModel = function () {
                     contentType: "application/json; charset=utf-8",
                     data: ko.toJSON(aux),
                     dataType: "json"
+                }).done(function () {
+                    $('#confirm-movie').modal('hide');
+                    $('#success').modal('show');
+                    self.updateMovieList();
+                    self.showMovie(new MovieViewModel(item, null));
                 });
-            }).done(function () {
-                $('#confirm-movie').modal('hide');
-                $('#success').modal('show');
-                self.updateMovieList();
-                self.showMovie(new MovieViewModel(item, null));
             });
         });
     };
@@ -469,7 +470,7 @@ var ViewModel = function () {
     self.manageStars = function (ele, vote) {
         var parentIndex = $(ele).index();
         $(".rate-star").each(function () {
-			$("input[name='grade']").val(parentIndex + 1).change();
+            $("input[name='grade']").val(parentIndex + 1).change();
             if ($(this).index() > parentIndex) {
                 $(this).find(">:first-child").removeClass("glyphicon-star");
                 $(this).find(">:first-child").addClass("glyphicon-star-empty");
@@ -479,21 +480,21 @@ var ViewModel = function () {
             }
         });
     };
-	self.rateMovie = function (data, movie) {
-		$.ajax({
+    self.rateMovie = function (data, movie) {
+        $.ajax({
             type: "POST",
             url: RESTFUL_HOST + "votes",
             contentType: "application/json; charset=utf-8",
-			data: ko.toJSON(data),
-			dataType: "json"
+            data: ko.toJSON(data),
+            dataType: "json"
         }).done(function () {
-			$('#rate-movie').on('hidden.bs.modal', function () {
-				$('#success').modal('show');
-				self.updateMovieList();
-				self.showMovie(movie);
-			});
-			$('#rate-movie').modal('hide');
-		});
+            $('#rate-movie').on('hidden.bs.modal', function () {
+                $('#success').modal('show');
+                self.updateMovieList();
+                self.showMovie(movie);
+            });
+            $('#rate-movie').modal('hide');
+        });
     };
 };
 
@@ -505,14 +506,14 @@ function jsonToModelArray(items, view, items2) {
     return newItems;
 }
 
-function votesToGrade(votes){
-	var i = 0;
-	var acc = 0;
-	for(v in votes){
-		acc += votes[v].grade();
-		i++;
-	}
-	return i == 0 ? 0 : (acc / i).toPrecision(3);
+function votesToGrade(votes) {
+    var i = 0;
+    var acc = 0;
+    for (v in votes) {
+        acc += votes[v].grade();
+        i++;
+    }
+    return i == 0 ? 0 : (acc / i).toPrecision(3);
 }
 
 $(function () {
