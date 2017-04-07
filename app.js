@@ -140,6 +140,13 @@ router.post('/people/:id/filmographies', function (req, res) {
     res.json(ret);
 });
 
+router.delete('/movies/:id/votes', function (req, res) {
+    model.vote.destroy({where: {movieId: req.params.id}})
+        .then(function (todo) {
+            res.json(todo);
+        });
+});
+
 // Create database and listen
 server.listen(3000, function () {
     var host = server.address().address,

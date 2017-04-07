@@ -34,8 +34,7 @@
                     </li>
                     <li role="presentation" data-bind='click: updateStaffList'><a href="#staffs" aria-controls="staffs"
                                                                                   role="tab"
-                                                                                  data-toggle="tab">Staff
-                        Members</a>
+                                                                                  data-toggle="tab">Cast & Crew</a>
                     </li>
                 </ul>
                 <hr>
@@ -72,8 +71,8 @@
                         <div class="row">
                             <div class="col-md-9">
                                 <div class="form-group">
-                                    <label class="sr-only" for="searchMovie">Search Staff</label>
-                                    <input id="searchStaff" type="text" class="form-control" placeholder="Search Staff"
+                                    <label class="sr-only" for="searchMovie">Search Cast & Crew</label>
+                                    <input id="searchStaff" type="text" class="form-control" placeholder="Search Cast & Crew"
                                            data-bind="textInput: searchStaff, event: { keyup: updateStaffList }">
                                 </div>
                             </div>
@@ -129,6 +128,7 @@
                 <p data-bind="html: '<strong>Language:</strong> ' + language()"></p>
                 <p data-bind="html: '<strong>Release Date:</strong> ' + release_date()"></p>
                 <p data-bind="html: '<strong>Runtime (min):</strong> ' + running_time()"></p>
+				<p data-bind="html: '<strong>Grade:</strong> ' + grade()"></p>
                 <div>
                     <label for="">Genres</label>
                     <ul class="list-group" data-bind="foreach: genres">
@@ -136,7 +136,7 @@
                     </ul>
                 </div>
                 <div>
-                    <label for="">Staff</label>
+                    <label for="">Cast & Crew</label>
                     <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
                         <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
                                 data-bind="attr: { href: '#ShowMovie' + name(), 'aria-controls': 'ShowMovie' + name() }, text: name"
@@ -180,9 +180,9 @@
                 </div>
             </div>
             <div class="modal fade" id="rate-movie" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-                 aria-hidden="true">
+                 aria-hidden="true" data-bind="with: vote">
                 <div class="modal-dialog">
-                    <form data-bind="submit: function(data) { rateMovie($data) } ">
+                    <form data-bind="submit: function(data, movie) {$parents[1].rateMovie($data, $parent)}">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h3>Rate Movie</h3>
@@ -191,15 +191,17 @@
                                 <div class="row">
                                     <div class="form-group col-md-6">
                                         <label for="">E-mail</label>
-                                        <input type="text" class="form-control" placeholder="E-mail" name="email">
+                                        <input type="text" class="form-control" placeholder="E-mail" name="email" data-bind="textInput: email">
                                     </div>
                                     <div class="form-group col-md-12">
                                         <label for="">Grade</label>
                                         <p data-bind="foreach: new Array(10)">
-                                            <button type="button" class="rate-star btn btn-default btn-sm" data-bind="click: function(element) { $parents[1].manageStars($element) }">
+                                            <button type="button" class="rate-star btn btn-default btn-sm" data-bind="click: function(element) { $parents[2].manageStars($element) }">
                                                 <span class="glyphicon glyphicon-star-empty"></span>
                                             </button>
                                         </p>
+										<input type="hidden" name="grade" data-bind="textInput: grade">
+										<input type="hidden" name="movieId" data-bind="textInput: movieId">
                                     </div>
                                 </div>
                             </div>
@@ -276,10 +278,10 @@
                         </div>
                         <hr>
                         <div class="form-group col-md-12">
-                            <label for="">Staff</label>
+                            <label for="">Cast & Crew</label>
                             <button data-bind="click: $parent.showStaffModal" type="button"
                                     class="btn btn-default pull-right">
-                                <span class="glyphicon glyphicon-plus"></span> Staff
+                                <span class="glyphicon glyphicon-plus"></span> Cast & Crew
                             </button>
                             <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
                                 <li role="presentation" data-bind="attr: { class: $index() == 0 ? 'active' : '' }"><a
@@ -363,7 +365,7 @@
                     <form data-bind="submit: function(types, people) { addStaff($root.filmographyTypes, $root.staffs) }">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h3>Add Staff</h3>
+                                <h3>Add Cast & Crew</h3>
                             </div>
                             <div class="modal-body">
                                 <div class="row">
