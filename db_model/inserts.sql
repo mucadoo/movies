@@ -1,3 +1,4 @@
+--npx sequelize-cli db:migrate
 DELETE FROM "genres";
 INSERT INTO "genres"("name", "updatedAt", "createdAt") VALUES('Action', current_timestamp, current_timestamp);
 INSERT INTO "genres"("name", "updatedAt", "createdAt") VALUES('Adventure', current_timestamp, current_timestamp);

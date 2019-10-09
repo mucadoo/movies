@@ -5,7 +5,7 @@ module.exports = function (sequelize, DataTypes) {
         year: DataTypes.INTEGER,
         running_time: DataTypes.INTEGER,
         poster_link: DataTypes.STRING,
-        release_date: DataTypes.DATE,
+        release_date: DataTypes.DATEONLY,
         summary_text: DataTypes.TEXT,
         storyline: DataTypes.TEXT,
         country: DataTypes.STRING,

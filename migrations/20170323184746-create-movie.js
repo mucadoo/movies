@@ -21,13 +21,13 @@ module.exports = {
         type: Sequelize.STRING
       },
       release_date: {
-        type: Sequelize.DATE
+        type: Sequelize.DATEONLY
       },
       summary_text: {
-        type: Sequelize.STRING
+        type: Sequelize.TEXT
       },
       storyline: {
-        type: Sequelize.STRING
+        type: Sequelize.TEXT
       },
       country: {
         type: Sequelize.STRING

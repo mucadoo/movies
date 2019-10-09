@@ -2,9 +2,9 @@
 module.exports = function (sequelize, DataTypes) {
     var person = sequelize.define('person', {
         name: DataTypes.STRING,
-        posterLink: DataTypes.STRING,
-        resume: DataTypes.STRING,
-        born: DataTypes.DATE
+        poster_link: DataTypes.STRING,
+        resume: DataTypes.TEXT,
+        born: DataTypes.DATEONLY
     }, {
         classMethods: {
             associate: function (models) {

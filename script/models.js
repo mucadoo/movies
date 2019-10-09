@@ -90,17 +90,17 @@ var StaffViewModel = function (data, data2) {
     var self = this;
     this.headerText = "Add Staff";
     this.btnText = "Create";
-    this.name = ko.observable();
-    this.poster_link = ko.observable();
-    this.resume = ko.observable();
-    this.born = ko.observable();
-    this.filmographyTypes = ko.observableArray();
+    this.name = ko.observable(null);
+    this.poster_link = ko.observable(null);
+    this.resume = ko.observable(null);
+    this.born = ko.observable(null);
+    this.filmographyTypes = ko.observableArray([]);
     if (data != null) {
         this.headerText = "Edit Staff";
         this.btnText = "Update";
         this.id = ko.observable(data.id);
         this.name = ko.observable(data.name);
-        this.poster_link = ko.observable(data.posterLink);
+        this.poster_link = ko.observable(data.poster_link);
         this.resume = ko.observable(data.resume);
         this.born = ko.observable(data.born);
         if (data2 != null) {
@@ -370,7 +370,7 @@ var ViewModel = function () {
         var aux = [];
         for (var i in data.filmographyTypes()) {
             for (var j in data.filmographyTypes()[i].movies()) {
-                aux.push(new FilmographyViewModel(data, data.filmographyTypes()[i].movies()[j], data.filmographyTypes()[i]));
+                aux.push(new FilmographyViewModel(data.filmographyTypes()[i].movies()[j], data, data.filmographyTypes()[i]));
             }
         }
         $.ajax({
@@ -395,7 +395,7 @@ var ViewModel = function () {
                 $('#confirm-staff').modal('hide');
                 $('#success').modal('show');
                 self.updateStaffList();
-                self.showStaff(new StaffViewModel(person, null));
+                self.showStaff(data);
             });
         });
     };

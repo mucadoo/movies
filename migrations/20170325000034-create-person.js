@@ -11,14 +11,14 @@ module.exports = {
       name: {
         type: Sequelize.STRING
       },
-      posterLink: {
+      poster_link: {
         type: Sequelize.STRING
       },
       resume: {
         type: Sequelize.TEXT
       },
       born: {
-        type: Sequelize.DATE
+        type: Sequelize.DATEONLY
       },
       createdAt: {
         allowNull: false,
