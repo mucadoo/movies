@@ -126,7 +126,7 @@
                 <p data-bind="html: '<strong>Storyline:</strong> ' + storyline()"></p>
                 <p data-bind="html: '<strong>Country:</strong> ' + country()"></p>
                 <p data-bind="html: '<strong>Language:</strong> ' + language()"></p>
-                <p data-bind="html: '<strong>Release Date:</strong> ' + release_date()"></p>
+                <p data-bind="html: '<strong>Release Date:</strong> ' + new Date(release_date()).toDateString()"></p>
                 <p data-bind="html: '<strong>Runtime (min):</strong> ' + running_time()"></p>
 				<p data-bind="html: '<strong>Grade:</strong> ' + grade()"></p>
                 <div>
@@ -231,8 +231,8 @@
                                    data-bind="textInput: year">
                         </div>
                         <div class="form-group col-md-3">
-                            <label for="">Running Time</label>
-                            <input type="text" class="form-control" placeholder="Running Time" name="running_time"
+                            <label for="">Runtime (min)</label>
+                            <input type="text" class="form-control" placeholder="Runtime" name="running_time"
                                    data-bind="textInput: running_time">
                         </div>
                         <div class="form-group col-md-6">
@@ -416,7 +416,7 @@
                 <img class="img-responsive img-thumbnail pull-left text-surrounded"
                      data-bind="attr: { src: poster_link() }" alt="">
                 <p class="lead" data-bind="html: '<strong>Resume:</strong> ' + resume()"></p>
-                <p data-bind="html: '<strong>Born:</strong> ' + born()"></p>
+                <p data-bind="html: '<strong>Born:</strong> ' + new Date(born()).toDateString()"></p>
                 <div>
                     <label for="">Movies</label>
                     <ul class="nav nav-tabs" role="tablist" data-bind="foreach: filmographyTypes">
