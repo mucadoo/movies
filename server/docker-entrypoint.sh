@@ -9,5 +9,8 @@ done
 # Run migrations
 npx sequelize-cli db:migrate
 
+# Execute SQL script after migrations
+PGPASSWORD=$DB_PASSWORD psql -h $DB_HOST -U $DB_USERNAME -d $DB_NAME -f /usr/src/app/server/db/inserts.sql
+
 # Start the application
 exec node server.js

@@ -1,8 +1,8 @@
 # Use the official Node.js image as the base image
 FROM node:22
 
-# Install netcat-openbsd
-RUN apt-get update && apt-get install -y netcat-openbsd
+# Install netcat-openbsd and PostgreSQL client
+RUN apt-get update && apt-get install -y netcat-openbsd postgresql-client
 
 # Set the working directory inside the container to /usr/src/app/server
 WORKDIR /usr/src/app/server
