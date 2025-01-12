@@ -1,20 +1,29 @@
 # Use the official Node.js image as the base image
 FROM node:14
 
-# Set the working directory inside the container
-WORKDIR /usr/src/app
+# Install netcat-openbsd
+RUN apt-get update && apt-get install -y netcat-openbsd
 
-# Copy the package.json and package-lock.json files
-COPY package*.json ./
+# Set the working directory inside the container to /usr/src/app/server
+WORKDIR /usr/src/app/server
+
+# Copy the package.json and package-lock.json files from the server folder
+COPY server/package*.json ./
 
 # Install the dependencies
 RUN npm install
 
-# Copy the rest of the application code
-COPY . .
+# Copy the rest of the server application code
+COPY server ./
 
 # Expose the port the app runs on
 EXPOSE 3000
 
-# Command to run the application
-CMD ["node", "server.js"]
+# Add entrypoint script
+COPY server/docker-entrypoint.sh /usr/src/app/server/
+
+# Make entrypoint script executable
+RUN chmod +x /usr/src/app/server/docker-entrypoint.sh
+
+# Command to run the entrypoint script
+ENTRYPOINT ["./docker-entrypoint.sh"]

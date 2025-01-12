@@ -14,7 +14,9 @@ services:
       - "5432:5432"
 
   node:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: node_container
     ports:
       - "3000:3000"
@@ -27,8 +29,7 @@ services:
       DB_HOST: postgres
       DB_PORT: 5432
     volumes:
-      - .:/usr/src/app
-    command: ["npm", "start"]
+      - ./server:/usr/src/app/server
 
 volumes:
   postgres_data:
