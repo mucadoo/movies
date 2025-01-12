@@ -9,4 +9,5 @@ export interface Movie {
   storyline: string;
   country: string;
   language: string;
+  grade: string;
 }

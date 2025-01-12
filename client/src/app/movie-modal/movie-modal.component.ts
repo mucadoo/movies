@@ -12,7 +12,7 @@ import {FormsModule} from '@angular/forms';
 })
 export class MovieModalComponent {
   @Input() movie: Movie = {
-    name: '', year: 0, running_time: 0, poster_link: '', release_date: '',
+    grade: '', name: '', year: 0, running_time: 0, poster_link: '', release_date: '',
     summary_text: '', storyline: '', country: '', language: ''
   };
 

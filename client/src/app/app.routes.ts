@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import type { Route } from '@angular/router';
 import { MovieListComponent } from './movie-list/movie-list.component';
 import { MovieDetailComponent } from './movie-detail/movie-detail.component';
 import { PersonListComponent } from './person-list/person-list.component';
@@ -6,7 +6,7 @@ import { GenreListComponent } from './genre-list/genre-list.component';
 import { FilmographyListComponent } from './filmography-list/filmography-list.component';
 import { VoteListComponent } from './vote-list/vote-list.component';
 
-export const routes: Routes = [
+export const routes: Route[] = [
   { path: '', redirectTo: '/movies', pathMatch: 'full' },
   { path: 'movies', component: MovieListComponent },
   { path: 'movies/:id', component: MovieDetailComponent },

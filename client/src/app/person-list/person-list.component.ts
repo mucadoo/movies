@@ -4,12 +4,14 @@ import { PersonService } from '../person.service';
 import { Person } from '../person.model';
 import { PersonModalComponent } from '../person-modal/person-modal.component';
 import {FormsModule} from '@angular/forms';
+import {NgForOf} from '@angular/common';
 
 @Component({
   selector: 'app-person-list',
   templateUrl: './person-list.component.html',
   imports: [
-    FormsModule
+    FormsModule,
+    NgForOf
   ]
 })
 export class PersonListComponent implements OnInit {

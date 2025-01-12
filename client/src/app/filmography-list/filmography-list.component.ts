@@ -1,10 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FilmographyService } from '../filmography.service';
 import { Filmography } from '../filmography.model';
+import {NgForOf} from '@angular/common';
 
 @Component({
   selector: 'app-filmography-list',
   templateUrl: './filmography-list.component.html',
+  imports: [
+    NgForOf
+  ]
 })
 export class FilmographyListComponent implements OnInit {
   filmographies: Filmography[] = [];
