@@ -1,5 +1,5 @@
 # Use the official Node.js image as the base image
-FROM node:14
+FROM node:22
 
 # Install netcat-openbsd
 RUN apt-get update && apt-get install -y netcat-openbsd

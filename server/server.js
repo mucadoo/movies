@@ -1,6 +1,6 @@
 const express = require('express');
-const bodyParser = require('body-parser');
-const epilogue = require('epilogue');
+const cors = require('cors');
+const finale = require('finale-rest');
 const http = require('http');
 const models = require('./models/index');
 const sequelize = models.sequelize;
@@ -8,124 +8,126 @@ const sequelize = models.sequelize;
 const app = express();
 const router = express.Router();
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: false }));
+app.use(cors()); // Using cors package for CORS handling
+app.use(express.json()); // Built-in body parsing
+app.use(express.urlencoded({ extended: false })); // Built-in body parsing
 
-app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", "*");
-    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
-    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
-    next();
-});
 app.use(router);
 
 const server = http.createServer(app);
 
-// Initialize epilogue
-epilogue.initialize({
+// Initialize Finale
+finale.initialize({
     app: app,
     sequelize: sequelize
 });
 
-// Create REST resources
-const movieResource = epilogue.resource({
+// Create REST resources with Finale
+const movieResource = finale.resource({
     model: models.movie,
     endpoints: ['/movies', '/movies/:id'],
-    associations: true,
     search: {
         param: 'searchNames',
         attributes: ['name']
     }
 });
 
-const genreResource = epilogue.resource({
+const genreResource = finale.resource({
     model: models.genre,
-    endpoints: ['/genres', '/genres/:id'],
-    associations: true
+    endpoints: ['/genres', '/genres/:id']
 });
 
-const voteResource = epilogue.resource({
+const voteResource = finale.resource({
     model: models.vote,
-    endpoints: ['/votes', '/votes/:id'],
-    associations: true
+    endpoints: ['/votes', '/votes/:id']
 });
 
-const filmographyResource = epilogue.resource({
+const filmographyResource = finale.resource({
     model: models.filmography,
-    endpoints: ['/filmographies', '/filmographies/:id'],
-    associations: true
+    endpoints: ['/filmographies', '/filmographies/:id']
 });
 
-const personResource = epilogue.resource({
+const personResource = finale.resource({
     model: models.person,
-    endpoints: ['/people', '/people/:id'],
-    associations: true,
-    search: {
-        param: 'searchNames',
-        attributes: ['name']
-    }
+    endpoints: ['/people', '/people/:id']
 });
 
-const filmographyTypeResource = epilogue.resource({
+const filmographyTypeResource = finale.resource({
     model: models.filmographyType,
-    endpoints: ['/filmographyTypes', '/filmographyTypes/:id'],
-    associations: true
+    endpoints: ['/filmographyTypes', '/filmographyTypes/:id']
 });
 
 // Custom routes
 router.delete('/movies/:id/genres', (req, res) => {
     models.movieGenres.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo));
+        .then(todo => res.json(todo))
+        .catch(err => res.status(500).json({ error: err.message }));
 });
 
-router.post('/movies/:id/genres', (req, res) => {
-    let ret = "";
-    Object.values(req.body).forEach(item => {
-        models.genre.findOne({ where: { id: item.id } }).then(genre => {
-            models.movie.findOne({ where: { id: req.params.id } }).then(movie => {
-                movie.addGenre(genre).then(todo => ret += todo);
-            });
-        });
-    });
-    res.json(ret);
+router.post('/movies/:id/genres', async (req, res) => {
+    try {
+        let ret = [];
+        for (const item of Object.values(req.body)) {
+            const genre = await models.genre.findOne({ where: { id: item.id } });
+            const movie = await models.movie.findOne({ where: { id: req.params.id } });
+            const result = await movie.addGenre(genre);
+            ret.push(result);
+        }
+        res.json(ret);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 router.delete('/movies/:id/filmographies', (req, res) => {
     models.filmography.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo));
+        .then(todo => res.json(todo))
+        .catch(err => res.status(500).json({ error: err.message }));
 });
 
-router.post('/movies/:id/filmographies', (req, res) => {
-    let ret = "";
-    Object.values(req.body).forEach(item => {
-        models.filmography.create({ movieId: req.params.id, personId: item.personId, filmographyTypeId: item.filmographyTypeId })
-            .then(todo => ret += todo);
-    });
-    res.json(ret);
+router.post('/movies/:id/filmographies', async (req, res) => {
+    try {
+        let ret = [];
+        for (const item of Object.values(req.body)) {
+            const result = await models.filmography.create({ movieId: req.params.id, personId: item.personId, filmographyTypeId: item.filmographyTypeId });
+            ret.push(result);
+        }
+        res.json(ret);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 router.delete('/people/:id/filmographies', (req, res) => {
     models.filmography.destroy({ where: { personId: req.params.id } })
-        .then(todo => res.json(todo));
+        .then(todo => res.json(todo))
+        .catch(err => res.status(500).json({ error: err.message }));
 });
 
-router.post('/people/:id/filmographies', (req, res) => {
-    let ret = "";
-    Object.values(req.body).forEach(item => {
-        models.filmography.create({ movieId: item.movieId, personId: req.params.id, filmographyTypeId: item.filmographyTypeId })
-            .then(todo => ret += todo);
-    });
-    res.json(ret);
+router.post('/people/:id/filmographies', async (req, res) => {
+    try {
+        let ret = [];
+        for (const item of Object.values(req.body)) {
+            const result = await models.filmography.create({ movieId: item.movieId, personId: req.params.id, filmographyTypeId: item.filmographyTypeId });
+            ret.push(result);
+        }
+        res.json(ret);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 router.delete('/movies/:id/votes', (req, res) => {
     models.vote.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo));
+        .then(todo => res.json(todo))
+        .catch(err => res.status(500).json({ error: err.message }));
 });
 
 app.use(router);
 
 // Start server
-server.listen(3000, () => {
-    console.log(`Server listening on port 3000`);
+sequelize.sync().then(() => {
+    server.listen(3000, () => {
+        console.log('Server listening on port 3000');
+    });
 });
