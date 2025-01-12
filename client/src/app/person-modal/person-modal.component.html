@@ -1,0 +1,29 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{ person.id ? 'Edit Person' : 'Add Person' }}</h4>
+  <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<div class="modal-body">
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" class="form-control" id="name" [(ngModel)]="person.name">
+  </div>
+  <div class="form-group">
+    <label for="poster_link">Poster Link</label>
+    <input type="text" class="form-control" id="poster_link" [(ngModel)]="person.poster_link">
+  </div>
+  <div class="form-group">
+    <label for="resume">Resume</label>
+    <textarea class="form-control" id="resume" [(ngModel)]="person.resume"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="born">Born</label>
+    <input type="date" class="form-control" id="born" [(ngModel)]="person.born">
+  </div>
+  <!-- Add more fields as needed -->
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss('Cancel click')">Cancel</button>
+  <button type="button" class="btn btn-primary" (click)="activeModal.close(person)">{{ person.id ? 'Update' : 'Add' }}</button>
+</div>
