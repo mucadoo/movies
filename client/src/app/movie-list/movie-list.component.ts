@@ -30,7 +30,7 @@ export class MovieListComponent implements OnInit {
   }
 
   showMovie(movie: any): void {
-    this.router.navigate(['/movies', movie.id]);
+    this.router.navigate(['movies', movie.id]);
   }
 
   addMovie(): void {

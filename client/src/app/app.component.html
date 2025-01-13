@@ -1,30 +1,25 @@
-<div class="container">
+<div class="container-fluid">
   <div class="row">
-    <div class="col-md-4">
-      <div class="card">
-        <ul ngbNav #nav="ngbNav" class="nav-tabs" role="tablist">
-          <li [ngbNavItem]="1" class="nav-item">
-            <a ngbNavLink class="nav-link active" routerLink="/movies">Movies</a>
+    <div class="col-lg-4">
+      <div class="well">
+        <ul class="nav nav-tabs" role="tablist">
+          <li role="presentation" class="nav-item">
+            <a class="nav-link" routerLink="/movies" routerLinkActive="active">Movies</a>
           </li>
-          <li [ngbNavItem]="2" class="nav-item">
-            <a ngbNavLink class="nav-link" routerLink="/staffs">Cast & Crew</a>
+          <li role="presentation" class="nav-item">
+            <a class="nav-link" routerLink="/people" routerLinkActive="active">Cast & Crew</a>
           </li>
         </ul>
-        <div [ngbNavOutlet]="nav" class="tab-content">
-          <router-outlet></router-outlet>
+        <hr>
+        <div class="tab-content">
+          <app-movie-list *ngIf="!showPeopleDetail"></app-movie-list>
+          <app-person-list *ngIf="!showMovieDetail"></app-person-list>
         </div>
       </div>
     </div>
-    <div class="col-lg-8 mainContent">
-      <router-outlet></router-outlet>
+    <div class="col-lg-8" *ngIf="showMovieDetail || showPeopleDetail">
+      <app-movie-detail *ngIf="showMovieDetail"></app-movie-detail>
+      <app-person-detail *ngIf="showPeopleDetail"></app-person-detail>
     </div>
   </div>
-  <hr>
-  <footer>
-    <div class="row">
-      <div class="col-lg-12">
-        <p>&copy; Your Website 2025</p>
-      </div>
-    </div>
-  </footer>
 </div>
