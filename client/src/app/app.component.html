@@ -4,21 +4,19 @@
       <div class="card">
         <ul ngbNav #nav="ngbNav" class="nav-tabs" role="tablist">
           <li [ngbNavItem]="1" class="nav-item">
-            <a ngbNavLink class="nav-link active" [routerLink]="['/movies']">Movies</a>
+            <a ngbNavLink class="nav-link active" routerLink="/movies">Movies</a>
           </li>
           <li [ngbNavItem]="2" class="nav-item">
-            <a ngbNavLink class="nav-link" [routerLink]="['/staffs']">Cast & Crew</a>
+            <a ngbNavLink class="nav-link" routerLink="/staffs">Cast & Crew</a>
           </li>
         </ul>
         <div [ngbNavOutlet]="nav" class="tab-content">
-          <ng-container *ngIf="nav">
-            <router-outlet></router-outlet>
-          </ng-container>
+          <router-outlet></router-outlet>
         </div>
       </div>
     </div>
     <div class="col-lg-8 mainContent">
-      <router-outlet name="details"></router-outlet>
+      <router-outlet></router-outlet>
     </div>
   </div>
   <hr>

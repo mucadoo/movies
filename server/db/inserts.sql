@@ -29,3 +29,86 @@ INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt") VALUES('Directo
 INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt") VALUES('Writer', current_timestamp, current_timestamp);
 INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt") VALUES('Producer', current_timestamp, current_timestamp);
 INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt") VALUES('Art director', current_timestamp, current_timestamp);
+
+DELETE FROM movies;
+INSERT INTO movies (name, year, running_time, poster_link, release_date, summary_text, storyline, country, language, "createdAt", "updatedAt")
+VALUES
+    ('The Shawshank Redemption', 1994, 142, 'https://www.imdb.com/title/tt0111161/mediaviewer/rm3195118080', '1994-10-14', 'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.', 'Andy Dufresne, a successful banker...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('The Godfather', 1972, 175, 'https://www.imdb.com/title/tt0068646/mediaviewer/rm3195118080', '1972-03-24', 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.', 'Don Vito Corleone...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Inception', 2010, 148, 'https://www.imdb.com/title/tt1375666/mediaviewer/rm3195118080', '2010-07-16', 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.', 'Dom Cobb, a skilled thief...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('The Dark Knight', 2008, 152, 'https://www.imdb.com/title/tt0468569/mediaviewer/rm3195118080', '2008-07-18', 'When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.', 'Batman faces off...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Pulp Fiction', 1994, 154, 'https://www.imdb.com/title/tt0110912/mediaviewer/rm3195118080', '1994-10-14', 'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.', 'Jules Winnfield and Vincent Vega...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Forrest Gump', 1994, 142, 'https://www.imdb.com/title/tt0109830/mediaviewer/rm3195118080', '1994-06-23', 'The presidencies of the last 30 years are presented through the eyes of an Alabama man with a low IQ, whose only desire is to be reunited with his childhood sweetheart.', 'Forrest Gump...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('The Matrix', 1999, 136, 'https://www.imdb.com/title/tt0133093/mediaviewer/rm3195118080', '1999-03-31', 'A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.', 'Neo...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Fight Club', 1999, 139, 'https://www.imdb.com/title/tt0137523/mediaviewer/rm3195118080', '1999-10-15', 'An insomniac office worker and a soap salesman form an underground fight club as a way to vent their frustrations.', 'The Narrator...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Gladiator', 2000, 155, 'https://www.imdb.com/title/tt0172495/mediaviewer/rm3195118080', '2000-05-05', 'A betrayed Roman general seeks revenge against the emperor who murdered his family and sent him into slavery.', 'Maximus Decimus Meridius...', 'USA', 'English', current_timestamp, current_timestamp),
+    ('Avatar', 2009, 162, 'https://www.imdb.com/title/tt0499549/mediaviewer/rm3195118080', '2009-12-18', 'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following orders and protecting the world he feels is now his home.', 'Jake Sully...', 'USA', 'English', current_timestamp, current_timestamp);
+
+DELETE FROM people;
+INSERT INTO people (name, poster_link, resume, born, "createdAt", "updatedAt")
+VALUES
+    ('Morgan Freeman', 'https://www.imdb.com/name/nm0000151/mediaviewer/rm3195118080', 'Morgan Freeman is an American actor, director, and narrator.', '1937-06-01', current_timestamp, current_timestamp),
+    ('Marlon Brando', 'https://www.imdb.com/name/nm0000008/mediaviewer/rm3195118080', 'Marlon Brando was an American actor and film director.', '1924-04-03', current_timestamp, current_timestamp),
+    ('Leonardo DiCaprio', 'https://www.imdb.com/name/nm0000138/mediaviewer/rm3195118080', 'Leonardo DiCaprio is an American actor, film producer, and environmentalist.', '1974-11-11', current_timestamp, current_timestamp),
+    ('Christian Bale', 'https://www.imdb.com/name/nm0000288/mediaviewer/rm3195118080', 'Christian Bale is an English actor known for his versatility and intensive method acting.', '1974-01-30', current_timestamp, current_timestamp),
+    ('John Travolta', 'https://www.imdb.com/name/nm0000237/mediaviewer/rm3195118080', 'John Travolta is an American actor and singer.', '1954-02-18', current_timestamp, current_timestamp),
+    ('Tom Hanks', 'https://www.imdb.com/name/nm0000158/mediaviewer/rm3195118080', 'Tom Hanks is an American actor and filmmaker.', '1956-07-09', current_timestamp, current_timestamp),
+    ('Keanu Reeves', 'https://www.imdb.com/name/nm0000206/mediaviewer/rm3195118080', 'Keanu Reeves is a Canadian actor, producer, and musician.', '1964-09-02', current_timestamp, current_timestamp),
+    ('Brad Pitt', 'https://www.imdb.com/name/nm0000093/mediaviewer/rm3195118080', 'Brad Pitt is an American actor and film producer.', '1963-12-18', current_timestamp, current_timestamp),
+    ('Russell Crowe', 'https://www.imdb.com/name/nm0000128/mediaviewer/rm3195118080', 'Russell Crowe is an actor, producer, and musician.', '1964-04-07', current_timestamp, current_timestamp),
+    ('Sam Worthington', 'https://www.imdb.com/name/nm0941777/mediaviewer/rm3195118080', 'Sam Worthington is an Australian actor.', '1976-08-02', current_timestamp, current_timestamp),
+    ('Joseph Gordon-Levitt', 'https://www.imdb.com/name/nm0330687/mediaviewer/rm3195118080', 'Joseph Gordon-Levitt is an American actor and filmmaker.', '1981-02-17', current_timestamp, current_timestamp),
+    ('Heath Ledger', 'https://www.imdb.com/name/nm0005132/mediaviewer/rm3195118080', 'Heath Ledger was an Australian actor and music video director.', '1979-04-04', current_timestamp, current_timestamp),
+    ('Uma Thurman', 'https://www.imdb.com/name/nm0000235/mediaviewer/rm3195118080', 'Uma Thurman is an American actress and model.', '1970-04-29', current_timestamp, current_timestamp),
+    ('Tim Robbins', 'https://www.imdb.com/name/nm0000209/mediaviewer/rm3195118080', 'Tim Robbins is an American actor, screenwriter, director, producer, and musician.', '1958-10-16', current_timestamp, current_timestamp),
+    ('Al Pacino', 'https://www.imdb.com/name/nm0000199/mediaviewer/rm3195118080', 'Al Pacino is an American actor and filmmaker.', '1940-04-25', current_timestamp, current_timestamp),
+    ('Ellen Page', 'https://www.imdb.com/name/nm0680983/mediaviewer/rm3195118080', 'Elliot Page is a Canadian actor and producer.', '1987-02-21', current_timestamp, current_timestamp),
+    ('Natalie Portman', 'https://www.imdb.com/name/nm0000204/mediaviewer/rm3195118080', 'Natalie Portman is an Israeli-born American actress, director, and producer.', '1981-06-09', current_timestamp, current_timestamp),
+    ('Carrie-Anne Moss', 'https://www.imdb.com/name/nm0005251/mediaviewer/rm3195118080', 'Carrie-Anne Moss is a Canadian actress.', '1967-08-21', current_timestamp, current_timestamp),
+    ('Edward Norton', 'https://www.imdb.com/name/nm0001570/mediaviewer/rm3195118080', 'Edward Norton is an American actor and filmmaker.', '1969-08-18', current_timestamp, current_timestamp),
+    ('David Fincher', 'https://www.imdb.com/name/nm0000399/mediaviewer/rm3195118080', 'David Fincher is an American director and producer.', '1962-08-28', current_timestamp, current_timestamp),
+    ('Ridley Scott', 'https://www.imdb.com/name/nm0000631/mediaviewer/rm3195118080', 'Ridley Scott is an English director and producer.', '1937-11-30', current_timestamp, current_timestamp),
+    ('James Cameron', 'https://www.imdb.com/name/nm0000116/mediaviewer/rm3195118080', 'James Cameron is a Canadian filmmaker and environmentalist.', '1954-08-16', current_timestamp, current_timestamp),
+    ('Christopher Nolan', 'https://www.imdb.com/name/nm0634240/mediaviewer/rm3195118080', 'Christopher Nolan is a British-American film director, producer, and screenwriter.', '1970-07-30', current_timestamp, current_timestamp),
+    ('Quentin Tarantino', 'https://www.imdb.com/name/nm0000233/mediaviewer/rm3195118080', 'Quentin Tarantino is an American film director, screenwriter, producer, and actor.', '1963-03-27', current_timestamp, current_timestamp),
+    ('Robert De Niro', 'https://www.imdb.com/name/nm0000134/mediaviewer/rm3195118080', 'Robert De Niro is an American actor, producer, and director.', '1943-08-17', current_timestamp, current_timestamp);
+
+DELETE FROM filmographies;
+INSERT INTO filmographies ("movieId", "personId", "filmographyTypeId", "createdAt", "updatedAt")
+VALUES
+    ((SELECT id FROM movies WHERE name='The Shawshank Redemption'), (SELECT id FROM people WHERE name='Morgan Freeman'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Shawshank Redemption'), (SELECT id FROM people WHERE name='Tim Robbins'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Godfather'), (SELECT id FROM people WHERE name='Marlon Brando'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Godfather'), (SELECT id FROM people WHERE name='Al Pacino'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Inception'), (SELECT id FROM people WHERE name='Leonardo DiCaprio'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Inception'), (SELECT id FROM people WHERE name='Joseph Gordon-Levitt'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Dark Knight'), (SELECT id FROM people WHERE name='Christian Bale'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Dark Knight'), (SELECT id FROM people WHERE name='Heath Ledger'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Pulp Fiction'), (SELECT id FROM people WHERE name='John Travolta'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Pulp Fiction'), (SELECT id FROM people WHERE name='Uma Thurman'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Forrest Gump'), (SELECT id FROM people WHERE name='Tom Hanks'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Matrix'), (SELECT id FROM people WHERE name='Keanu Reeves'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Fight Club'), (SELECT id FROM people WHERE name='Brad Pitt'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Gladiator'), (SELECT id FROM people WHERE name='Russell Crowe'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Avatar'), (SELECT id FROM people WHERE name='Sam Worthington'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Inception'), (SELECT id FROM people WHERE name='Ellen Page'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Matrix'), (SELECT id FROM people WHERE name='Carrie-Anne Moss'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Fight Club'), (SELECT id FROM people WHERE name='Edward Norton'), (SELECT id FROM "filmographyTypes" WHERE name='Actor'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='The Dark Knight'), (SELECT id FROM people WHERE name='Christopher Nolan'), (SELECT id FROM "filmographyTypes" WHERE name='Director'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Pulp Fiction'), (SELECT id FROM people WHERE name='Quentin Tarantino'), (SELECT id FROM "filmographyTypes" WHERE name='Director'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Gladiator'), (SELECT id FROM people WHERE name='Ridley Scott'), (SELECT id FROM "filmographyTypes" WHERE name='Director'), current_timestamp, current_timestamp),
+    ((SELECT id FROM movies WHERE name='Avatar'), (SELECT id FROM people WHERE name='James Cameron'), (SELECT id FROM "filmographyTypes" WHERE name='Director'), current_timestamp, current_timestamp);
+
+DELETE FROM votes;
+INSERT INTO votes (email, grade, "movieId", "createdAt", "updatedAt")
+VALUES
+    ('user1@example.com', 9, (SELECT id FROM movies WHERE name='The Shawshank Redemption'), current_timestamp, current_timestamp),
+    ('user2@example.com', 10, (SELECT id FROM movies WHERE name='The Godfather'), current_timestamp, current_timestamp),
+    ('user3@example.com', 8, (SELECT id FROM movies WHERE name='Inception'), current_timestamp, current_timestamp),
+    ('user4@example.com', 9, (SELECT id FROM movies WHERE name='The Dark Knight'), current_timestamp, current_timestamp),
+    ('user5@example.com', 8, (SELECT id FROM movies WHERE name='Pulp Fiction'), current_timestamp, current_timestamp),
+    ('user6@example.com', 9, (SELECT id FROM movies WHERE name='Forrest Gump'), current_timestamp, current_timestamp),
+    ('user7@example.com', 10, (SELECT id FROM movies WHERE name='The Matrix'), current_timestamp, current_timestamp),
+    ('user8@example.com', 9, (SELECT id FROM movies WHERE name='Fight Club'), current_timestamp, current_timestamp),
+    ('user9@example.com', 8, (SELECT id FROM movies WHERE name='Gladiator'), current_timestamp, current_timestamp),
+    ('user10@example.com', 8, (SELECT id FROM movies WHERE name='Avatar'), current_timestamp, current_timestamp);

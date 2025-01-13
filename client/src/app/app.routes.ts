@@ -1,18 +1,14 @@
-import type {Route} from '@angular/router';
+import type {Routes} from '@angular/router';
 import {MovieListComponent} from './movie-list/movie-list.component';
 import {MovieDetailComponent} from './movie-detail/movie-detail.component';
 import {PersonListComponent} from './person-list/person-list.component';
 import {PersonDetailComponent} from './person-detail/person-detail.component';
 
-export const routes: Route[] = [
-  {path: '', redirectTo: '/movies', pathMatch: 'full'},
-  {
+export const routes: Routes = [
+  {path: '', redirectTo: '/movies', pathMatch: 'full'}, {
     path: 'movies',
-    component: MovieListComponent,
-    children: [{path: ':id', component: MovieDetailComponent}]
-  },
-  {
+    component: MovieListComponent
+  }, {path: 'movies/:id', component: MovieDetailComponent}, {
     path: 'staffs',
-    component: PersonListComponent,
-    children: [{path: ':id', component: PersonDetailComponent}]}
-];
+    component: PersonListComponent
+  }, {path: 'staffs/:id', component: PersonDetailComponent}];

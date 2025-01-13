@@ -15,7 +15,7 @@ export class MovieService {
     return this.http.get<Movie[]>(`${this.apiUrl}?searchNames=${searchTerm}`);
   }
 
-  getMovie(id: number): Observable<Movie> {
+  getMovie(id: string): Observable<Movie> {
     return this.http.get<Movie>(`${this.apiUrl}/${id}`);
   }
 

@@ -5,10 +5,9 @@ import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, NgbNavItem, NgbNav, NgbNavOutlet, NgIf],
+  imports: [RouterOutlet, RouterLink, NgbNavItem, NgbNav, NgbNavOutlet],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  standalone: true
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   title = 'Movies';

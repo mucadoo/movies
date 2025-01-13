@@ -23,8 +23,8 @@ export class MovieDetailComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.movieService.getMovies(id).subscribe(data => {
-        this.selectedMovie = data[0]; // Assuming the API returns an array
+      this.movieService.getMovie(id).subscribe(data => {
+        this.selectedMovie = data;
       });
     }
   }
