@@ -30,11 +30,9 @@ export class AppComponent implements OnInit {
   constructor(private router: Router, private route: ActivatedRoute) {}
 
   ngOnInit() {
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(() => {
-      this.updateDetailState();
-    });
-
-    this.route.params.subscribe(() => {
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
       this.updateDetailState();
     });
   }
@@ -55,11 +53,6 @@ export class AppComponent implements OnInit {
     } else {
       this.personId = null;
     }
-
-    console.log('Show Movie Detail:', this.showMovieDetail);
-    console.log('Show People Detail:', this.showPeopleDetail);
-    console.log('Movie ID:', this.movieId);
-    console.log('Person ID:', this.personId);
   }
 
   private hasIdInUrl(url: string): boolean {
