@@ -1,11 +1,23 @@
-<div>
-  <input [(ngModel)]="searchTerm" (keyup)="updatePersonList()" placeholder="Search Cast & Crew" class="form-control mb-2">
-  <button class="btn btn-primary mb-2" (click)="openPersonModal()">Add Person</button>
-  <div *ngFor="let person of people" class="media mb-2" (click)="openPersonModal(person)">
-    <img [src]="person.poster_link" alt="{{ person.name }}" class="img-thumbnail mr-3" style="width: 25%;">
+<div class="tab-pane" id="persons">
+  <div class="row">
+    <div class="col-md-9">
+      <div class="form-group">
+        <label class="sr-only" for="searchPerson">Search Cast & Crew</label>
+        <input id="searchPerson" type="text" class="form-control" placeholder="Search Cast & Crew"
+               [(ngModel)]="searchPerson" (keyup)="updatePersonList()">
+      </div>
+    </div>
+    <div class="col-md-3">
+      <button (click)="addPerson()" type="button" class="btn btn-default">
+        <span class="glyphicon glyphicon-plus"></span>
+      </button>
+    </div>
+  </div>
+  <div class="media" *ngFor="let person of persons" (click)="showPerson(person)">
+    <img class="media-object img-thumbnail pull-left text-surrounded"
+         [src]="person.poster_link" alt="">
     <div class="media-body">
-      <h5 class="mt-0">{{ person.name }}</h5>
-      <p>{{ person.resume }}</p>
+      <h4 class="media-heading">{{ person.name }}</h4>
     </div>
   </div>
 </div>

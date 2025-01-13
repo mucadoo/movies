@@ -1,8 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PersonService } from '../person.service';
-import { Person } from '../person.model';
-import { PersonModalComponent } from '../person-modal/person-modal.component';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {NgForOf} from '@angular/common';
 
@@ -12,36 +9,25 @@ import {NgForOf} from '@angular/common';
   imports: [
     FormsModule,
     NgForOf
-  ]
+  ],
+  styleUrls: ['./person-list.component.scss']
 })
-export class PersonListComponent implements OnInit {
-  people: Person[] = [];
-  searchTerm: string = '';
+export class PersonListComponent {
+  searchPerson: string = '';
+  persons: any[] = [];
 
-  constructor(private personService: PersonService, private modalService: NgbModal) {}
-
-  ngOnInit(): void {
-    this.updatePersonList();
+  constructor(private router: Router) {
   }
 
   updatePersonList(): void {
-    this.personService.getPeople(this.searchTerm).subscribe(people => this.people = people);
+    // Implement person list update logic here
   }
 
-  openPersonModal(person?: Person): void {
-    const modalRef = this.modalService.open(PersonModalComponent);
-    modalRef.componentInstance.person = person ? { ...person } : {};
+  showPerson(person: any): void {
+    this.router.navigate(['/persons', person.id]);
+  }
 
-    modalRef.result.then((result) => {
-      if (result) {
-        if (result.id) {
-          this.personService.updatePerson(result).subscribe(() => this.updatePersonList());
-        } else {
-          this.personService.createPerson(result).subscribe(() => this.updatePersonList());
-        }
-      }
-    }, (reason) => {
-      console.log(`Dismissed: ${reason}`);
-    });
+  addPerson(): void {
+    // Implement add person logic here
   }
 }

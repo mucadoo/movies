@@ -1,54 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../movie.service';
-import { Movie } from '../movie.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MovieModalComponent } from '../movie-modal/movie-modal.component';
-import {DatePipe, NgIf} from '@angular/common';
+import {NgbNavItem} from '@ng-bootstrap/ng-bootstrap';
+import {DatePipe, NgForOf, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-movie-detail',
+  templateUrl: './movie-detail.component.html',
   imports: [
+    NgbNavItem,
+    NgForOf,
     DatePipe,
     NgIf
   ],
-  templateUrl: './movie-detail.component.html'
+  styleUrls: ['./movie-detail.component.scss']
 })
 export class MovieDetailComponent implements OnInit {
-  movie: Movie | undefined;
+  selectedMovie: any;
 
-  constructor(
-    private route: ActivatedRoute,
-    private movieService: MovieService,
-    private modalService: NgbModal
-  ) {}
+  constructor(private route: ActivatedRoute, private movieService: MovieService) { }
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.movieService.getMovie(id).subscribe(movie => this.movie = movie);
-  }
-
-  openMovieModal(movie: Movie | undefined): void {
-    if (movie) {
-      const modalRef = this.modalService.open(MovieModalComponent);
-      modalRef.componentInstance.movie = movie;
-      modalRef.result.then((result) => {
-        if (result) {
-          this.movieService.updateMovie(result).subscribe(updatedMovie => {
-            this.movie = updatedMovie;
-          });
-        }
-      }, (reason) => {
-        console.log('Dismissed', reason);
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.movieService.getMovies(id).subscribe(data => {
+        this.selectedMovie = data[0]; // Assuming the API returns an array
       });
     }
   }
 
-  deleteMovie(id: number | undefined): void {
-    if (id !== undefined) {
-      this.movieService.deleteMovie(id).subscribe(() => {
-        console.log('Movie deleted');
-      });
-    }
+  rateMovie(movie: any): void {
+    // Implement rate movie logic here
+  }
+
+  editMovie(movie: any): void {
+    // Implement edit movie logic here
+  }
+
+  deleteMovie(movie: any): void {
+    // Implement delete movie logic here
+  }
+
+  manageStars(star: number): void {
+    // Implement star management logic here
   }
 }

@@ -1,23 +1,56 @@
-<div *ngIf="movie" class="well">
+<div class="card" *ngIf="selectedMovie">
   <div class="row">
     <div class="col-md-9">
-      <h2>{{ movie.name }} ({{ movie.year }})</h2>
+      <h2>{{ selectedMovie.name }} ({{ selectedMovie.year }})</h2>
     </div>
     <div class="col-md-3">
-      <div class="pull-right btn-group">
-        <button class="btn btn-default btn-lg" (click)="openMovieModal(movie)"><span class="glyphicon glyphicon-edit"></span></button>
-        <button class="btn btn-default btn-lg" (click)="deleteMovie(movie.id)"><span class="glyphicon glyphicon-trash"></span></button>
+      <div class="btn-group pull-right">
+        <button type="button" class="btn btn-default btn-lg" (click)="rateMovie(selectedMovie)">
+          <span class="glyphicon glyphicon-star"></span>
+        </button>
+        <button type="button" class="btn btn-default btn-lg" (click)="editMovie(selectedMovie)">
+          <span class="glyphicon glyphicon-edit"></span>
+        </button>
+        <button type="button" class="btn btn-default btn-lg" (click)="deleteMovie(selectedMovie)">
+          <span class="glyphicon glyphicon-trash"></span>
+        </button>
       </div>
     </div>
   </div>
   <hr>
-  <img [src]="movie.poster_link" alt="" class="img-thumbnail pull-left text-surrounded img-responsive">
-  <p class="lead"><strong>Summary:</strong> {{ movie.summary_text }}</p>
-  <p><strong>Storyline:</strong> {{ movie.storyline }}</p>
-  <p><strong>Country:</strong> {{ movie.country }}</p>
-  <p><strong>Language:</strong> {{ movie.language }}</p>
-  <p><strong>Release Date:</strong> {{ movie.release_date | date }}</p>
-  <p><strong>Runtime (min):</strong> {{ movie.running_time }}</p>
-  <p><strong>Grade:</strong> {{ movie.grade }}</p>
-  <!-- Add genres and cast & crew sections as needed -->
+  <img class="img-responsive img-thumbnail pull-left text-surrounded" [src]="selectedMovie.poster_link" alt="">
+  <p class="lead"><strong>Summary:</strong> {{ selectedMovie.summary_text }}</p>
+  <p><strong>Storyline:</strong> {{ selectedMovie.storyline }}</p>
+  <p><strong>Country:</strong> {{ selectedMovie.country }}</p>
+  <p><strong>Language:</strong> {{ selectedMovie.language }}</p>
+  <p><strong>Release Date:</strong> {{ selectedMovie.release_date | date }}</p>
+  <p><strong>Runtime (min):</strong> {{ selectedMovie.running_time }}</p>
+  <p><strong>Grade:</strong> {{ selectedMovie.grade }}</p>
+  <div>
+    <label>Genres</label>
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let genre of selectedMovie.genres">{{ genre.name }}</li>
+    </ul>
+  </div>
+  <div>
+    <label>Cast & Crew</label>
+    <ul class="nav nav-tabs" role="tablist">
+      <li role="presentation" class="nav-item" *ngFor="let type of selectedMovie.filmographyTypes; let i = index">
+        <a [ngbNavItem]="i + 1" class="nav-link" [class.active]="i === 0">{{ type.name }}</a>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div *ngFor="let type of selectedMovie.filmographyTypes; let i = index" role="tabpanel"
+           [class.tab-pane]="true" [class.fade]="true" [class.show]="i === 0" [class.active]="i === 0">
+        <div class="col-md-2 picture-margin" *ngFor="let staff of type.staffs">
+          <div class="thumbnail">
+            <img [src]="staff.poster_link" alt="">
+            <div class="caption">
+              <h6>{{ staff.name }}</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

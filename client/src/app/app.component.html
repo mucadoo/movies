@@ -1,25 +1,32 @@
 <div class="container">
-  <nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="#">{{ title }}</a>
-    <div class="collapse navbar-collapse">
-      <ul class="navbar-nav mr-auto">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/movies">Movies</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/people">Cast & Crew</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/genres">Genres</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/filmographies">Filmographies</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/votes">Votes</a>
-        </li>
-      </ul>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <ul ngbNav #nav="ngbNav" class="nav-tabs" role="tablist">
+          <li [ngbNavItem]="1" class="nav-item">
+            <a ngbNavLink class="nav-link active" [routerLink]="['/movies']">Movies</a>
+          </li>
+          <li [ngbNavItem]="2" class="nav-item">
+            <a ngbNavLink class="nav-link" [routerLink]="['/staffs']">Cast & Crew</a>
+          </li>
+        </ul>
+        <div [ngbNavOutlet]="nav" class="tab-content">
+          <ng-container *ngIf="nav">
+            <router-outlet></router-outlet>
+          </ng-container>
+        </div>
+      </div>
     </div>
-  </nav>
-  <router-outlet></router-outlet>
+    <div class="col-lg-8 mainContent">
+      <router-outlet name="details"></router-outlet>
+    </div>
+  </div>
+  <hr>
+  <footer>
+    <div class="row">
+      <div class="col-lg-12">
+        <p>&copy; Your Website 2025</p>
+      </div>
+    </div>
+  </footer>
 </div>

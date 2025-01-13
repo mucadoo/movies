@@ -1,11 +1,23 @@
-<div>
-  <input [(ngModel)]="searchTerm" (keyup)="updateMovieList()" placeholder="Search Movie" class="form-control mb-2">
-  <button class="btn btn-primary mb-2" (click)="openMovieModal()">Add Movie</button>
-  <div *ngFor="let movie of movies" class="media mb-2" (click)="openMovieModal(movie)">
-    <img [src]="movie.poster_link" alt="{{ movie.name }}" class="img-thumbnail mr-3" style="width: 25%;">
+<div class="tab-pane active" id="movies">
+  <div class="row">
+    <div class="col-md-9">
+      <div class="form-group">
+        <label class="sr-only" for="searchMovie">Search Movie</label>
+        <input id="searchMovie" type="text" class="form-control" placeholder="Search Movie"
+               [(ngModel)]="searchMovie" (keyup)="updateMovieList()">
+      </div>
+    </div>
+    <div class="col-md-3">
+      <button (click)="addMovie()" type="button" class="btn btn-default">
+        <span class="glyphicon glyphicon-plus"></span>
+      </button>
+    </div>
+  </div>
+  <div class="media" *ngFor="let movie of movies" (click)="showMovie(movie)">
+    <img class="media-object img-thumbnail pull-left text-surrounded"
+         [src]="movie.poster_link" alt="">
     <div class="media-body">
-      <h5 class="mt-0">{{ movie.name }} ({{ movie.year }})</h5>
-      <p>{{ movie.summary_text }}</p>
+      <h4 class="media-heading">{{ movie.name }} ({{ movie.year }})</h4>
     </div>
   </div>
 </div>

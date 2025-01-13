@@ -1,45 +1,39 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { MovieService } from '../movie.service';
-import { Movie } from '../movie.model';
-import { MovieModalComponent } from '../movie-modal/movie-modal.component';
+import {FormsModule} from '@angular/forms';
+import {NgForOf} from '@angular/common';
 
 @Component({
   selector: 'app-movie-list',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
   templateUrl: './movie-list.component.html',
+  imports: [
+    FormsModule,
+    NgForOf
+  ],
+  styleUrls: ['./movie-list.component.scss']
 })
-export class MovieListComponent {
-  movies: Movie[] = [];
-  searchTerm: string = '';
+export class MovieListComponent implements OnInit {
+  searchMovie: string = '';
+  movies: any[] = [];
 
-  constructor(private movieService: MovieService, private modalService: NgbModal) {}
+  constructor(private movieService: MovieService, private router: Router) { }
 
   ngOnInit(): void {
     this.updateMovieList();
   }
 
   updateMovieList(): void {
-    this.movieService.getMovies(this.searchTerm).subscribe(movies => this.movies = movies);
+    this.movieService.getMovies(this.searchMovie).subscribe(data => {
+      this.movies = data;
+    });
   }
 
-  openMovieModal(movie?: Movie): void {
-    const modalRef = this.modalService.open(MovieModalComponent);
-    modalRef.componentInstance.movie = movie ? { ...movie } : {};
+  showMovie(movie: any): void {
+    this.router.navigate(['/movies', movie.id]);
+  }
 
-    modalRef.result.then((result) => {
-      if (result) {
-        if (result.id) {
-          this.movieService.updateMovie(result).subscribe(() => this.updateMovieList());
-        } else {
-          this.movieService.createMovie(result).subscribe(() => this.updateMovieList());
-        }
-      }
-    }, (reason) => {
-      console.log(`Dismissed: ${reason}`);
-    });
+  addMovie(): void {
+    // Implement add movie logic here
   }
 }
