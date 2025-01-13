@@ -18,8 +18,8 @@
       </div>
     </div>
     <div class="col-lg-8" *ngIf="showMovieDetail || showPeopleDetail">
-      <app-movie-detail *ngIf="showMovieDetail"></app-movie-detail>
-      <app-person-detail *ngIf="showPeopleDetail"></app-person-detail>
+      <app-movie-detail *ngIf="showMovieDetail" [movieId]="movieId"></app-movie-detail>
+      <app-person-detail *ngIf="showPeopleDetail" [personId]="personId"></app-person-detail>
     </div>
   </div>
 </div>

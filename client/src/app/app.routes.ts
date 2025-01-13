@@ -11,14 +11,16 @@ export const routes: Routes = [
     path: 'movies',
     component: AppComponent,
     children: [
-      { path: ':id', component: AppComponent }
+      { path: '', component: MovieListComponent },
+      { path: ':id', component: MovieDetailComponent }
     ]
   },
   {
     path: 'people',
     component: AppComponent,
     children: [
-      { path: ':id', component: AppComponent }
+      { path: '', component: PersonListComponent },
+      { path: ':id', component: PersonDetailComponent }
     ]
   }
 ];

@@ -1,9 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
+import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MovieService } from '../movie.service';
 import { NgbNavItem } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe, NgForOf, NgIf } from '@angular/common';
-import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-movie-detail',
@@ -16,35 +14,28 @@ import { filter } from 'rxjs/operators';
   ],
   styleUrls: ['./movie-detail.component.scss']
 })
-export class MovieDetailComponent implements OnInit {
+export class MovieDetailComponent implements OnInit, OnChanges {
+  @Input() movieId: string | null = null;
   selectedMovie: any;
 
-  constructor(private route: ActivatedRoute, private router: Router, private movieService: MovieService) { }
+  constructor(private movieService: MovieService) { }
 
   ngOnInit(): void {
-    // Subscribe to paramMap changes
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
-      if (id) {
-        this.loadMovieDetail(id);
-      }
-    });
-
-    // Also handle URL changes via router events
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
-        const id = this.route.snapshot.paramMap.get('id');
-        if (id) {
-          this.loadMovieDetail(id);
-        }
-      });
+    this.loadMovieDetail();
   }
 
-  private loadMovieDetail(id: string): void {
-    this.movieService.getMovie(id).subscribe(data => {
-      this.selectedMovie = data;
-    });
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['movieId'] && !changes['movieId'].isFirstChange()) {
+      this.loadMovieDetail();
+    }
+  }
+
+  private loadMovieDetail(): void {
+    if (this.movieId) {
+      this.movieService.getMovie(this.movieId).subscribe(data => {
+        this.selectedMovie = data;
+      });
+    }
   }
 
   rateMovie(movie: any): void {

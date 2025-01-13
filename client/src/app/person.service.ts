@@ -15,7 +15,7 @@ export class PersonService {
     return this.http.get<Person[]>(`${this.apiUrl}?searchNames=${searchTerm}`);
   }
 
-  getPerson(id: number): Observable<Person> {
+  getPerson(id: string): Observable<Person> {
     return this.http.get<Person>(`${this.apiUrl}/${id}`);
   }
 
