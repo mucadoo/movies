@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import {Router, ActivatedRoute, NavigationEnd, RouterLinkActive, RouterLink} from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { NgIf } from '@angular/common';
 import { MovieDetailComponent } from './movie-detail/movie-detail.component';
@@ -15,7 +15,9 @@ import { PersonListComponent } from './person-list/person-list.component';
     MovieDetailComponent,
     PersonDetailComponent,
     MovieListComponent,
-    PersonListComponent
+    PersonListComponent,
+    RouterLinkActive,
+    RouterLink
   ],
   styleUrls: ['./app.component.scss']
 })
