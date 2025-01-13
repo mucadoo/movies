@@ -12,8 +12,8 @@
         </ul>
         <hr>
         <div class="tab-content">
-          <app-movie-list *ngIf="!showPeopleDetail"></app-movie-list>
-          <app-person-list *ngIf="!showMovieDetail"></app-person-list>
+          <app-movie-list *ngIf="showMovieList"></app-movie-list>
+          <app-person-list *ngIf="showPeopleList"></app-person-list>
         </div>
       </div>
     </div>
