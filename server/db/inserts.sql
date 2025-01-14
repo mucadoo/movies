@@ -1,5 +1,5 @@
 DELETE
-FROM "movieGenres";
+FROM "movie_genres";
 DELETE
 FROM filmographies;
 DELETE
@@ -7,7 +7,7 @@ FROM votes;
 DELETE
 FROM genres;
 DELETE
-FROM "filmographyTypes";
+FROM "filmography_types";
 DELETE
 FROM people;
 DELETE
@@ -58,15 +58,15 @@ VALUES ('Urban', current_timestamp, current_timestamp);
 INSERT INTO "genres"("name", "updatedAt", "createdAt")
 VALUES ('Western', current_timestamp, current_timestamp);
 
-INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
 VALUES ('Actor', current_timestamp, current_timestamp);
-INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
 VALUES ('Director', current_timestamp, current_timestamp);
-INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
 VALUES ('Writer', current_timestamp, current_timestamp);
-INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
 VALUES ('Producer', current_timestamp, current_timestamp);
-INSERT INTO "filmographyTypes"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
 VALUES ('Art director', current_timestamp, current_timestamp);
 
 INSERT INTO movies (name, year, running_time, poster_link, release_date, summary_text, storyline, country, language,
@@ -103,7 +103,7 @@ VALUES ('The Shawshank Redemption', 1994, 142, 'https://www.imdb.com/title/tt011
         'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following orders and protecting the world he feels is now his home.',
         'Jake Sully...', 'USA', 'English', current_timestamp, current_timestamp);
 
-INSERT INTO "movieGenres" ("movieId", "genreId", "createdAt", "updatedAt")
+INSERT INTO "movie_genres" ("movieId", "genreId", "createdAt", "updatedAt")
 VALUES
     ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'), (SELECT id FROM genres WHERE name = 'Drama'), current_timestamp, current_timestamp),
     ((SELECT id FROM movies WHERE name = 'The Godfather'), (SELECT id FROM genres WHERE name = 'Crime'), current_timestamp, current_timestamp),
@@ -186,52 +186,52 @@ VALUES ('Morgan Freeman', 'https://www.imdb.com/name/nm0000151/mediaviewer/rm319
 
 INSERT INTO filmographies ("movieId", "personId", "filmographyTypeId", "createdAt", "updatedAt")
 VALUES ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'),
-        (SELECT id FROM people WHERE name = 'Morgan Freeman'), (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'),
+        (SELECT id FROM people WHERE name = 'Morgan Freeman'), (SELECT id FROM "filmography_types" WHERE name = 'Actor'),
         current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'),
-        (SELECT id FROM people WHERE name = 'Tim Robbins'), (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'),
+        (SELECT id FROM people WHERE name = 'Tim Robbins'), (SELECT id FROM "filmography_types" WHERE name = 'Actor'),
         current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Godfather'), (SELECT id FROM people WHERE name = 'Marlon Brando'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Godfather'), (SELECT id FROM people WHERE name = 'Al Pacino'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Inception'), (SELECT id FROM people WHERE name = 'Leonardo DiCaprio'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Inception'), (SELECT id FROM people WHERE name = 'Joseph Gordon-Levitt'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Dark Knight'), (SELECT id FROM people WHERE name = 'Christian Bale'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Dark Knight'), (SELECT id FROM people WHERE name = 'Heath Ledger'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Pulp Fiction'), (SELECT id FROM people WHERE name = 'John Travolta'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Pulp Fiction'), (SELECT id FROM people WHERE name = 'Uma Thurman'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Forrest Gump'), (SELECT id FROM people WHERE name = 'Tom Hanks'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Matrix'), (SELECT id FROM people WHERE name = 'Keanu Reeves'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Fight Club'), (SELECT id FROM people WHERE name = 'Brad Pitt'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Gladiator'), (SELECT id FROM people WHERE name = 'Russell Crowe'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Avatar'), (SELECT id FROM people WHERE name = 'Sam Worthington'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Inception'), (SELECT id FROM people WHERE name = 'Ellen Page'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Matrix'), (SELECT id FROM people WHERE name = 'Carrie-Anne Moss'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Fight Club'), (SELECT id FROM people WHERE name = 'Edward Norton'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Actor'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Actor'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'The Dark Knight'),
         (SELECT id FROM people WHERE name = 'Christopher Nolan'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Director'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Director'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Pulp Fiction'), (SELECT id FROM people WHERE name = 'Quentin Tarantino'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Director'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Director'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Gladiator'), (SELECT id FROM people WHERE name = 'Ridley Scott'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Director'), current_timestamp, current_timestamp),
+        (SELECT id FROM "filmography_types" WHERE name = 'Director'), current_timestamp, current_timestamp),
        ((SELECT id FROM movies WHERE name = 'Avatar'), (SELECT id FROM people WHERE name = 'James Cameron'),
-        (SELECT id FROM "filmographyTypes" WHERE name = 'Director'), current_timestamp, current_timestamp);
+        (SELECT id FROM "filmography_types" WHERE name = 'Director'), current_timestamp, current_timestamp);
 
 INSERT INTO votes (email, grade, "movieId", "createdAt", "updatedAt")
 VALUES ('user1@example.com', 9, (SELECT id FROM movies WHERE name = 'The Shawshank Redemption'), current_timestamp,

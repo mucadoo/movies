@@ -5,13 +5,13 @@ services:
     image: postgres:13
     container_name: postgres_container
     environment:
-      POSTGRES_DB: movies
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "${DB_PORT}:${DB_PORT}"
 
   node:
     build:
@@ -19,15 +19,16 @@ services:
       dockerfile: Dockerfile
     container_name: node_container
     ports:
-      - "3000:3000"
+      - "${APP_PORT}:${APP_PORT}"
     depends_on:
       - postgres
     environment:
-      DB_USERNAME: postgres
-      DB_PASSWORD: admin
-      DB_NAME: movies
-      DB_HOST: postgres
-      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      APP_PORT: ${APP_PORT}
     volumes:
       - ./server:/usr/src/app/server
 

@@ -1,7 +1,7 @@
 'use strict';
 module.exports = {
     up: function (queryInterface, Sequelize) {
-        return queryInterface.createTable('movieGenres', {
+        return queryInterface.createTable('movie_genres', {
             movieId: {
                 type: Sequelize.INTEGER,
                 primaryKey: true,
@@ -31,6 +31,6 @@ module.exports = {
         });
     },
     down: function (queryInterface, Sequelize) {
-        return queryInterface.dropTable('movieGenres');
+        return queryInterface.dropTable('movie_genres');
     }
 };

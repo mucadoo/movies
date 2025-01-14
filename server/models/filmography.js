@@ -1,22 +1,41 @@
-'use strict';
-module.exports = function (sequelize, DataTypes) {
-    var filmography = sequelize.define('filmography', {}, {
-        classMethods: {
-            associate: function (models) {
-                filmography.belongsTo(models.person, {
-                    foreignKey: 'personId',
-                    as: 'person',
-                });
-                filmography.belongsTo(models.movie, {
-                    foreignKey: 'movieId',
-                    as: 'movie',
-                });
-                filmography.belongsTo(models.filmographyType, {
-                    foreignKey: 'filmographyTypeId',
-                    as: 'filmographyType',
-                });
-            }
-        }
-    });
-    return filmography;
-};
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
+
+const Filmography = sequelize.define('Filmography', {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+    },
+    movieId: {
+        type: DataTypes.INTEGER,
+        references: {
+            model: 'Movies',
+            key: 'id',
+        },
+    },
+    personId: {
+        type: DataTypes.INTEGER,
+        references: {
+            model: 'People',
+            key: 'id',
+        },
+    },
+    filmographyTypeId: {
+        type: DataTypes.INTEGER,
+        references: {
+            model: 'FilmographyTypes',
+            key: 'id',
+        },
+    },
+    createdAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+    updatedAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+}, {tableName: 'filmographies'});
+
+module.exports = Filmography;

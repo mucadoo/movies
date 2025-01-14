@@ -1,37 +1,35 @@
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
 const Sequelize = require('sequelize');
-const basename = path.basename(__filename);
-const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/../config/config.js')[env];
-const db = {};
+const sequelize = require('../config/database');
 
-let sequelize;
-if (config.use_env_variable) {
-    sequelize = new Sequelize(process.env[config.use_env_variable], config);
-} else {
-    sequelize = new Sequelize(config.database, config.username, config.password, config);
-}
+const Movie = require('./movie');
+const Person = require('./person');
+const Vote = require('./vote');
+const Genre = require('./genre');
+const MovieGenre = require('./movieGenre');
+const Filmography = require('./filmography');
+const FilmographyType = require('./filmographyType');
 
-fs
-    .readdirSync(__dirname)
-    .filter(file => {
-        return (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js');
-    })
-    .forEach(file => {
-        const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
-        db[model.name] = model;
-    });
+// Relationships
+Movie.belongsToMany(Genre, { through: MovieGenre, foreignKey: 'movieId' });
+Genre.belongsToMany(Movie, { through: MovieGenre, foreignKey: 'genreId' });
 
-Object.keys(db).forEach(modelName => {
-    if (db[modelName].associate) {
-        db[modelName].associate(db);
-    }
-});
+Movie.belongsToMany(Person, { through: Filmography, foreignKey: 'movieId' });
+Person.belongsToMany(Movie, { through: Filmography, foreignKey: 'personId' });
 
-db.sequelize = sequelize;
-db.Sequelize = Sequelize;
+Filmography.belongsTo(Movie, { foreignKey: 'movieId' });
+Filmography.belongsTo(Person, { foreignKey: 'personId' });
+Filmography.belongsTo(FilmographyType, { foreignKey: 'filmographyTypeId' });
 
-module.exports = db;
+Movie.hasMany(Filmography, { foreignKey: 'movieId' });
+Person.hasMany(Filmography, { foreignKey: 'personId' });
+
+module.exports = {
+    sequelize,
+    Movie,
+    Person,
+    Vote,
+    Genre,
+    MovieGenre,
+    Filmography,
+    FilmographyType
+};

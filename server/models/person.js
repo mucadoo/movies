@@ -1,19 +1,32 @@
-'use strict';
-module.exports = function (sequelize, DataTypes) {
-    var person = sequelize.define('person', {
-        name: DataTypes.STRING,
-        poster_link: DataTypes.STRING,
-        resume: DataTypes.TEXT,
-        born: DataTypes.DATEONLY
-    }, {
-        classMethods: {
-            associate: function (models) {
-                person.hasMany(models.filmography, {
-                    foreignKey: 'personId',
-                    as: 'filmographies',
-                });
-            }
-        }
-    });
-    return person;
-};
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
+
+const Person = sequelize.define('Person', {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+    },
+    name: {
+        type: DataTypes.STRING,
+    },
+    poster_link: {
+        type: DataTypes.STRING,
+    },
+    resume: {
+        type: DataTypes.TEXT,
+    },
+    born: {
+        type: DataTypes.DATE,
+    },
+    createdAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+    updatedAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+}, {tableName: 'people'});
+
+module.exports = Person;

@@ -7,12 +7,12 @@ import { Movie } from './movie.model';
   providedIn: 'root'
 })
 export class MovieService {
-  private apiUrl = 'http://localhost:3000/movies';
+  private apiUrl = 'http://localhost:3000/api/movies';
 
   constructor(private http: HttpClient) {}
 
   getMovies(searchTerm: string): Observable<Movie[]> {
-    return this.http.get<Movie[]>(`${this.apiUrl}?searchNames=${searchTerm}`);
+    return this.http.get<Movie[]>(`${this.apiUrl}?name=${searchTerm}`);
   }
 
   getMovie(id: string): Observable<Movie> {

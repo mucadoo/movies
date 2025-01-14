@@ -17,7 +17,7 @@ RUN npm install
 COPY server ./
 
 # Expose the port the app runs on
-EXPOSE 3000
+EXPOSE $APP_PORT
 
 # Add entrypoint script
 COPY server/docker-entrypoint.sh /usr/src/app/server/

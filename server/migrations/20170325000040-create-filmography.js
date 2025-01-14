@@ -25,7 +25,7 @@ module.exports = {
             filmographyTypeId: {
                 type: Sequelize.INTEGER,
                 references: {
-                    model: 'filmographyTypes',
+                    model: 'filmography_types',
                     key: 'id',
                 },
             },

@@ -1,34 +1,47 @@
-'use strict';
-module.exports = function (sequelize, DataTypes) {
-    var movie = sequelize.define('movie', {
-        name: DataTypes.STRING,
-        year: DataTypes.INTEGER,
-        running_time: DataTypes.INTEGER,
-        poster_link: DataTypes.STRING,
-        release_date: DataTypes.DATEONLY,
-        summary_text: DataTypes.TEXT,
-        storyline: DataTypes.TEXT,
-        country: DataTypes.STRING,
-        language: DataTypes.STRING
-    }, {
-        classMethods: {
-            associate: function (models) {
-                movie.hasMany(models.vote, {
-                    foreignKey: 'movieId',
-                    as: 'votes',
-                });
-                movie.belongsToMany(models.genre, {
-                    through: 'movieGenres',
-                    foreignKey: 'movieId',
-                    otherKey: 'genreId',
-                    as: 'genres',
-                });
-                movie.hasMany(models.filmography, {
-                    foreignKey: 'movieId',
-                    as: 'filmographies',
-                });
-            }
-        }
-    });
-    return movie;
-};
+const {DataTypes} = require('sequelize');
+const sequelize = require('../config/database');
+
+const Movie = sequelize.define('Movie', {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+    },
+    name: {
+        type: DataTypes.STRING,
+    },
+    year: {
+        type: DataTypes.INTEGER,
+    },
+    running_time: {
+        type: DataTypes.INTEGER,
+    },
+    poster_link: {
+        type: DataTypes.STRING,
+    },
+    release_date: {
+        type: DataTypes.DATE,
+    },
+    summary_text: {
+        type: DataTypes.TEXT,
+    },
+    storyline: {
+        type: DataTypes.TEXT,
+    },
+    country: {
+        type: DataTypes.STRING,
+    },
+    language: {
+        type: DataTypes.STRING,
+    },
+    createdAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+    updatedAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+    },
+}, {tableName: 'movies'});
+
+module.exports = Movie;

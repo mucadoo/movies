@@ -1,137 +1,48 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const finale = require('finale-rest');
-const http = require('http');
-const models = require('./models/index');
-const sequelize = models.sequelize;
+const { sequelize } = require('./models');
+const movieRoutes = require('./routes/movieRoutes');
+const personRoutes = require('./routes/personRoutes');
+const voteRoutes = require('./routes/voteRoutes');
+const filmographyRoutes = require('./routes/filmographyRoutes');
+const winston = require('winston');
 
 const app = express();
-const router = express.Router();
 
-app.use(cors()); // Using cors package for CORS handling
-app.use(express.json()); // Built-in body parsing
-app.use(express.urlencoded({ extended: false })); // Built-in body parsing
+// Use CORS middleware
+app.use(cors({
+    origin: 'http://localhost:4200', // Allow requests from this origin
+}));
 
-app.use(router);
+app.use(express.json());
+app.use('/api', movieRoutes);
+app.use('/api', personRoutes);
+app.use('/api', voteRoutes);
+app.use('/api', filmographyRoutes);
 
-const server = http.createServer(app);
-
-// Initialize Finale
-finale.initialize({
-    app: app,
-    sequelize: sequelize
+// Logger setup
+const logger = winston.createLogger({
+    level: 'info',
+    format: winston.format.combine(
+        winston.format.colorize(),
+        winston.format.timestamp(),
+        winston.format.printf(({ timestamp, level, message }) => `${timestamp} ${level}: ${message}`)
+    ),
+    transports: [new winston.transports.Console()]
 });
 
-// Create REST resources with Finale
-const movieResource = finale.resource({
-    model: models.movie,
-    endpoints: ['/movies', '/movies/:id'],
-    search: {
-        param: 'searchNames',
-        attributes: ['name']
-    }
-});
-
-const genreResource = finale.resource({
-    model: models.genre,
-    endpoints: ['/genres', '/genres/:id']
-});
-
-const voteResource = finale.resource({
-    model: models.vote,
-    endpoints: ['/votes', '/votes/:id']
-});
-
-const filmographyResource = finale.resource({
-    model: models.filmography,
-    endpoints: ['/filmographies', '/filmographies/:id']
-});
-
-const personResource = finale.resource({
-    model: models.person,
-    endpoints: ['/people', '/people/:id'],
-    search: {
-        param: 'searchNames',
-        attributes: ['name']
-    }
-});
-
-const filmographyTypeResource = finale.resource({
-    model: models.filmographyType,
-    endpoints: ['/filmographyTypes', '/filmographyTypes/:id']
-});
-
-// Custom routes
-router.delete('/movies/:id/genres', (req, res) => {
-    models.movieGenres.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo))
-        .catch(err => res.status(500).json({ error: err.message }));
-});
-
-router.post('/movies/:id/genres', async (req, res) => {
+const startServer = async () => {
     try {
-        let ret = [];
-        for (const item of Object.values(req.body)) {
-            const genre = await models.genre.findOne({ where: { id: item.id } });
-            const movie = await models.movie.findOne({ where: { id: req.params.id } });
-            const result = await movie.addGenre(genre);
-            ret.push(result);
-        }
-        res.json(ret);
+        await sequelize.authenticate();
+        logger.info('Database connected!');
+
+        app.listen(process.env.APP_PORT, () => {
+            logger.info(`Server is running on port ${process.env.APP_PORT}`);
+        });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        logger.error('Unable to connect to the database:', err);
     }
-});
+};
 
-router.delete('/movies/:id/filmographies', (req, res) => {
-    models.filmography.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo))
-        .catch(err => res.status(500).json({ error: err.message }));
-});
-
-router.post('/movies/:id/filmographies', async (req, res) => {
-    try {
-        let ret = [];
-        for (const item of Object.values(req.body)) {
-            const result = await models.filmography.create({ movieId: req.params.id, personId: item.personId, filmographyTypeId: item.filmographyTypeId });
-            ret.push(result);
-        }
-        res.json(ret);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
-
-router.delete('/people/:id/filmographies', (req, res) => {
-    models.filmography.destroy({ where: { personId: req.params.id } })
-        .then(todo => res.json(todo))
-        .catch(err => res.status(500).json({ error: err.message }));
-});
-
-router.post('/people/:id/filmographies', async (req, res) => {
-    try {
-        let ret = [];
-        for (const item of Object.values(req.body)) {
-            const result = await models.filmography.create({ movieId: item.movieId, personId: req.params.id, filmographyTypeId: item.filmographyTypeId });
-            ret.push(result);
-        }
-        res.json(ret);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
-
-router.delete('/movies/:id/votes', (req, res) => {
-    models.vote.destroy({ where: { movieId: req.params.id } })
-        .then(todo => res.json(todo))
-        .catch(err => res.status(500).json({ error: err.message }));
-});
-
-app.use(router);
-
-// Start server
-sequelize.sync().then(() => {
-    server.listen(3000, () => {
-        console.log('Server listening on port 3000');
-    });
-});
+startServer();
