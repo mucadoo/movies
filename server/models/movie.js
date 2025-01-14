@@ -1,7 +1,7 @@
-const {DataTypes} = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Movie = sequelize.define('Movie', {
+const Movie = sequelize.define('movie', {
     id: {
         type: DataTypes.INTEGER,
         autoIncrement: true,
@@ -9,39 +9,53 @@ const Movie = sequelize.define('Movie', {
     },
     name: {
         type: DataTypes.STRING,
+        field: 'name'
     },
     year: {
         type: DataTypes.INTEGER,
+        field: 'year'
     },
-    running_time: {
+    runningTime: {
         type: DataTypes.INTEGER,
+        field: 'running_time'
     },
-    poster_link: {
+    posterLink: {
         type: DataTypes.STRING,
+        field: 'poster_link'
     },
-    release_date: {
+    releaseDate: {
         type: DataTypes.DATE,
+        field: 'release_date'
     },
-    summary_text: {
+    summaryText: {
         type: DataTypes.TEXT,
+        field: 'summary_text'
     },
     storyline: {
         type: DataTypes.TEXT,
+        field: 'storyline'
     },
     country: {
         type: DataTypes.STRING,
+        field: 'country'
     },
     language: {
         type: DataTypes.STRING,
+        field: 'language'
     },
     createdAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'created_at'
     },
     updatedAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'updated_at'
     },
-}, {tableName: 'movies'});
+}, {
+    tableName: 'movies',
+    underscored: true,
+});
 
 module.exports = Movie;

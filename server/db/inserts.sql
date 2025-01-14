@@ -13,64 +13,64 @@ FROM people;
 DELETE
 FROM movies;
 
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Action', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Adventure', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Crime', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Drama', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Fantasy', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Historical', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Historical fiction', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Horror', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Magical realism', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Mystery', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Paranoid', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Philosophical', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Political', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Romance', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Saga', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Satire', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Science fiction', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Slice of Life', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Speculative', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Thriller', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Urban', current_timestamp, current_timestamp);
-INSERT INTO "genres"("name", "updatedAt", "createdAt")
+INSERT INTO "genres"("name", "updated_at", "created_at")
 VALUES ('Western', current_timestamp, current_timestamp);
 
-INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Actor', current_timestamp, current_timestamp);
-INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Director', current_timestamp, current_timestamp);
-INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Writer', current_timestamp, current_timestamp);
-INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Producer', current_timestamp, current_timestamp);
-INSERT INTO "filmography_types"("name", "updatedAt", "createdAt")
+INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Art director', current_timestamp, current_timestamp);
 
 INSERT INTO movies (name, year, running_time, poster_link, release_date, summary_text, storyline, country, language,
-                    "createdAt", "updatedAt")
+                    "created_at", "updated_at")
 VALUES ('The Shawshank Redemption', 1994, 142, 'https://www.imdb.com/title/tt0111161/mediaviewer/rm3195118080',
         '1994-10-14',
         'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
@@ -103,7 +103,7 @@ VALUES ('The Shawshank Redemption', 1994, 142, 'https://www.imdb.com/title/tt011
         'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following orders and protecting the world he feels is now his home.',
         'Jake Sully...', 'USA', 'English', current_timestamp, current_timestamp);
 
-INSERT INTO "movie_genres" ("movieId", "genreId", "createdAt", "updatedAt")
+INSERT INTO "movie_genres" ("movie_id", "genre_id", "created_at", "updated_at")
 VALUES
     ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'), (SELECT id FROM genres WHERE name = 'Drama'), current_timestamp, current_timestamp),
     ((SELECT id FROM movies WHERE name = 'The Godfather'), (SELECT id FROM genres WHERE name = 'Crime'), current_timestamp, current_timestamp),
@@ -121,7 +121,7 @@ VALUES
     ((SELECT id FROM movies WHERE name = 'Avatar'), (SELECT id FROM genres WHERE name = 'Adventure'), current_timestamp, current_timestamp),
     ((SELECT id FROM movies WHERE name = 'Avatar'), (SELECT id FROM genres WHERE name = 'Science fiction'), current_timestamp, current_timestamp);
 
-INSERT INTO people (name, poster_link, resume, born, "createdAt", "updatedAt")
+INSERT INTO people (name, poster_link, resume, born, "created_at", "updated_at")
 VALUES ('Morgan Freeman', 'https://www.imdb.com/name/nm0000151/mediaviewer/rm3195118080',
         'Morgan Freeman is an American actor, director, and narrator.', '1937-06-01', current_timestamp,
         current_timestamp),
@@ -184,7 +184,7 @@ VALUES ('Morgan Freeman', 'https://www.imdb.com/name/nm0000151/mediaviewer/rm319
         'Robert De Niro is an American actor, producer, and director.', '1943-08-17', current_timestamp,
         current_timestamp);
 
-INSERT INTO filmographies ("movieId", "personId", "filmographyTypeId", "createdAt", "updatedAt")
+INSERT INTO filmographies ("movie_id", "person_id", "filmography_type_id", "created_at", "updated_at")
 VALUES ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'),
         (SELECT id FROM people WHERE name = 'Morgan Freeman'), (SELECT id FROM "filmography_types" WHERE name = 'Actor'),
         current_timestamp, current_timestamp),
@@ -233,7 +233,7 @@ VALUES ((SELECT id FROM movies WHERE name = 'The Shawshank Redemption'),
        ((SELECT id FROM movies WHERE name = 'Avatar'), (SELECT id FROM people WHERE name = 'James Cameron'),
         (SELECT id FROM "filmography_types" WHERE name = 'Director'), current_timestamp, current_timestamp);
 
-INSERT INTO votes (email, grade, "movieId", "createdAt", "updatedAt")
+INSERT INTO votes (email, grade, "movie_id", "created_at", "updated_at")
 VALUES ('user1@example.com', 9, (SELECT id FROM movies WHERE name = 'The Shawshank Redemption'), current_timestamp,
         current_timestamp),
        ('user2@example.com', 10, (SELECT id FROM movies WHERE name = 'The Godfather'), current_timestamp,

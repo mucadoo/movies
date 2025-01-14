@@ -1,6 +1,6 @@
 'use strict';
 module.exports = {
-    up: function (queryInterface, Sequelize) {
+    up: function(queryInterface, Sequelize) {
         return queryInterface.createTable('movie_genres', {
             movieId: {
                 type: Sequelize.INTEGER,
@@ -10,6 +10,7 @@ module.exports = {
                     model: 'movies',
                     key: 'id',
                 },
+                field: 'movie_id'
             },
             genreId: {
                 type: Sequelize.INTEGER,
@@ -19,18 +20,21 @@ module.exports = {
                     model: 'genres',
                     key: 'id',
                 },
+                field: 'genre_id'
             },
             createdAt: {
                 allowNull: false,
-                type: Sequelize.DATE
+                type: Sequelize.DATE,
+                field: 'created_at'
             },
             updatedAt: {
                 allowNull: false,
-                type: Sequelize.DATE
+                type: Sequelize.DATE,
+                field: 'updated_at'
             }
         });
     },
-    down: function (queryInterface, Sequelize) {
+    down: function(queryInterface, Sequelize) {
         return queryInterface.dropTable('movie_genres');
     }
 };

@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Person = sequelize.define('Person', {
+const Person = sequelize.define('person', {
     id: {
         type: DataTypes.INTEGER,
         autoIncrement: true,
@@ -9,24 +9,33 @@ const Person = sequelize.define('Person', {
     },
     name: {
         type: DataTypes.STRING,
+        field: 'name'
     },
-    poster_link: {
+    posterLink: {
         type: DataTypes.STRING,
+        field: 'poster_link'
     },
     resume: {
         type: DataTypes.TEXT,
+        field: 'resume'
     },
     born: {
         type: DataTypes.DATE,
+        field: 'born'
     },
     createdAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'created_at'
     },
     updatedAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'updated_at'
     },
-}, {tableName: 'people'});
+}, {
+    tableName: 'people',
+    underscored: true,
+});
 
 module.exports = Person;

@@ -1,7 +1,7 @@
 'use strict';
 module.exports = {
   up: function(queryInterface, Sequelize) {
-    return queryInterface.createTable('filmography_types', {
+    return queryInterface.createTable('genres', {
       id: {
         allowNull: false,
         autoIncrement: true,
@@ -13,15 +13,17 @@ module.exports = {
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        field: 'created_at'
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        field: 'updated_at'
       }
     });
   },
   down: function(queryInterface, Sequelize) {
-    return queryInterface.dropTable('filmography_types');
+    return queryInterface.dropTable('genres');
   }
 };

@@ -1,7 +1,7 @@
 'use strict';
 module.exports = {
   up: function(queryInterface, Sequelize) {
-    return queryInterface.createTable('movies', {
+    return queryInterface.createTable('people', {
       id: {
         allowNull: false,
         autoIncrement: true,
@@ -11,41 +11,28 @@ module.exports = {
       name: {
         type: Sequelize.STRING
       },
-      year: {
-        type: Sequelize.INTEGER
-      },
-      running_time: {
-        type: Sequelize.INTEGER
-      },
       poster_link: {
         type: Sequelize.STRING
       },
-      release_date: {
+      resume: {
+        type: Sequelize.TEXT
+      },
+      born: {
         type: Sequelize.DATEONLY
-      },
-      summary_text: {
-        type: Sequelize.TEXT
-      },
-      storyline: {
-        type: Sequelize.TEXT
-      },
-      country: {
-        type: Sequelize.STRING
-      },
-      language: {
-        type: Sequelize.STRING
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        field: 'created_at'
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        field: 'updated_at'
       }
     });
   },
   down: function(queryInterface, Sequelize) {
-    return queryInterface.dropTable('movies');
+    return queryInterface.dropTable('people');
   }
 };

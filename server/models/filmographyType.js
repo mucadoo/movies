@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const FilmographyType = sequelize.define('FilmographyType', {
+const FilmographyType = sequelize.define('filmographyType', {
     id: {
         type: DataTypes.INTEGER,
         autoIncrement: true,
@@ -9,15 +9,21 @@ const FilmographyType = sequelize.define('FilmographyType', {
     },
     name: {
         type: DataTypes.STRING,
+        field: 'name'
     },
     createdAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'created_at'
     },
     updatedAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'updated_at'
     },
-}, {tableName: 'filmography_types'});
+}, {
+    tableName: 'filmography_types',
+    underscored: true,
+});
 
 module.exports = FilmographyType;

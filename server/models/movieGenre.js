@@ -1,31 +1,37 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const MovieGenre = sequelize.define('MovieGenre', {
+const MovieGenre = sequelize.define('movieGenre', {
     movieId: {
         type: DataTypes.INTEGER,
         references: {
-            model: 'Movies',
+            model: 'movies',
             key: 'id',
         },
+        field: 'movie_id'
     },
     genreId: {
         type: DataTypes.INTEGER,
         references: {
-            model: 'Genres',
+            model: 'genres',
             key: 'id',
         },
+        field: 'genre_id'
     },
     createdAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'created_at'
     },
     updatedAt: {
         type: DataTypes.DATE,
         allowNull: false,
+        field: 'updated_at'
     },
 }, {
-    primaryKey: ['movieId', 'genreId'], tableName: 'movie_genres'
+    primaryKey: ['movie_id', 'genre_id'],
+    tableName: 'movie_genres',
+    underscored: true,
 });
 
 module.exports = MovieGenre;
