@@ -1,10 +1,10 @@
-const { Movie, Genre, Person } = require('../models');
+const { Movie, Genre, Person, FilmographyType} = require('../models');
 
 // Get all movies
 exports.getAllMovies = async (req, res) => {
     try {
         const movies = await Movie.findAll({
-            include: [Genre, Person],
+            include: [Genre, { model: Person, include: [ FilmographyType ] }],
         });
         res.status(200).json(movies);
     } catch (err) {
