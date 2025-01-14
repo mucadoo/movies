@@ -1,0 +1,20 @@
+<div class="modal-header">
+  <h5 class="modal-title">Rate {{ movieName }}</h5>
+  <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<div class="modal-body">
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" class="form-control" id="email" [(ngModel)]="email">
+  </div>
+  <div class="form-group">
+    <label for="rating">Rating</label>
+    <ngb-rating [(rate)]="rating"></ngb-rating>  <!-- Removed max attribute -->
+  </div>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">Close</button>
+  <button type="button" class="btn btn-primary" (click)="onSubmit()">Submit</button>
+</div>

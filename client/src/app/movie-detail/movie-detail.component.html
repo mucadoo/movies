@@ -1,52 +1,62 @@
-<div class="card" *ngIf="selectedMovie">
-  <div class="row">
-    <div class="col-md-9">
-      <h2>{{ selectedMovie.name }} ({{ selectedMovie.year }})</h2>
+<div class="card mb-3" *ngIf="selectedMovie">
+  <div class="row no-gutters">
+    <div class="col-md-4">
+      <img class="card-img img-fluid" [src]="selectedMovie.poster_link" alt="Movie poster">
     </div>
-    <div class="col-md-3">
-      <div class="btn-group pull-right">
-        <button type="button" class="btn btn-default btn-lg" (click)="rateMovie(selectedMovie)">
-          <span class="glyphicon glyphicon-star"></span>
-        </button>
-        <button type="button" class="btn btn-default btn-lg" (click)="editMovie(selectedMovie)">
-          <span class="glyphicon glyphicon-edit"></span>
-        </button>
-        <button type="button" class="btn btn-default btn-lg" (click)="deleteMovie(selectedMovie)">
-          <span class="glyphicon glyphicon-trash"></span>
-        </button>
+    <div class="col-md-8">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <h2 class="card-title">{{ selectedMovie.name }} ({{ selectedMovie.year }})</h2>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" (click)="openRatingModal()">
+              <i class="bi bi-star-fill"></i>
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="editMovie(selectedMovie)">
+              <i class="bi bi-pencil-fill"></i>
+            </button>
+            <button type="button" class="btn btn-danger" (click)="deleteMovie(selectedMovie)">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </div>
+        </div>
+        <hr>
+        <div class="movie-details">
+          <p class="lead"><strong>Summary:</strong> {{ selectedMovie.summary_text }}</p>
+          <p><strong>Storyline:</strong> {{ selectedMovie.storyline }}</p>
+          <p><strong>Country:</strong> {{ selectedMovie.country }}</p>
+          <p><strong>Language:</strong> {{ selectedMovie.language }}</p>
+          <p><strong>Release Date:</strong> {{ selectedMovie.release_date | date }}</p>
+          <p><strong>Runtime (min):</strong> {{ selectedMovie.running_time }}</p>
+          <p><strong>Grade:</strong> {{ averageGrade }}</p>
+          <div>
+            <label>Genres</label>
+            <ul class="list-group list-group-horizontal">
+              <li class="list-group-item" *ngFor="let genre of genres">{{ genre.name }}</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
   <hr>
-  <img class="img-responsive img-thumbnail pull-left text-surrounded" [src]="selectedMovie.poster_link" alt="">
-  <p class="lead"><strong>Summary:</strong> {{ selectedMovie.summary_text }}</p>
-  <p><strong>Storyline:</strong> {{ selectedMovie.storyline }}</p>
-  <p><strong>Country:</strong> {{ selectedMovie.country }}</p>
-  <p><strong>Language:</strong> {{ selectedMovie.language }}</p>
-  <p><strong>Release Date:</strong> {{ selectedMovie.release_date | date }}</p>
-  <p><strong>Runtime (min):</strong> {{ selectedMovie.running_time }}</p>
-  <p><strong>Grade:</strong> {{ selectedMovie.grade }}</p>
-  <div>
-    <label>Genres</label>
-    <ul class="list-group">
-      <li class="list-group-item" *ngFor="let genre of selectedMovie.genres">{{ genre.name }}</li>
-    </ul>
-  </div>
-  <div>
+  <div class="cast-crew-section">
     <label>Cast & Crew</label>
-    <ul class="nav nav-tabs" role="tablist">
-      <li role="presentation" class="nav-item" *ngFor="let type of selectedMovie.filmographyTypes; let i = index">
-        <a [ngbNavItem]="i + 1" class="nav-link" [class.active]="i === 0">{{ type.name }}</a>
+    <ul class="nav nav-tabs" id="filmographyTabs" role="tablist">
+      <li class="nav-item" *ngFor="let type of filmographyTypes; let i = index">
+        <a class="nav-link" [class.active]="i === 0" [attr.id]="'tab-' + i" data-toggle="tab" href="#pane-{{i}}" role="tab">
+          {{ type.name }}
+        </a>
       </li>
     </ul>
     <div class="tab-content">
-      <div *ngFor="let type of selectedMovie.filmographyTypes; let i = index" role="tabpanel"
-           [class.tab-pane]="true" [class.fade]="true" [class.show]="i === 0" [class.active]="i === 0">
-        <div class="col-md-2 picture-margin" *ngFor="let staff of type.staffs">
-          <div class="thumbnail">
-            <img [src]="staff.poster_link" alt="">
-            <div class="caption">
-              <h6>{{ staff.name }}</h6>
+      <div *ngFor="let type of filmographyTypes; let i = index" class="tab-pane fade" [class.show]="i === 0" [class.active]="i === 0" id="pane-{{i}}" role="tabpanel" [attr.aria-labelledby]="'tab-' + i">
+        <div class="row">
+          <div class="col-md-2 mb-3 text-center" *ngFor="let staff of type.staffs">
+            <div class="thumbnail">
+              <img [src]="staff.poster_link" alt="" class="img-thumbnail">
+              <div class="caption">
+                <h6>{{ staff.name }}</h6>
+              </div>
             </div>
           </div>
         </div>

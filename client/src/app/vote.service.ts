@@ -1,29 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Vote } from './vote.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VoteService {
-  private apiUrl = 'http://localhost:3000/votes';
+  private baseUrl = 'http://localhost:3000/votes';
 
   constructor(private http: HttpClient) {}
 
-  getVotes(): Observable<Vote[]> {
-    return this.http.get<Vote[]>(this.apiUrl);
+  getVotesByMovie(movieId: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}?movieId=${movieId}`);
   }
 
-  createVote(vote: Vote): Observable<Vote> {
-    return this.http.post<Vote>(this.apiUrl, vote);
-  }
-
-  updateVote(vote: Vote): Observable<Vote> {
-    return this.http.put<Vote>(`${this.apiUrl}/${vote.id}`, vote);
-  }
-
-  deleteVote(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  addVote(vote: any): Observable<any> {
+    return this.http.post<any>(this.baseUrl, vote);
   }
 }
