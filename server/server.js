@@ -49,7 +49,11 @@ const filmographyResource = finale.resource({
 
 const personResource = finale.resource({
     model: models.person,
-    endpoints: ['/people', '/people/:id']
+    endpoints: ['/people', '/people/:id'],
+    search: {
+        param: 'searchNames',
+        attributes: ['name']
+    }
 });
 
 const filmographyTypeResource = finale.resource({

@@ -1,0 +1,30 @@
+.card {
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.well {
+  border-radius: 0.25rem;
+  border: 1px solid #ddd;
+  background-color: #f8f9fa;
+}
+
+.nav-tabs .nav-link {
+  color: #495057;
+}
+
+.nav-tabs .nav-link.active {
+  color: #007bff;
+  background-color: #e9ecef;
+  border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.img-thumbnail {
+  max-width: 100%;
+  height: auto;
+}
+
+.list-group-item:hover {
+  cursor: pointer;
+  background-color: #f8f9fa;
+}

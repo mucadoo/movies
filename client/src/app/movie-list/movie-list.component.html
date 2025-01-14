@@ -1,23 +1,25 @@
 <div class="tab-pane active" id="movies">
-  <div class="row">
+  <div class="row mb-3">
     <div class="col-md-9">
-      <div class="form-group">
-        <label class="sr-only" for="searchMovie">Search Movie</label>
+      <div class="input-group">
         <input id="searchMovie" type="text" class="form-control" placeholder="Search Movie"
                [(ngModel)]="searchMovie" (keyup)="updateMovieList()">
+        <div class="input-group-append">
+          <button (click)="addMovie()" class="btn btn-primary">
+            <span class="glyphicon glyphicon-plus"></span> Add Movie
+          </button>
+        </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <button (click)="addMovie()" type="button" class="btn btn-default">
-        <span class="glyphicon glyphicon-plus"></span>
-      </button>
-    </div>
   </div>
-  <div class="media" *ngFor="let movie of movies" (click)="showMovie(movie)">
-    <img class="media-object img-thumbnail pull-left text-surrounded"
-         [src]="movie.poster_link" alt="">
-    <div class="media-body">
-      <h4 class="media-heading">{{ movie.name }} ({{ movie.year }})</h4>
-    </div>
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" *ngFor="let movie of movies" (click)="showMovie(movie)">
+      <div class="media">
+        <img class="mr-3 img-thumbnail" [src]="movie.poster_link" alt="" style="width: 64px; height: 64px;">
+        <div class="media-body">
+          <h5 class="mt-0">{{ movie.name }} ({{ movie.year }})</h5>
+        </div>
+      </div>
+    </a>
   </div>
 </div>

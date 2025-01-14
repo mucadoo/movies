@@ -1,23 +1,25 @@
-<div class="tab-pane" id="persons">
-  <div class="row">
+<div class="tab-pane active" id="persons">
+  <div class="row mb-3">
     <div class="col-md-9">
-      <div class="form-group">
-        <label class="sr-only" for="searchPerson">Search Cast & Crew</label>
+      <div class="input-group">
         <input id="searchPerson" type="text" class="form-control" placeholder="Search Cast & Crew"
                [(ngModel)]="searchPerson" (keyup)="updatePersonList()">
+        <div class="input-group-append">
+          <button (click)="addPerson()" class="btn btn-primary">
+            <span class="glyphicon glyphicon-plus"></span> Add Person
+          </button>
+        </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <button (click)="addPerson()" type="button" class="btn btn-default">
-        <span class="glyphicon glyphicon-plus"></span>
-      </button>
-    </div>
   </div>
-  <div class="media" *ngFor="let person of persons" (click)="showPerson(person)">
-    <img class="media-object img-thumbnail pull-left text-surrounded"
-         [src]="person.poster_link" alt="">
-    <div class="media-body">
-      <h4 class="media-heading">{{ person.name }}</h4>
-    </div>
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" *ngFor="let person of persons" (click)="showPerson(person)">
+      <div class="media">
+        <img class="mr-3 img-thumbnail" [src]="person.poster_link" alt="" style="width: 64px; height: 64px;">
+        <div class="media-body">
+          <h5 class="mt-0">{{ person.name }}</h5>
+        </div>
+      </div>
+    </a>
   </div>
 </div>

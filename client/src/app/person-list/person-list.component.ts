@@ -1,30 +1,37 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {NgForOf} from '@angular/common';
+import { PersonService } from '../person.service';
+import {MovieService} from '../movie.service';
 
 @Component({
   selector: 'app-person-list',
   templateUrl: './person-list.component.html',
+  styleUrls: ['./person-list.component.scss'],
   imports: [
     FormsModule,
     NgForOf
-  ],
-  styleUrls: ['./person-list.component.scss']
+  ]
 })
-export class PersonListComponent {
+export class PersonListComponent implements OnInit {
   searchPerson: string = '';
   persons: any[] = [];
 
-  constructor(private router: Router) {
+  constructor(private personService: PersonService,private router: Router) { }
+
+  ngOnInit(): void {
+    this.updatePersonList();
   }
 
   updatePersonList(): void {
-    // Implement person list update logic here
+    this.personService.getPeople(this.searchPerson).subscribe(data => {
+      this.persons = data;
+    });
   }
 
-  showPerson(person: any): void {
-    this.router.navigate(['/persons', person.id]);
+  showPerson(movie: any): void {
+    this.router.navigate(['people', movie.id]);
   }
 
   addPerson(): void {

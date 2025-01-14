@@ -1,8 +1,8 @@
-<div class="container-fluid">
+<div class="container-fluid mt-3">
   <div class="row">
     <div class="col-lg-4">
-      <div class="well">
-        <ul class="nav nav-tabs" role="tablist">
+      <div class="well p-3 bg-light">
+        <ul class="nav nav-tabs mb-3" role="tablist">
           <li role="presentation" class="nav-item">
             <a class="nav-link" routerLink="/movies" routerLinkActive="active">Movies</a>
           </li>
@@ -10,16 +10,23 @@
             <a class="nav-link" routerLink="/people" routerLinkActive="active">Cast & Crew</a>
           </li>
         </ul>
-        <hr>
         <div class="tab-content">
           <app-movie-list *ngIf="showMovieList"></app-movie-list>
           <app-person-list *ngIf="showPeopleList"></app-person-list>
         </div>
       </div>
     </div>
-    <div class="col-lg-8" *ngIf="showMovieDetail || showPeopleDetail">
-      <app-movie-detail *ngIf="showMovieDetail" [movieId]="movieId"></app-movie-detail>
-      <app-person-detail *ngIf="showPeopleDetail" [personId]="personId"></app-person-detail>
+    <div class="col-lg-8">
+      <div *ngIf="showMovieDetail" class="card mb-3">
+        <div class="card-body">
+          <app-movie-detail [movieId]="movieId"></app-movie-detail>
+        </div>
+      </div>
+      <div *ngIf="showPeopleDetail" class="card mb-3">
+        <div class="card-body">
+          <app-person-detail [personId]="personId"></app-person-detail>
+        </div>
+      </div>
     </div>
   </div>
 </div>
