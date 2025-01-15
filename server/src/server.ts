@@ -5,7 +5,6 @@ import { sequelize } from './models';
 import movieRoutes from './routes/movieRoutes';
 import personRoutes from './routes/personRoutes';
 import voteRoutes from './routes/voteRoutes';
-import filmographyRoutes from './routes/filmographyRoutes';
 import winston from 'winston';
 
 dotenv.config();
@@ -21,7 +20,6 @@ app.use(express.json());
 app.use('/api', movieRoutes);
 app.use('/api', personRoutes);
 app.use('/api', voteRoutes);
-app.use('/api', filmographyRoutes);
 
 // Logger setup
 const logger = winston.createLogger({
