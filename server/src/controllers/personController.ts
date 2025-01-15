@@ -22,7 +22,7 @@ export const getPeople = async (req: Request, res: Response): Promise<void> => {
 
         const people = await Person.findAll({
             where: whereClause,
-            include: [{ model: Movie, include: [{ model: Filmography, include: [FilmographyType] }] }],
+            include: [{ model: Movie, include: [FilmographyType] }],
         });
         res.status(200).json(people);
     } catch (err) {
@@ -35,7 +35,7 @@ export const getPersonById = async (req: Request, res: Response): Promise<void> 
     try {
         const { id } = req.params;
         const person = await Person.findByPk(id, {
-            include: [{ model: Movie, include: [{ model: Filmography, include: [FilmographyType] }] }],
+            include: [{ model: Movie, include: [FilmographyType] }],
         });
 
         if (!person) {
@@ -52,8 +52,18 @@ export const getPersonById = async (req: Request, res: Response): Promise<void> 
 // Create a new person
 export const createPerson = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { name, posterLink, resume, born } = req.body;
-        const person = await Person.create({ name, posterLink, resume, born }  as any);
+        const { name, posterLink, resume, born, movies } = req.body;
+        const person = await Person.create({ name, posterLink, resume, born } as any);
+
+        if (movies) {
+            const filmographies = movies.map((movie: { id: number; filmographyTypeId: number }) => ({
+                movieId: movie.id,
+                personId: person.id,
+                filmographyTypeId: movie.filmographyTypeId
+            }));
+            await Filmography.bulkCreate(filmographies);
+        }
+
         res.status(201).json(person);
     } catch (err) {
         res.status(500).json({ error: (err as Error).message });
@@ -64,7 +74,7 @@ export const createPerson = async (req: Request, res: Response): Promise<void> =
 export const updatePerson = async (req: Request, res: Response): Promise<void> => {
     try {
         const { id } = req.params;
-        const { name, posterLink, resume, born } = req.body;
+        const { name, posterLink, resume, born, movies } = req.body;
         const person = await Person.findByPk(id);
 
         if (!person) {
@@ -73,6 +83,18 @@ export const updatePerson = async (req: Request, res: Response): Promise<void> =
         }
 
         await person.update({ name, posterLink, resume, born });
+
+        if (movies) {
+            await Filmography.destroy({ where: { personId: person.id } }); // Remove existing Filmography entries
+
+            const filmographies = movies.map((movie: { id: number; filmographyTypeId: number }) => ({
+                movieId: movie.id,
+                personId: person.id,
+                filmographyTypeId: movie.filmographyTypeId
+            }));
+            await Filmography.bulkCreate(filmographies); // Create new Filmography entries
+        }
+
         res.status(200).json(person);
     } catch (err) {
         res.status(500).json({ error: (err as Error).message });
@@ -90,7 +112,12 @@ export const deletePerson = async (req: Request, res: Response): Promise<void> =
             return;
         }
 
+        // Manually delete associated Filmography entries
+        await Filmography.destroy({ where: { personId: id } });
+
+        // Finally, delete the person
         await person.destroy();
+
         res.status(204).send();
     } catch (err) {
         res.status(500).json({ error: (err as Error).message });
