@@ -1,7 +1,8 @@
-const { Vote, Movie } = require('../models');
+import { Request, Response } from 'express';
+import Vote from '../models/Vote';
 
 // Create or update a vote based on movie and email
-exports.createOrUpdateVote = async (req, res) => {
+export const createOrUpdateVote = async (req: Request, res: Response): Promise<void> => {
     try {
         const { email, movieId, grade } = req.body;
         let vote = await Vote.findOne({
@@ -16,6 +17,6 @@ exports.createOrUpdateVote = async (req, res) => {
             res.status(201).json(vote);
         }
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: (err as Error).message });
     }
 };

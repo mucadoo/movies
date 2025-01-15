@@ -1,18 +1,21 @@
-const { Filmography, Movie, Person } = require('../models');
+import { Request, Response } from 'express';
+import Filmography from '../models/Filmography';
 
 // Link a person to a movie
-exports.linkPersonToMovie = async (req, res) => {
+export const linkPersonToMovie = async (req: Request, res: Response): Promise<void> => {
     try {
         const { movieId, personId, filmographyTypeId } = req.body;
-        const filmography = await Filmography.create({ movieId, personId, filmographyTypeId });
+        const filmography = await Filmography.create({
+            movieId, personId, filmographyTypeId
+        } as any);
         res.status(201).json(filmography);
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: (err as Error).message });
     }
 };
 
 // Unlink a person from a movie
-exports.unlinkPersonFromMovie = async (req, res) => {
+export const unlinkPersonFromMovie = async (req: Request, res: Response): Promise<void> => {
     try {
         const { movieId, personId } = req.body;
         const filmography = await Filmography.findOne({
@@ -25,6 +28,6 @@ exports.unlinkPersonFromMovie = async (req, res) => {
             res.status(404).json({ error: 'Link not found' });
         }
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: (err as Error).message });
     }
 };

@@ -1,9 +1,10 @@
-'use strict';
-module.exports = {
-    up: function(queryInterface, Sequelize) {
-        return queryInterface.createTable('movie_genres', {
+import { QueryInterface, DataTypes } from 'sequelize';
+
+export default {
+    up: async (queryInterface: QueryInterface): Promise<void> => {
+        await queryInterface.createTable('movie_genres', {
             movieId: {
-                type: Sequelize.INTEGER,
+                type: DataTypes.INTEGER,
                 primaryKey: true,
                 allowNull: false,
                 references: {
@@ -13,7 +14,7 @@ module.exports = {
                 field: 'movie_id'
             },
             genreId: {
-                type: Sequelize.INTEGER,
+                type: DataTypes.INTEGER,
                 primaryKey: true,
                 allowNull: false,
                 references: {
@@ -24,17 +25,17 @@ module.exports = {
             },
             createdAt: {
                 allowNull: false,
-                type: Sequelize.DATE,
+                type: DataTypes.DATE,
                 field: 'created_at'
             },
             updatedAt: {
                 allowNull: false,
-                type: Sequelize.DATE,
+                type: DataTypes.DATE,
                 field: 'updated_at'
             }
         });
     },
-    down: function(queryInterface, Sequelize) {
-        return queryInterface.dropTable('movie_genres');
+    down: async (queryInterface: QueryInterface): Promise<void> => {
+        await queryInterface.dropTable('movie_genres');
     }
 };

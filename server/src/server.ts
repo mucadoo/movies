@@ -1,14 +1,16 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const { sequelize } = require('./models');
-const movieRoutes = require('./routes/movieRoutes');
-const personRoutes = require('./routes/personRoutes');
-const voteRoutes = require('./routes/voteRoutes');
-const filmographyRoutes = require('./routes/filmographyRoutes');
-const winston = require('winston');
+import * as dotenv from 'dotenv';
+import express, { Application } from 'express';
+import cors from 'cors';
+import { sequelize } from './models';
+import movieRoutes from './routes/movieRoutes';
+import personRoutes from './routes/personRoutes';
+import voteRoutes from './routes/voteRoutes';
+import filmographyRoutes from './routes/filmographyRoutes';
+import winston from 'winston';
 
-const app = express();
+dotenv.config();
+
+const app: Application = express();
 
 // Use CORS middleware
 app.use(cors({
@@ -32,7 +34,7 @@ const logger = winston.createLogger({
     transports: [new winston.transports.Console()]
 });
 
-const startServer = async () => {
+const startServer = async (): Promise<void> => {
     try {
         await sequelize.authenticate();
         logger.info('Database connected!');

@@ -13,4 +13,4 @@ npx sequelize-cli db:migrate
 PGPASSWORD=$DB_PASS psql -h $DB_HOST -U $DB_USER -d $DB_NAME -f /usr/src/app/server/db/inserts.sql
 
 # Start the application
-exec node server.js
+exec node dist/src/server.js

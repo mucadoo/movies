@@ -1,4 +1,6 @@
-require('dotenv').config();
+const dotenv = require('dotenv');
+
+dotenv.config();
 
 module.exports = {
     development: {
@@ -6,7 +8,7 @@ module.exports = {
         password: process.env.DB_PASS,
         database: process.env.DB_NAME,
         host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
+        port: parseInt(process.env.DB_PORT, 10),
         dialect: 'postgres',
     },
     test: {
@@ -14,7 +16,7 @@ module.exports = {
         password: process.env.DB_PASS,
         database: process.env.DB_NAME,
         host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
+        port: parseInt(process.env.DB_PORT, 10),
         dialect: 'postgres',
     },
     production: {
@@ -22,7 +24,7 @@ module.exports = {
         password: process.env.DB_PASS,
         database: process.env.DB_NAME,
         host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
+        port: parseInt(process.env.DB_PORT, 10),
         dialect: 'postgres',
     },
 };

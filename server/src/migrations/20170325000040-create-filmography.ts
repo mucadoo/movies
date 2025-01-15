@@ -1,15 +1,16 @@
-'use strict';
-module.exports = {
-    up: function(queryInterface, Sequelize) {
-        return queryInterface.createTable('filmographies', {
+import { QueryInterface, DataTypes } from 'sequelize';
+
+export default {
+    up: async (queryInterface: QueryInterface): Promise<void> => {
+        await queryInterface.createTable('filmographies', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
                 primaryKey: true,
-                type: Sequelize.INTEGER
+                type: DataTypes.INTEGER
             },
             movieId: {
-                type: Sequelize.INTEGER,
+                type: DataTypes.INTEGER,
                 references: {
                     model: 'movies',
                     key: 'id',
@@ -17,7 +18,7 @@ module.exports = {
                 field: 'movie_id'
             },
             personId: {
-                type: Sequelize.INTEGER,
+                type: DataTypes.INTEGER,
                 references: {
                     model: 'people',
                     key: 'id',
@@ -25,7 +26,7 @@ module.exports = {
                 field: 'person_id'
             },
             filmographyTypeId: {
-                type: Sequelize.INTEGER,
+                type: DataTypes.INTEGER,
                 references: {
                     model: 'filmography_types',
                     key: 'id',
@@ -34,17 +35,17 @@ module.exports = {
             },
             createdAt: {
                 allowNull: false,
-                type: Sequelize.DATE,
+                type: DataTypes.DATE,
                 field: 'created_at'
             },
             updatedAt: {
                 allowNull: false,
-                type: Sequelize.DATE,
+                type: DataTypes.DATE,
                 field: 'updated_at'
             }
         });
     },
-    down: function(queryInterface, Sequelize) {
-        return queryInterface.dropTable('filmographies');
+    down: async (queryInterface: QueryInterface): Promise<void> => {
+        await queryInterface.dropTable('filmographies');
     }
 };

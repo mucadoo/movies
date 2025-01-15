@@ -16,6 +16,9 @@ RUN npm install
 # Copy the rest of the server application code
 COPY server ./
 
+# Build the TypeScript code
+RUN npm run build
+
 # Expose the port the app runs on
 EXPOSE $APP_PORT
 
