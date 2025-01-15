@@ -3,6 +3,7 @@ import Genre from './Genre';
 import Person from './Person';
 import Filmography from './Filmography';
 import MovieGenre from './MovieGenre';
+import Vote from './Vote';
 
 @Table({
     tableName: 'movies',
@@ -51,6 +52,9 @@ class Movie extends Model<Movie> {
 
     @HasMany(() => Filmography)
     filmographies!: Filmography[];
+
+    @HasMany(() => Vote)
+    votes!: Vote[];
 }
 
 export default Movie;

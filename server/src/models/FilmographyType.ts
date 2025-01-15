@@ -1,4 +1,5 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, HasMany } from 'sequelize-typescript';
+import Filmography from './Filmography';
 
 @Table({
     tableName: 'filmography_types',
@@ -14,6 +15,9 @@ class FilmographyType extends Model<FilmographyType> {
 
     @Column(DataType.STRING)
     name!: string;
+
+    @HasMany(() => Filmography)
+    filmographies!: Filmography[];
 }
 
 export default FilmographyType;

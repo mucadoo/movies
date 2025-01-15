@@ -1,10 +1,12 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, BelongsToMany } from 'sequelize-typescript';
+import Movie from './Movie';
+import MovieGenre from './MovieGenre';
 
 @Table({
-    tableName: 'filmography_types',
+    tableName: 'genres',
     underscored: true,
 })
-class FilmographyType extends Model<FilmographyType> {
+class Genre extends Model<Genre> {
     @Column({
         type: DataType.INTEGER,
         autoIncrement: true,
@@ -14,6 +16,9 @@ class FilmographyType extends Model<FilmographyType> {
 
     @Column(DataType.STRING)
     name!: string;
+
+    @BelongsToMany(() => Movie, () => MovieGenre)
+    movies!: Movie[];
 }
 
-export default FilmographyType;
+export default Genre;

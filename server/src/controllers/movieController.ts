@@ -16,7 +16,7 @@ export const getMovies = async (req: Request, res: Response): Promise<void> => {
             whereClause = {
                 [Op.or]: [
                     { name: { [Op.iLike]: `%${query}%` } },
-                    { summary_text: { [Op.iLike]: `%${query}%` } },
+                    { summaryText: { [Op.iLike]: `%${query}%` } },
                     { storyline: { [Op.iLike]: `%${query}%` } }
                 ],
             };
@@ -24,7 +24,21 @@ export const getMovies = async (req: Request, res: Response): Promise<void> => {
 
         const movies = await Movie.findAll({
             where: whereClause,
-            include: [Genre, { model: Person, include: [{ model: Filmography, include: [FilmographyType] }] }],
+            include: [
+                {
+                    model: Genre,
+                    through: { attributes: [] }
+                },
+                {
+                    model: Person,
+                    include: [
+                        {
+                            model: Filmography,
+                            include: [FilmographyType]
+                        }
+                    ]
+                }
+            ],
         });
         res.status(200).json(movies);
     } catch (err) {

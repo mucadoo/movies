@@ -1,7 +1,6 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MovieService } from '../movie.service';
-import { GenreService } from '../genre.service';
 import { VoteService } from '../vote.service';
 import { FilmographyService } from '../filmography.service';
 import { RatingModalComponent } from '../rating-modal/rating-modal.component';
@@ -9,7 +8,6 @@ import { DatePipe, NgForOf, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-movie-detail',
-  standalone: true,
   imports: [
     NgForOf,
     DatePipe,
@@ -28,7 +26,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
 
   constructor(
     private movieService: MovieService,
-    private genreService: GenreService,
     private voteService: VoteService,
     private filmographyService: FilmographyService,
     private modalService: NgbModal
@@ -55,9 +52,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
 
   private loadRelatedData(): void {
     if (this.movieId) {
-      this.genreService.getGenresByMovie(this.movieId).subscribe(data => {
-        this.genres = data;
-      });
 
       this.filmographyService.getFilmographiesByMovie(this.movieId).subscribe(data => {
         this.filmographyTypes = data;
