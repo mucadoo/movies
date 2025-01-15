@@ -2,7 +2,6 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/cor
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MovieService } from '../movie.service';
 import { VoteService } from '../vote.service';
-import { FilmographyService } from '../filmography.service';
 import { RatingModalComponent } from '../rating-modal/rating-modal.component';
 import { DatePipe, NgForOf, NgIf } from '@angular/common';
 
@@ -27,7 +26,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   constructor(
     private movieService: MovieService,
     private voteService: VoteService,
-    private filmographyService: FilmographyService,
     private modalService: NgbModal
   ) {}
 
@@ -52,10 +50,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
 
   private loadRelatedData(): void {
     if (this.movieId) {
-
-      this.filmographyService.getFilmographiesByMovie(this.movieId).subscribe(data => {
-        this.filmographyTypes = data;
-      });
 
       this.voteService.getVotesByMovie(this.movieId).subscribe(data => {
         this.votes = data;
@@ -96,8 +90,8 @@ export class MovieDetailComponent implements OnInit, OnChanges {
       movieId: this.movieId
     };
 
-    this.voteService.addVote(newVote).subscribe(() => {
-      this.loadRelatedData();
-    });
+    // this.voteService.addVote(newVote).subscribe(() => {
+    //   this.loadRelatedData();
+    // });
   }
 }

@@ -1,7 +1,14 @@
+import { FilmographyType } from './filmography-type.model';
+import {Movie} from './movie.model';
+
 export interface Person {
   id?: number;
   name: string;
-  poster_link: string;
+  posterLink: string;
   resume: string;
   born: string;
+  createdAt?: string;
+  updatedAt?: string;
+  movies?: Movie[];
+  filmographyTypes?: FilmographyType[];
 }

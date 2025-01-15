@@ -12,7 +12,7 @@ export class MovieService {
   constructor(private http: HttpClient) {}
 
   getMovies(searchTerm: string): Observable<Movie[]> {
-    return this.http.get<Movie[]>(`${this.apiUrl}?name=${searchTerm}`);
+    return this.http.get<Movie[]>(`${this.apiUrl}?query=${searchTerm}`);
   }
 
   getMovie(id: string): Observable<Movie> {

@@ -7,12 +7,12 @@ import { Person } from './person.model';
   providedIn: 'root'
 })
 export class PersonService {
-  private apiUrl = 'http://localhost:3000/people';
+  private apiUrl = 'http://localhost:3000/api/people';
 
   constructor(private http: HttpClient) {}
 
   getPeople(searchTerm: string): Observable<Person[]> {
-    return this.http.get<Person[]>(`${this.apiUrl}?searchNames=${searchTerm}`);
+    return this.http.get<Person[]>(`${this.apiUrl}?query=${searchTerm}`);
   }
 
   getPerson(id: string): Observable<Person> {

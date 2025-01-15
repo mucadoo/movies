@@ -1,13 +1,23 @@
+import { Genre } from './genre.model';
+import { FilmographyType } from './filmography-type.model';
+import { Person } from './person.model';
+import {Vote} from './vote.model';
+
 export interface Movie {
   id?: number;
   name: string;
   year: number;
-  running_time: number;
-  poster_link: string;
-  release_date: string;
-  summary_text: string;
+  runningTime: number;
+  posterLink: string;
+  releaseDate: string;
+  summaryText: string;
   storyline: string;
   country: string;
   language: string;
-  grade: string;
+  createdAt?: string;
+  updatedAt?: string;
+  genres?: Genre[];
+  votes?: Vote[];
+  filmographyTypes?: FilmographyType[];
+  people?: Person[];
 }
