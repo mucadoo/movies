@@ -1,4 +1,4 @@
-import { Table, Column, Model, DataType, ForeignKey, BelongsTo } from 'sequelize-typescript';
+import {Table, Column, Model, ForeignKey, BelongsTo, DataType} from 'sequelize-typescript';
 import Movie from './Movie';
 import Person from './Person';
 import FilmographyType from './FilmographyType';
@@ -8,33 +8,27 @@ import FilmographyType from './FilmographyType';
     underscored: true,
 })
 class Filmography extends Model<Filmography> {
+    @ForeignKey(() => Movie)
     @Column({
         type: DataType.INTEGER,
-        autoIncrement: true,
         primaryKey: true,
     })
-    id!: number;
-
-    @ForeignKey(() => Movie)
-    @Column(DataType.INTEGER)
     movieId!: number;
 
     @ForeignKey(() => Person)
-    @Column(DataType.INTEGER)
+    @Column({
+        type: DataType.INTEGER,
+        primaryKey: true,
+    })
     personId!: number;
 
     @ForeignKey(() => FilmographyType)
-    @Column(DataType.INTEGER)
+    @Column({
+        type: DataType.INTEGER,
+        primaryKey: true,
+    })
     filmographyTypeId!: number;
 
-    @BelongsTo(() => Movie)
-    movie!: Movie;
-
-    @BelongsTo(() => Person)
-    person!: Person;
-
-    @BelongsTo(() => FilmographyType)
-    filmographyType!: FilmographyType;
 }
 
 export default Filmography;

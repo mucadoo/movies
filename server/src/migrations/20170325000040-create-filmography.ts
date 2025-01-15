@@ -3,14 +3,9 @@ import { QueryInterface, DataTypes } from 'sequelize';
 export default {
     up: async (queryInterface: QueryInterface): Promise<void> => {
         await queryInterface.createTable('filmographies', {
-            id: {
-                allowNull: false,
-                autoIncrement: true,
-                primaryKey: true,
-                type: DataTypes.INTEGER
-            },
             movieId: {
                 type: DataTypes.INTEGER,
+                primaryKey: true,
                 references: {
                     model: 'movies',
                     key: 'id',
@@ -19,6 +14,7 @@ export default {
             },
             personId: {
                 type: DataTypes.INTEGER,
+                primaryKey: true,
                 references: {
                     model: 'people',
                     key: 'id',
@@ -27,6 +23,7 @@ export default {
             },
             filmographyTypeId: {
                 type: DataTypes.INTEGER,
+                primaryKey: true,
                 references: {
                     model: 'filmography_types',
                     key: 'id',
