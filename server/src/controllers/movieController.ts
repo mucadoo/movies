@@ -5,7 +5,7 @@ import Genre from '../models/Genre';
 import Person from '../models/Person';
 import Filmography from '../models/Filmography';
 import FilmographyType from '../models/FilmographyType';
-import {Vote} from "../models";
+import {MovieGenre, Vote} from "../models";
 
 // Get all movies or search movies by query
 export const getMovies = async (req: Request, res: Response): Promise<void> => {
@@ -30,7 +30,7 @@ export const getMovies = async (req: Request, res: Response): Promise<void> => {
                     model: Person,
                     include: [ FilmographyType ]
                 }
-            ],
+            ]
         });
         res.status(200).json(movies);
     } catch (err) {
@@ -44,7 +44,12 @@ export const getMovieById = async (req: Request, res: Response): Promise<void> =
     try {
         const {id} = req.params;
         const movie = await Movie.findByPk(id, {
-            include: [Genre, {model: Person, include: [{model: Filmography, include: [FilmographyType]}]}],
+            include: [Genre, Vote,
+                {
+                    model: Person,
+                    include: [ FilmographyType ]
+                }
+            ]
         });
 
         if (!movie) {
@@ -92,19 +97,24 @@ export const createMovie = async (req: Request, res: Response): Promise<void> =>
         }
 
         if (people) {
-            await movie.$set('people', people);
+            const filmographies = people.map((person: { id: number; filmographyTypeId: number }) => ({
+                movieId: movie.id,
+                personId: person.id,
+                filmographyTypeId: person.filmographyTypeId
+            }));
+            await Filmography.bulkCreate(filmographies);
         }
 
         res.status(201).json(movie);
     } catch (err) {
-        res.status(500).json({error: (err as Error).message});
+        res.status(500).json({ error: (err as Error).message });
     }
 };
 
 // Update a movie
 export const updateMovie = async (req: Request, res: Response): Promise<void> => {
     try {
-        const {id} = req.params;
+        const { id } = req.params;
         const {
             name,
             year,
@@ -121,7 +131,7 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
         const movie = await Movie.findByPk(id);
 
         if (!movie) {
-            res.status(404).json({error: 'Movie not found'});
+            res.status(404).json({ error: 'Movie not found' });
             return;
         }
 
@@ -138,33 +148,52 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
         });
 
         if (genres) {
+            await movie.$set('genres', []);
             await movie.$set('genres', genres);
         }
 
         if (people) {
-            await movie.$set('people', people);
+            await Filmography.destroy({ where: { movieId: movie.id } });
+
+            const filmographies = people.map((person: { id: number; filmographyTypeId: number }) => ({
+                movieId: movie.id,
+                personId: person.id,
+                filmographyTypeId: person.filmographyTypeId
+            }));
+            await Filmography.bulkCreate(filmographies);
         }
 
         res.status(200).json(movie);
     } catch (err) {
-        res.status(500).json({error: (err as Error).message});
+        res.status(500).json({ error: (err as Error).message });
     }
 };
 
 // Delete a movie
 export const deleteMovie = async (req: Request, res: Response): Promise<void> => {
     try {
-        const {id} = req.params;
+        const { id } = req.params;
         const movie = await Movie.findByPk(id);
 
         if (!movie) {
-            res.status(404).json({error: 'Movie not found'});
+            res.status(404).json({ error: 'Movie not found' });
             return;
         }
 
+        // Remove associated genres
+        await movie.$set('genres', []); // Disassociate all genres
+
+        // Manually delete associated Filmography entries
+        await Filmography.destroy({ where: { movieId: id } });
+
+        // Manually delete associated MovieGenre entries
+        await MovieGenre.destroy({ where: { movieId: id } });
+
+        // Finally, delete the movie
         await movie.destroy();
+
         res.status(204).send();
     } catch (err) {
-        res.status(500).json({error: (err as Error).message});
+        res.status(500).json({ error: (err as Error).message });
     }
 };
