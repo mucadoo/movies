@@ -1,10 +1,25 @@
-const { Movie, Genre, Person, FilmographyType} = require('../models');
+const { Op } = require('sequelize');
+const { Movie, Genre, Person, Filmography, FilmographyType } = require('../models');
 
-// Get all movies
-exports.getAllMovies = async (req, res) => {
+// Get all movies or search movies by query
+exports.getMovies = async (req, res) => {
     try {
+        const { query } = req.query;
+        let whereClause = {};
+
+        if (query && query.trim()) {
+            whereClause = {
+                [Op.or]: [
+                    { name: { [Op.iLike]: `%${query}%` } },
+                    { summary_text: { [Op.iLike]: `%${query}%` } },
+                    { storyline: { [Op.iLike]: `%${query}%` } }
+                ],
+            };
+        }
+
         const movies = await Movie.findAll({
-            include: [Genre, { model: Person, include: [ FilmographyType ] }],
+            where: whereClause,
+            include: [Genre, { model: Person, include: [{ model: Filmography, include: [FilmographyType] }] }],
         });
         res.status(200).json(movies);
     } catch (err) {
@@ -13,22 +28,21 @@ exports.getAllMovies = async (req, res) => {
     }
 };
 
-// Search movies by name or description
-exports.searchMovies = async (req, res) => {
+// Get a movie by ID
+exports.getMovieById = async (req, res) => {
     try {
-        const { query } = req.query;
-        const movies = await Movie.findAll({
-            where: {
-                [Op.or]: [
-                    { name: { [Op.iLike]: `%${query}%` } },
-                    { summary_text: { [Op.iLike]: `%${query}%` } },
-                    { storyline: { [Op.iLike]: `%${query}%` } },
-                ],
-            },
-            include: [Genre, Person],
+        const { id } = req.params;
+        const movie = await Movie.findByPk(id, {
+            include: [Genre, { model: Person, include: [{ model: Filmography, include: [FilmographyType] }] }],
         });
-        res.status(200).json(movies);
+
+        if (movie) {
+            res.status(200).json(movie);
+        } else {
+            res.status(404).json({ error: 'Movie not found' });
+        }
     } catch (err) {
+        console.error('Error fetching movie:', err);
         res.status(500).json({ error: err.message });
     }
 };

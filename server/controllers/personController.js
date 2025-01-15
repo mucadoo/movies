@@ -1,10 +1,24 @@
-const { Person, Movie } = require('../models');
+const { Op } = require('sequelize');
+const { Person, Movie, Filmography, FilmographyType } = require('../models');
 
-// Get all people
-exports.getAllPeople = async (req, res) => {
+// Get all people or search people by query
+exports.getPeople = async (req, res) => {
     try {
+        const { query } = req.query;
+        let whereClause = {};
+
+        if (query && query.trim()) {
+            whereClause = {
+                [Op.or]: [
+                    { name: { [Op.iLike]: `%${query}%` } },
+                    { resume: { [Op.iLike]: `%${query}%` } }
+                ],
+            };
+        }
+
         const people = await Person.findAll({
-            include: [Movie],
+            where: whereClause,
+            include: [{ model: Movie, include: [{ model: Filmography, include: [FilmographyType] }] }],
         });
         res.status(200).json(people);
     } catch (err) {
@@ -12,17 +26,19 @@ exports.getAllPeople = async (req, res) => {
     }
 };
 
-// Search people by name
-exports.searchPeople = async (req, res) => {
+// Get a person by ID
+exports.getPersonById = async (req, res) => {
     try {
-        const { query } = req.query;
-        const people = await Person.findAll({
-            where: {
-                name: { [Op.iLike]: `%${query}%` },
-            },
-            include: [Movie],
+        const { id } = req.params;
+        const person = await Person.findByPk(id, {
+            include: [{ model: Movie, include: [{ model: Filmography, include: [FilmographyType] }] }],
         });
-        res.status(200).json(people);
+
+        if (person) {
+            res.status(200).json(person);
+        } else {
+            res.status(404).json({ error: 'Person not found' });
+        }
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
