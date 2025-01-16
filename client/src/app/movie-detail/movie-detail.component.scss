@@ -23,10 +23,21 @@
     background-color: #ffffff; // Light color for buttons
     color: #495057; // Dark gray color for icons
     border: 1px solid #ddd; // Border for buttons
+    transition: background-color 0.3s, color 0.3s; // Transition for hover effects
+  }
+
+  .btn-group .btn-light:hover {
+    background-color: #495057; // Darker background on hover
+    color: #ffffff; // Light color for icons on hover
   }
 
   .btn-group .btn-light:not(:last-child) {
     margin-right: 0.5rem; // Space between buttons
+  }
+
+  .lead {
+    font-weight: normal;
+    color: #333; // Improve visibility of summary text
   }
 
   .badge-container {
@@ -44,7 +55,7 @@
   }
 
   .nav-tabs {
-    margin-bottom: 1rem; // Decreased margin between tabs and container
+    margin-bottom: 0.5rem; // Decreased margin between tabs and container
   }
 
   .nav-tabs .nav-link.active {
@@ -53,7 +64,7 @@
   }
 
   .tab-content .tab-pane {
-    padding-top: 1rem; // Decreased padding between genres and cast & crew
+    padding-top: 0.5rem; // Decreased padding between genres and cast & crew
   }
 
   .tab-pane .text-center {
@@ -70,6 +81,6 @@
     width: 100px;
     height: 150px;
     object-fit: cover; // Ensures the image is cropped if necessary
-    margin-bottom: 0.75rem; // Added margin
+    margin-bottom: 0.5rem; // Added margin
   }
 }

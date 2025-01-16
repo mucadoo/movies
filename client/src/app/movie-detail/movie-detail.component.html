@@ -21,7 +21,7 @@
             </div>
           </div>
           <div class="movie-details">
-            <p class="lead"><strong>Summary:</strong> {{ selectedMovie.summaryText }}</p>
+            <p class="lead">{{ selectedMovie.summaryText }}</p>
             <p><strong>Storyline:</strong> {{ selectedMovie.storyline }}</p>
             <p><strong>Country:</strong> {{ selectedMovie.country }}</p>
             <p><strong>Language:</strong> {{ selectedMovie.language }}</p>
@@ -29,7 +29,7 @@
             <p><strong>Runtime (min):</strong> {{ selectedMovie.runningTime }}</p>
             <p><strong>Grade:</strong> {{ averageGrade }}</p>
             <div class="d-flex align-items-center genre-container">
-              <label><strong>Genres:</strong></label>
+              <label class="mr-3"><strong>Genres:</strong></label>
               <div class="badge-container">
                 <span *ngFor="let genre of selectedMovie.genres" class="badge badge-secondary">{{ genre.name }}</span>
               </div>
@@ -38,9 +38,9 @@
         </div>
       </div>
     </div>
-    <div class="well p-3 bg-light" style="padding-top: 0;">
+    <div class="well p-3 bg-light" style="padding-top: 0; margin-top: 0;">
       <h3>Cast & Crew</h3>
-      <ul class="nav nav-tabs mb-3" role="tablist">
+      <ul class="nav nav-tabs mb-1" role="tablist">
         <li *ngFor="let type of selectedMovie.filmographyTypes; let i = index" class="nav-item">
           <a class="nav-link" [class.active]="i === activeTab" role="tab" (click)="activeTab = i">
             {{ type.name }}
@@ -50,7 +50,7 @@
       <div class="tab-content">
         <div *ngFor="let type of selectedMovie.filmographyTypes; let i = index" class="tab-pane fade" [class.show]="activeTab === i" [class.active]="activeTab === i" role="tabpanel">
           <div class="d-flex flex-row flex-nowrap overflow-auto">
-            <div class="text-center mr-3 mb-3 p-2 border" *ngFor="let person of getPeopleByFilmographyType(type.id)" style="margin-top: 0.75rem; margin-bottom: 0.75rem;">
+            <div class="text-center mr-3 mb-3 p-2 border" *ngFor="let person of getPeopleByFilmographyType(type.id)" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
               <img [src]="person.posterLink" alt="" class="img-thumbnail mb-2" style="width: 100px; height: 150px; object-fit: cover;">
               <div>{{ person.name }}</div>
             </div>
