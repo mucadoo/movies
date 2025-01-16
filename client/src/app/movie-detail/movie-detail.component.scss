@@ -10,7 +10,7 @@
 
   .main-image {
     border-radius: 0.25rem;
-    border: 1px solid #ddd; // White border to match the other images
+    border: 1px solid #ddd; // Gray border to match the other images
     background-color: #f8f9fa;
     width: 100%;
     height: auto; // Maintain aspect ratio
@@ -20,15 +20,20 @@
   }
 
   .btn-group .btn-light {
-    background-color: #ffffff; // Light color for buttons
-    color: #495057; // Dark gray color for icons
-    border: 1px solid #ddd; // Border for buttons
-    transition: background-color 0.3s, color 0.3s; // Transition for hover effects
+    background-color: #f1f1f1; // Light gray color for buttons
+    color: #333; // Dark gray color for icons
+    border: 1px solid #ddd; // Gray border for buttons
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; // Transition for hover effects
   }
 
   .btn-group .btn-light:hover {
-    background-color: #6c757d; // Dark gray background on hover
-    color: #ffffff; // White color for icons on hover
+    background-color: #555; // Medium gray background on hover
+    color: #f1f1f1; // White color for icons on hover
+    border-color: #999; // Medium gray border color on hover
+  }
+
+  .btn-group .btn-light:hover i {
+    color: #f1f1f1 !important; // Ensure icon turns white on hover
   }
 
   .btn-group .btn-light:not(:last-child) {
@@ -36,7 +41,7 @@
   }
 
   .lead {
-    font-weight: normal;
+    font-weight: 500;
     color: #333; // Improve visibility of summary text
   }
 
@@ -49,7 +54,7 @@
   .badge {
     font-size: 0.8rem; // Decreased badge size
     padding: 0.3em 0.6em; // Adjusted padding for smaller badges
-    background-color: #ddd; // White or gray color for genre badges
+    background-color: #ddd; // Light gray color for genre badges
     color: #000; // Dark text for better contrast
     margin-right: 0.5rem; // Added margin
   }
@@ -60,7 +65,8 @@
   }
 
   .nav-tabs .nav-link {
-    color: #495057; // Ensure correct color
+    color: #495057; // Dark gray color for tab links
+    cursor: pointer; // Add cursor pointer on hover
   }
 
   .nav-tabs .nav-link.active {
