@@ -27,8 +27,8 @@ export const getMovies = async (req: Request, res: Response): Promise<void> => {
             where: whereClause,
             include: [Genre, Vote,
                 {
-                    model: Person,
-                    include: [ FilmographyType ]
+                    model: Filmography,
+                    include: [ FilmographyType, Person ],
                 }
             ]
         });
@@ -46,8 +46,8 @@ export const getMovieById = async (req: Request, res: Response): Promise<void> =
         const movie = await Movie.findByPk(id, {
             include: [Genre, Vote,
                 {
-                    model: Person,
-                    include: [ FilmographyType ]
+                    model: Filmography,
+                    include: [ FilmographyType, Person ],
                 }
             ]
         });

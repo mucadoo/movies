@@ -33,6 +33,9 @@ class Person extends Model<Person> {
     @BelongsToMany(() => FilmographyType, () => Filmography)
     filmographyTypes!: FilmographyType[];
 
+    @HasMany(() => Filmography)
+    filmographies!: Filmography[];
+
 }
 
 export default Person;

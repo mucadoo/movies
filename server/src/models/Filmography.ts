@@ -1,4 +1,4 @@
-import {Table, Column, Model, ForeignKey, BelongsTo, DataType} from 'sequelize-typescript';
+import { Table, Column, Model, DataType, ForeignKey, BelongsTo } from 'sequelize-typescript';
 import Movie from './Movie';
 import Person from './Person';
 import FilmographyType from './FilmographyType';
@@ -29,6 +29,14 @@ class Filmography extends Model<Filmography> {
     })
     filmographyTypeId!: number;
 
+    @BelongsTo(() => Movie)
+    movie!: Movie;
+
+    @BelongsTo(() => Person)
+    person!: Person;
+
+    @BelongsTo(() => FilmographyType)
+    filmographyType!: FilmographyType;
 }
 
 export default Filmography;

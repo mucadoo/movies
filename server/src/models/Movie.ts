@@ -4,7 +4,7 @@ import Person from './Person';
 import Filmography from './Filmography';
 import MovieGenre from './MovieGenre';
 import Vote from './Vote';
-import FilmographyType from "./FilmographyType";
+import FilmographyType from './FilmographyType';
 
 @Table({
     tableName: 'movies',
@@ -53,6 +53,9 @@ class Movie extends Model<Movie> {
 
     @BelongsToMany(() => FilmographyType, () => Filmography)
     filmographyTypes!: FilmographyType[];
+
+    @HasMany(() => Filmography)
+    filmographies!: Filmography[];
 
     @HasMany(() => Vote)
     votes!: Vote[];
