@@ -32,12 +32,12 @@
   .badge-container {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: 0.75rem; // Decreased margin between genres and cast & crew container
+    margin-left: 0.5rem; // Added space between title and badges
   }
 
   .badge {
-    font-size: 1rem;
-    padding: 0.5em 1em;
+    font-size: 0.8rem; // Decreased badge size
+    padding: 0.3em 0.6em; // Adjusted padding for smaller badges
     background-color: #ddd; // White or gray color for genre badges
     color: #000; // Dark text for better contrast
     margin-right: 0.5rem; // Added margin
