@@ -25,12 +25,7 @@ export const getMovies = async (req: Request, res: Response): Promise<void> => {
 
         const movies = await Movie.findAll({
             where: whereClause,
-            include: [Genre, Vote,
-                {
-                    model: Filmography,
-                    include: [ FilmographyType, Person ],
-                }
-            ]
+            include: [Genre, Vote, FilmographyType, Person]
         });
         res.status(200).json(movies);
     } catch (err) {
@@ -44,12 +39,7 @@ export const getMovieById = async (req: Request, res: Response): Promise<void> =
     try {
         const {id} = req.params;
         const movie = await Movie.findByPk(id, {
-            include: [Genre, Vote,
-                {
-                    model: Filmography,
-                    include: [ FilmographyType, Person ],
-                }
-            ]
+            include: [Genre, Vote, FilmographyType, Person]
         });
 
         if (!movie) {
