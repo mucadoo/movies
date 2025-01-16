@@ -1,5 +1,5 @@
 #movie-detail-container {
-  > .well {
+  .well {
     border-radius: 0.25rem;
     border: 1px solid #ddd;
     background-color: #f8f9fa;
@@ -15,8 +15,18 @@
     width: 100%;
     height: auto; // Maintain aspect ratio
     max-width: 700px; // Set max width for larger screens
-    object-fit: cover;
+    object-fit: cover; // Ensures the image is cropped if necessary
     margin-bottom: 1.5rem; // Added margin
+  }
+
+  .btn-group .btn-light {
+    background-color: #ffffff; // Light color for buttons
+    color: #495057; // Dark gray color for icons
+    border: 1px solid #ddd; // Border for buttons
+  }
+
+  .btn-group .btn-light:not(:last-child) {
+    margin-right: 0.5rem; // Space between buttons
   }
 
   .badge-container {
@@ -28,7 +38,8 @@
   .badge {
     font-size: 1rem;
     padding: 0.5em 1em;
-    background-color: #d3d3d3;
+    background-color: #007bff; // Improved color for better contrast
+    color: #ffffff; // White text for better contrast
     margin-right: 0.5rem; // Added margin
   }
 
@@ -46,7 +57,7 @@
   }
 
   .tab-pane .text-center {
-    margin-right: 1.5rem; // Added margin
+    margin-right: 0.75rem; // Decreased margin
   }
 
   .tab-pane .border {
@@ -58,7 +69,7 @@
   .tab-pane .img-thumbnail {
     width: 100px;
     height: 150px;
-    object-fit: cover;
+    object-fit: cover; // Ensures the image is cropped if necessary
     margin-bottom: 0.75rem; // Added margin
   }
 }
