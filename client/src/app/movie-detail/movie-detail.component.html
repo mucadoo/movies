@@ -1,13 +1,13 @@
 <div class="container-fluid" id="movie-detail-container" *ngIf="selectedMovie">
-  <div class="well p-3 bg-light" style="height: calc(100vh - 100px); overflow-y: auto;">
-    <div class="row no-gutters">
-      <div class="col-md-4">
-        <img class="card-img img-fluid" [src]="selectedMovie.posterLink" alt="Movie poster" style="width: 100%; height: 300px; object-fit: cover;">
+  <div class="well p-3 bg-light" style="height: calc(100vh - 50px); overflow-y: auto;">
+    <div class="row no-gutters mb-3">
+      <div class="col-md-4" style="padding-left: 1.5rem; padding-top: 1.5rem;">
+        <img class="img-thumbnail main-image" [src]="selectedMovie.posterLink" alt="Movie poster">
       </div>
       <div class="col-md-8">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start">
-            <h2 class="card-title">{{ selectedMovie.name }} ({{ selectedMovie.year }})</h2>
+        <div style="padding: 1.5rem;">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h2>{{ selectedMovie.name }} ({{ selectedMovie.year }})</h2>
             <div class="btn-group">
               <button type="button" class="btn btn-primary" (click)="openRatingModal()">
                 <i class="bi bi-star-fill"></i>
@@ -51,7 +51,7 @@
       <div class="tab-content">
         <div *ngFor="let type of selectedMovie.filmographyTypes; let i = index" class="tab-pane fade" [class.show]="activeTab === i" [class.active]="activeTab === i" role="tabpanel">
           <div class="d-flex flex-row flex-nowrap overflow-auto">
-            <div class="text-center mr-3" *ngFor="let person of getPeopleByFilmographyType(type.id)">
+            <div class="text-center mr-3 mb-3 p-2 border" *ngFor="let person of getPeopleByFilmographyType(type.id)">
               <img [src]="person.posterLink" alt="" class="img-thumbnail mb-2" style="width: 100px; height: 150px; object-fit: cover;">
               <div>{{ person.name }}</div>
             </div>

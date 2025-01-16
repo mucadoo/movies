@@ -1,41 +1,64 @@
 #movie-detail-container {
-  .well {
+  > .well {
     border-radius: 0.25rem;
     border: 1px solid #ddd;
     background-color: #f8f9fa;
-    padding: 1em;
-    height: calc(100vh - 100px);
+    padding: 1.5rem; // Increase padding for more space around the content
+    height: calc(100vh - 50px); // Reduced bottom margin
     overflow-y: auto;
   }
 
-  .card-img {
+  .main-image {
+    border-radius: 0.25rem;
+    border: 1px solid #ddd; // White border to match the other images
+    background-color: #f8f9fa;
     width: 100%;
-    height: 300px;
+    height: auto; // Maintain aspect ratio
+    max-width: 700px; // Set max width for larger screens
     object-fit: cover;
+    margin-bottom: 1.5rem; // Added margin
   }
 
   .badge-container {
     display: flex;
     flex-wrap: wrap;
+    margin-bottom: 1.5rem; // Added margin
   }
 
   .badge {
     font-size: 1rem;
     padding: 0.5em 1em;
     background-color: #d3d3d3;
+    margin-right: 0.5rem; // Added margin
   }
 
-  .img-thumbnail {
-    border-radius: 0.25rem;
-    border: 1px solid #ddd;
-    background-color: #f8f9fa;
-    width: 100px;
-    height: 150px;
-    object-fit: cover;
+  .nav-tabs {
+    margin-bottom: 1.5rem; // Added margin
   }
 
   .nav-tabs .nav-link.active {
     background-color: #e9ecef;
     border-color: #dee2e6 #dee2e6 #fff;
+  }
+
+  .tab-content .tab-pane {
+    padding-top: 1.5rem; // Added padding
+  }
+
+  .tab-pane .text-center {
+    margin-right: 1.5rem; // Added margin
+  }
+
+  .tab-pane .border {
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    padding: 0.75rem; // Added padding
+  }
+
+  .tab-pane .img-thumbnail {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 0.75rem; // Added margin
   }
 }
