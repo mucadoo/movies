@@ -1,7 +1,8 @@
-import { Genre } from './genre.model';
-import { FilmographyType } from './filmography-type.model';
-import { Person } from './person.model';
+import {Genre} from './genre.model';
+import {FilmographyType} from './filmography-type.model';
+import {Person} from './person.model';
 import {Vote} from './vote.model';
+import {Filmography} from './filmography.model';
 
 export interface Movie {
   id?: number;
@@ -16,6 +17,7 @@ export interface Movie {
   language: string;
   createdAt?: string;
   updatedAt?: string;
+  Filmography?: Filmography;
   genres?: Genre[];
   votes?: Vote[];
   filmographyTypes?: FilmographyType[];
