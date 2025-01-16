@@ -60,11 +60,5 @@ export class AppComponent implements OnInit {
       this.personId = null;
     }
 
-    console.log('Show Movie List:', this.showMovieList);
-    console.log('Show People List:', this.showPeopleList);
-    console.log('Show Movie Detail:', this.showMovieDetail);
-    console.log('Show People Detail:', this.showPeopleDetail);
-    console.log('Movie ID:', this.movieId);
-    console.log('Person ID:', this.personId);
   }
 }
