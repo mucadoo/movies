@@ -17,16 +17,8 @@
       </div>
     </div>
     <div class="col-lg-8">
-      <div *ngIf="showMovieDetail" class="card mb-3">
-        <div class="card-body">
-          <app-movie-detail [movieId]="movieId"></app-movie-detail>
-        </div>
-      </div>
-      <div *ngIf="showPeopleDetail" class="card mb-3">
-        <div class="card-body">
-          <app-person-detail [personId]="personId"></app-person-detail>
-        </div>
-      </div>
+      <app-movie-detail *ngIf="showMovieDetail" [movieId]="movieId"></app-movie-detail>
+      <app-person-detail *ngIf="showPeopleDetail" [personId]="personId"></app-person-detail>
     </div>
   </div>
 </div>
