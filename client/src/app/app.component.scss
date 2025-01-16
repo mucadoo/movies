@@ -9,7 +9,7 @@
   }
 
   .nav-tabs {
-    margin-bottom: 0; /* Adjust margin for tabs */
+    margin-bottom: 0;
   }
 
   .nav-tabs .nav-link {
@@ -32,16 +32,6 @@
   border-radius: 0.25rem;
   border: 1px solid #ddd;
   background-color: #f8f9fa;
-}
-
-.nav-tabs .nav-link {
-  color: #495057;
-}
-
-.nav-tabs .nav-link.active {
-  color: #007bff;
-  background-color: #e9ecef;
-  border-color: #dee2e6 #dee2e6 #fff;
 }
 
 .img-thumbnail {

@@ -5,23 +5,21 @@
       border: 1px solid #ddd;
       background-color: #f8f9fa;
     }
-    .btn {
-      border-radius: 0.25rem;
-    }
   }
 
   .list-group {
-    margin-top: 10px; /* Decrease space between search bar and list */
+    margin-top: 10px;
     .list-group-item {
       display: flex;
       align-items: center;
+      cursor: pointer;
       .media {
         display: flex;
         align-items: center;
         .img-thumbnail {
           width: 100px;
           height: 150px;
-          object-fit: cover; /* Ensures the image is cropped if necessary */
+          object-fit: cover;
         }
         .media-body {
           flex-grow: 1;
