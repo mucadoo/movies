@@ -2,8 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {NgForOf} from '@angular/common';
-import { PersonService } from '../person.service';
-import {MovieService} from '../movie.service';
+import {PersonService} from '../services/person.service';
 
 @Component({
   selector: 'app-person-list',
