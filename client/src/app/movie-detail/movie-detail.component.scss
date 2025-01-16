@@ -4,7 +4,7 @@
     border: 1px solid #ddd;
     background-color: #f8f9fa;
     padding: 1.5rem; // Increase padding for more space around the content
-    height: calc(100vh - 50px); // Reduced bottom margin
+    height: auto; // Responsive height for cast & crew section
     overflow-y: auto;
   }
 
@@ -32,19 +32,19 @@
   .badge-container {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: 1.5rem; // Added margin
+    margin-bottom: 0.75rem; // Decreased margin between genres and cast & crew container
   }
 
   .badge {
     font-size: 1rem;
     padding: 0.5em 1em;
-    background-color: #007bff; // Improved color for better contrast
-    color: #ffffff; // White text for better contrast
+    background-color: #ddd; // White or gray color for genre badges
+    color: #000; // Dark text for better contrast
     margin-right: 0.5rem; // Added margin
   }
 
   .nav-tabs {
-    margin-bottom: 1.5rem; // Added margin
+    margin-bottom: 1rem; // Decreased margin between tabs and container
   }
 
   .nav-tabs .nav-link.active {
@@ -53,7 +53,7 @@
   }
 
   .tab-content .tab-pane {
-    padding-top: 1.5rem; // Added padding
+    padding-top: 1rem; // Decreased padding between genres and cast & crew
   }
 
   .tab-pane .text-center {
