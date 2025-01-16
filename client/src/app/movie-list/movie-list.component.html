@@ -13,7 +13,8 @@
     </div>
   </div>
   <div class="list-group" style="max-height: calc(100vh - 210px); overflow-y: auto;">
-    <a class="list-group-item list-group-item-action" *ngFor="let movie of movies" (click)="showMovie(movie)">
+    <a class="list-group-item list-group-item-action" *ngFor="let movie of movies" (click)="showMovie(movie)"
+       [class.selected]="isSelected(movie)">
       <div class="media">
         <img class="mr-3 img-thumbnail" [src]="movie.posterLink" alt="" style="width: 100px; height: 150px; object-fit: cover;">
         <div class="media-body">
