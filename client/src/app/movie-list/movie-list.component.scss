@@ -1,0 +1,35 @@
+#movie-list-container {
+  .input-group {
+    .form-control {
+      border-radius: 0.25rem;
+      border: 1px solid #ddd;
+      background-color: #f8f9fa;
+    }
+    .btn {
+      border-radius: 0.25rem;
+    }
+  }
+
+  .list-group {
+    .list-group-item {
+      display: flex;
+      align-items: center;
+      .media {
+        display: flex;
+        align-items: center;
+        .img-thumbnail {
+          width: 100px;
+          height: 150px;
+          object-fit: cover; /* Ensures the image is cropped if necessary */
+        }
+        .media-body {
+          flex-grow: 1;
+          padding-left: 1em;
+          h5 {
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+}
