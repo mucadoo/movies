@@ -69,39 +69,17 @@ VALUES ('Producer', current_timestamp, current_timestamp);
 INSERT INTO "filmography_types"("name", "updated_at", "created_at")
 VALUES ('Art director', current_timestamp, current_timestamp);
 
-INSERT INTO movies (name, year, running_time, poster_link, release_date, summary_text, storyline, country, language,
-                    "created_at", "updated_at")
-VALUES ('The Shawshank Redemption', 1994, 142, 'https://www.imdb.com/title/tt0111161/mediaviewer/rm3195118080',
-        '1994-10-14',
-        'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
-        'Andy Dufresne, a successful banker...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('The Godfather', 1972, 175, 'https://www.imdb.com/title/tt0068646/mediaviewer/rm3195118080', '1972-03-24',
-        'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.',
-        'Don Vito Corleone...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Inception', 2010, 148, 'https://www.imdb.com/title/tt1375666/mediaviewer/rm3195118080', '2010-07-16',
-        'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.',
-        'Dom Cobb, a skilled thief...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('The Dark Knight', 2008, 152, 'https://www.imdb.com/title/tt0468569/mediaviewer/rm3195118080', '2008-07-18',
-        'When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.',
-        'Batman faces off...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Pulp Fiction', 1994, 154, 'https://www.imdb.com/title/tt0110912/mediaviewer/rm3195118080', '1994-10-14',
-        'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.',
-        'Jules Winnfield and Vincent Vega...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Forrest Gump', 1994, 142, 'https://www.imdb.com/title/tt0109830/mediaviewer/rm3195118080', '1994-06-23',
-        'The presidencies of the last 30 years are presented through the eyes of an Alabama man with a low IQ, whose only desire is to be reunited with his childhood sweetheart.',
-        'Forrest Gump...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('The Matrix', 1999, 136, 'https://www.imdb.com/title/tt0133093/mediaviewer/rm3195118080', '1999-03-31',
-        'A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.',
-        'Neo...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Fight Club', 1999, 139, 'https://www.imdb.com/title/tt0137523/mediaviewer/rm3195118080', '1999-10-15',
-        'An insomniac office worker and a soap salesman form an underground fight club as a way to vent their frustrations.',
-        'The Narrator...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Gladiator', 2000, 155, 'https://www.imdb.com/title/tt0172495/mediaviewer/rm3195118080', '2000-05-05',
-        'A betrayed Roman general seeks revenge against the emperor who murdered his family and sent him into slavery.',
-        'Maximus Decimus Meridius...', 'USA', 'English', current_timestamp, current_timestamp),
-       ('Avatar', 2009, 162, 'https://www.imdb.com/title/tt0499549/mediaviewer/rm3195118080', '2009-12-18',
-        'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following orders and protecting the world he feels is now his home.',
-        'Jake Sully...', 'USA', 'English', current_timestamp, current_timestamp);
+INSERT INTO movies (name, year, running_time, poster_link, release_date, summary_text, storyline, country, language, created_at, updated_at) VALUES
+('The Shawshank Redemption', 1994, 142, 'https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_.jpg', '1994-10-14', 'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.', 'Andy Dufresne, a successful banker wrongly imprisoned for the murder of his wife and her lover, forms a friendship with fellow inmate Ellis "Red" Redding. Over the years, they experience the brutality of prison life, the corruption of the warden, and find redemption in their unwavering hope and resilience.', 'USA', 'English', current_timestamp, current_timestamp),
+('The Godfather', 1972, 175, 'https://m.media-amazon.com/images/M/MV5BYTJkNGQyZDgtZDQ0NC00MDM0LWEzZWQtYzUzZDEwMDljZWNjXkEyXkFqcGc@._V1_.jpg', '1972-03-24', 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.', 'Don Vito Corleone, head of the powerful Corleone crime family, oversees a vast network of organized crime. As he ages, his youngest son Michael reluctantly steps into the role of leadership, navigating treachery, betrayal, and the harsh realities of the family business.', 'USA', 'English', current_timestamp, current_timestamp),
+('Inception', 2010, 148, 'https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_.jpg', '2010-07-16', 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.', 'Dom Cobb, a skilled thief who specializes in extraction—the art of stealing secrets from within the subconscious during the dream state—is offered a chance to have his past crimes forgiven. To do so, he must perform inception: planting an idea in the mind of a target without them realizing it.', 'USA', 'English', current_timestamp, current_timestamp),
+('The Dark Knight', 2008, 152, 'https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg', '2008-07-18', 'When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.', 'Batman, with the help of allies like Lieutenant Gordon and District Attorney Harvey Dent, must confront the Joker, a psychopathic criminal mastermind who aims to plunge Gotham City into anarchy.', 'USA', 'English', current_timestamp, current_timestamp),
+('Pulp Fiction', 1994, 154, 'https://m.media-amazon.com/images/M/MV5BYTViYTE3ZGQtNDBlMC00ZTAyLTkyODMtZGRiZDg0MjA2YThkXkEyXkFqcGc@._V1_.jpg', '1994-10-14', 'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.', 'Jules Winnfield and Vincent Vega, two hitmen working for mob boss Marsellus Wallace, encounter a series of interconnected adventures involving a boxer on the run, a gangster''s wife, and a pair of small-time thieves.', 'USA', 'English', current_timestamp, current_timestamp),
+('Forrest Gump', 1994, 142, 'https://m.media-amazon.com/images/M/MV5BZGY1NDllYjgtMzg1NS00YWMwLTkxYzgtM2I1MjU0MmMyNzA2XkEyXkFqcGc@._V1_.jpg', '1994-06-23', 'The presidencies of the last 30 years are presented through the eyes of an Alabama man with a low IQ, whose only desire is to be reunited with his childhood sweetheart.', 'Forrest Gump, an Alabama man with a low IQ, unexpectedly influences the course of historical events over several decades, all while yearning to be reunited with his childhood sweetheart, Jenny.', 'USA', 'English', current_timestamp, current_timestamp),
+('The Matrix', 1999, 136, 'https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_.jpg', '1999-03-31', 'A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.', 'Neo, a computer hacker, discovers that reality as he knows it is a simulated construct created by sentient machines, and joins a group of rebels to fight against the machines and liberate humanity.', 'USA', 'English', current_timestamp, current_timestamp),
+('Fight Club', 1999, 139, 'https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_.jpg', '1999-10-15', 'An insomniac office worker and a soap salesman form an underground fight club as a way to vent their frustrations.', 'An unnamed narrator, struggling with insomnia and disillusioned by consumer culture, forms an underground fight club with the enigmatic Tyler Durden, which spirals out of control and leads to unexpected consequences.', 'USA', 'English', current_timestamp, current_timestamp),
+('Gladiator', 2000, 155, 'https://m.media-amazon.com/images/M/MV5BYWQ4YmNjYjEtOWE1Zi00Y2U4LWI4NTAtMTU0MjkxNWQ1ZmJiXkEyXkFqcGc@._V1_.jpg', '2000-05-05', 'A betrayed Roman general seeks revenge against the emperor who murdered his family and sent him into slavery.', 'Maximus Decimus Meridius, a once-powerful Roman general, is betrayed by the new emperor Commodus. Seeking revenge for the murder of his family and his fall into slavery, Maximus becomes a gladiator to fight his way back to Rome.', 'USA', 'English', current_timestamp, current_timestamp),
+('Avatar', 2009, 162, 'https://m.media-amazon.com/images/M/MV5BMDEzMmQwZjctZWU2My00MWNlLWE0NjItMDJlYTRlNGJiZjcyXkEyXkFqcGc@._V1_.jpg', '2009-12-18', 'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following orders and protecting the world he feels is now his home.', 'Jake Sully, a paraplegic Marine, is sent to the moon Pandora on a mission, where he finds himself torn between following orders and protecting the indigenous Na''vi people and their world.', 'USA', 'English', current_timestamp, current_timestamp);
 
 INSERT INTO "movie_genres" ("movie_id", "genre_id", "created_at", "updated_at")
 VALUES
