@@ -1,9 +1,9 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MovieService } from '../movie.service';
-import { VoteService } from '../vote.service';
-import { RatingModalComponent } from '../rating-modal/rating-modal.component';
-import { DatePipe, NgForOf, NgIf } from '@angular/common';
+import {Component, OnInit, Input, OnChanges, SimpleChanges} from '@angular/core';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {RatingModalComponent} from '../rating-modal/rating-modal.component';
+import {DatePipe, NgForOf, NgIf} from '@angular/common';
+import {MovieService} from '../services/movie.service';
+import {VoteService} from '../services/vote.service';
 
 @Component({
   selector: 'app-movie-detail',
@@ -27,7 +27,8 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     private movieService: MovieService,
     private voteService: VoteService,
     private modalService: NgbModal
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.loadMovieDetail();
@@ -76,7 +77,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   editMovie(movie: any): void {
-    // Implement edit movie logic here
+    // Open edit component
   }
 
   deleteMovie(movie: any): void {
@@ -84,14 +85,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   submitRating(event: { email: string, grade: number }): void {
-    const newVote = {
-      email: event.email,
-      grade: event.grade,
-      movieId: this.movieId
-    };
-
-    // this.voteService.addVote(newVote).subscribe(() => {
-    //   this.loadRelatedData();
-    // });
+    // Open rate movie modal component
   }
 }

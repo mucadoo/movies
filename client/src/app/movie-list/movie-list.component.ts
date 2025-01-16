@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { MovieService } from '../movie.service';
-import { FormsModule } from '@angular/forms';
-import { NgForOf } from '@angular/common';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {NgForOf} from '@angular/common';
+import {MovieService} from '../services/movie.service';
+import {Movie} from '../model/movie.model';
 
 @Component({
   selector: 'app-movie-list',
@@ -15,9 +16,10 @@ import { NgForOf } from '@angular/common';
 })
 export class MovieListComponent implements OnInit {
   searchMovie: string = '';
-  movies: any[] = [];
+  movies: Movie[] = [];
 
-  constructor(private movieService: MovieService, private router: Router) { }
+  constructor(private movieService: MovieService, private router: Router) {
+  }
 
   ngOnInit(): void {
     this.updateMovieList();

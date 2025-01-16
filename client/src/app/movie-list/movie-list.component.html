@@ -15,7 +15,7 @@
   <div class="list-group">
     <a class="list-group-item list-group-item-action" *ngFor="let movie of movies" (click)="showMovie(movie)">
       <div class="media">
-        <img class="mr-3 img-thumbnail" [src]="movie.poster_link" alt="" style="width: 64px; height: 64px;">
+        <img class="mr-3 img-thumbnail" [src]="movie.posterLink" alt="" style="width: 64px; height: 64px;">
         <div class="media-body">
           <h5 class="mt-0">{{ movie.name }} ({{ movie.year }})</h5>
         </div>
