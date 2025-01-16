@@ -27,13 +27,13 @@
   }
 
   .btn-group .btn-light:hover {
-    background-color: #555; // Medium gray background on hover
-    color: #f1f1f1; // White color for icons on hover
+    background-color: #888; // Medium gray background on hover
+    color: #f1f1f1; // Light gray color for icons on hover
     border-color: #999; // Medium gray border color on hover
   }
 
   .btn-group .btn-light:hover i {
-    color: #f1f1f1 !important; // Ensure icon turns white on hover
+    color: #f1f1f1 !important; // Ensure icon turns light gray on hover
   }
 
   .btn-group .btn-light:not(:last-child) {
@@ -42,7 +42,12 @@
 
   .lead {
     font-weight: 500;
-    color: #333; // Improve visibility of summary text
+    color: #333; // Dark gray color for summary text
+  }
+
+  strong {
+    color: #555; // Dark gray color for strong tags
+    font-weight: 700; // Less bold
   }
 
   .badge-container {
@@ -55,7 +60,7 @@
     font-size: 0.8rem; // Decreased badge size
     padding: 0.3em 0.6em; // Adjusted padding for smaller badges
     background-color: #ddd; // Light gray color for genre badges
-    color: #000; // Dark text for better contrast
+    color: #555; // Dark gray text for better contrast
     margin-right: 0.5rem; // Added margin
   }
 
@@ -65,7 +70,7 @@
   }
 
   .nav-tabs .nav-link {
-    color: #495057; // Dark gray color for tab links
+    color: #555; // Dark gray color for tab links
     cursor: pointer; // Add cursor pointer on hover
   }
 
@@ -97,7 +102,9 @@
   }
 
   .well h5 {
-    font-size: 1.25rem; // Smaller cast & crew title
+    font-size: 1.15rem; // Smaller cast & crew title
+    font-weight: 700; // Less bold
+    color: #555; // Dark gray color
   }
 
   .well h3 {
