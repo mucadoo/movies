@@ -42,7 +42,7 @@
       <label>Genres</label>
       <div>
         <select class="form-control" [(ngModel)]="selectedGenre" name="selectedGenre" (change)="addGenre(selectedGenre)">
-          <option *ngFor="let genre of genres" [value]="genre">{{ genre.name }}</option>
+          <option *ngFor="let genre of genres" [ngValue]="genre">{{ genre.name }}</option>
         </select>
         <div class="badge-container mt-2">
           <span *ngFor="let genre of movie.genres" class="badge badge-secondary mr-1">{{ genre.name }} <span (click)="removeGenre(genre)">x</span></span>
@@ -54,7 +54,7 @@
       <input type="text" class="form-control" id="searchPeople" [(ngModel)]="searchPeopleQuery" name="searchPeopleQuery" (keyup)="searchPeople()">
       <div class="mt-2">
         <select class="form-control" [(ngModel)]="selectedPerson" name="selectedPerson">
-          <option *ngFor="let person of filteredPeople" [value]="person">{{ person.name }}</option>
+          <option *ngFor="let person of filteredPeople" [ngValue]="person">{{ person.name }}</option>
         </select>
       </div>
     </div>
@@ -62,7 +62,7 @@
       <label for="filmographyType">Filmography Type</label>
       <div class="mt-2">
         <select class="form-control" [(ngModel)]="selectedFilmographyType" name="selectedFilmographyType">
-          <option *ngFor="let type of filmographyTypes" [value]="type">{{ type.name }}</option>
+          <option *ngFor="let type of filmographyTypes" [ngValue]="type">{{ type.name }}</option>
         </select>
       </div>
     </div>
