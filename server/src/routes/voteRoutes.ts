@@ -3,7 +3,7 @@ import { createOrUpdateVote, getVotesByMovie } from '../controllers/voteControll
 
 const router = express.Router();
 
-router.post('/votes', createOrUpdateVote);
-router.get('/votes/movie/:movieId', getVotesByMovie); // New endpoint to get votes by movie
+router.post('/', createOrUpdateVote);
+router.get('/movie/:movieId', getVotesByMovie); // New endpoint to get votes by movie
 
 export default router;

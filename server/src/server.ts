@@ -19,9 +19,9 @@ app.use(cors({
 }));
 
 app.use(express.json());
-app.use('/api', movieRoutes);
-app.use('/api', personRoutes);
-app.use('/api', voteRoutes);
+app.use('/api/movies', movieRoutes);
+app.use('/api/people', personRoutes);
+app.use('/api/votes', voteRoutes);
 app.use('/api/filmography-types', filmographyTypeRoutes);
 app.use('/api/genres', genreRoutes);
 

@@ -3,10 +3,10 @@ import { getPeople, getPersonById, createPerson, updatePerson, deletePerson } fr
 
 const router = express.Router();
 
-router.get('/people', getPeople);
-router.get('/people/:id', getPersonById);
-router.post('/people', createPerson);
-router.put('/people/:id', updatePerson);
-router.delete('/people/:id', deletePerson);
+router.get('/', getPeople);
+router.get('/:id', getPersonById);
+router.post('/', createPerson);
+router.put('/:id', updatePerson);
+router.delete('/:id', deletePerson);
 
 export default router;

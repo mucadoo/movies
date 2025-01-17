@@ -3,6 +3,6 @@ import { getGenres } from '../controllers/genreController';
 
 const router = Router();
 
-router.get('genres/', getGenres);
+router.get('/', getGenres);
 
 export default router;
