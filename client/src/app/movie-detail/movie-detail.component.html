@@ -41,16 +41,16 @@
     <div class="well p-3 bg-light" style="padding-top: 0; margin-top: 0.5rem;">
       <h5 class="mt-0 mb-3">Cast & Crew</h5>
       <ul class="nav nav-tabs mb-1" role="tablist">
-        <li *ngFor="let type of filmographyTypes; let i = index" class="nav-item">
+        <li *ngFor="let type of getUniqueFilmographyTypes(); let i = index" class="nav-item">
           <a class="nav-link" [class.active]="i === activeTab" role="tab" (click)="activeTab = i">
-            {{ type.name }}
+            {{ getFilmographyTypeName(type) }}
           </a>
         </li>
       </ul>
       <div class="tab-content">
-        <div *ngFor="let type of filmographyTypes; let i = index" class="tab-pane fade" [class.show]="activeTab === i" [class.active]="activeTab === i" role="tabpanel">
+        <div *ngFor="let type of getUniqueFilmographyTypes(); let i = index" class="tab-pane fade" [class.show]="activeTab === i" [class.active]="activeTab === i" role="tabpanel">
           <div class="d-flex flex-row flex-nowrap overflow-auto">
-            <div class="text-center mr-3 mb-2 p-2 border crew-item" *ngFor="let filmography of getFilmographiesByType(type.id)">
+            <div class="text-center mr-3 mb-2 p-2 border crew-item" *ngFor="let filmography of getFilmographiesByType(type)">
               <img [src]="filmography.person?.posterLink" alt="" class="img-thumbnail mb-1" style="width: 100px; height: 150px; object-fit: cover;">
               <div>{{ filmography.person?.name }}</div>
             </div>

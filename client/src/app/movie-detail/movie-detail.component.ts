@@ -81,6 +81,19 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     }
   }
 
+  getUniqueFilmographyTypes(): number[] {
+    if (!this.selectedMovie || !this.selectedMovie.filmographies) {
+      return [];
+    }
+    const uniqueTypeIds = this.selectedMovie.filmographies.map(f => f.filmographyTypeId);
+    return Array.from(new Set(uniqueTypeIds));
+  }
+
+  getFilmographyTypeName(typeId: number): string {
+    const type = this.filmographyTypes.find(t => t.id === typeId);
+    return type ? type.name : '';
+  }
+
   getFilmographiesByType(typeId: number): Filmography[] {
     if (!this.selectedMovie || !this.selectedMovie.filmographies) {
       return [];

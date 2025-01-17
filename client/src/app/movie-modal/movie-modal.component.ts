@@ -90,7 +90,7 @@ export class MovieModalComponent implements OnInit {
         this.movie.filmographies = [];
       }
       if (!this.movie.filmographies.some(f => f.personId === this.selectedPerson?.id && f.filmographyTypeId === this.selectedFilmographyType?.id)) {
-        this.movie.filmographies.push({ person: this.selectedPerson, filmographyType: this.selectedFilmographyType });
+        this.movie.filmographies.push({ personId: this.selectedPerson.id, filmographyTypeId: this.selectedFilmographyType.id });
       }
     }
   }
