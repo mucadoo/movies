@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
+import {FormBuilder, FormGroup, FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { Observable, of } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 import { MovieService } from '../services/movie.service';
 import { GenreService } from '../services/genre.service';
 import { PersonService } from '../services/person.service';
@@ -10,7 +13,6 @@ import { Genre } from '../model/genre.model';
 import { Person } from '../model/person.model';
 import { Filmography } from '../model/filmography.model';
 import { FilmographyType } from '../model/filmography-type.model';
-import {FormsModule} from '@angular/forms';
 import {NgForOf} from '@angular/common';
 
 @Component({
@@ -18,7 +20,9 @@ import {NgForOf} from '@angular/common';
   templateUrl: './movie-modal.component.html',
   imports: [
     FormsModule,
-    NgForOf
+    NgbTypeahead,
+    NgForOf,
+    ReactiveFormsModule
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
@@ -26,12 +30,12 @@ export class MovieModalComponent implements OnInit {
   @Input() isEditMode: boolean = false;
   @Input() movie: Movie = new Movie();
   genres: Genre[] = [];
-  filteredPeople: Person[] = [];
   filmographyTypes: FilmographyType[] = [];
-  selectedGenre: Genre | null = null;
-  selectedPerson: Person | null = null;
+  selectedGenre: Genre | null = null; // Add this line
   selectedFilmographyType: FilmographyType | null = null;
   searchPeopleQuery: string = '';
+  selectedPerson: Person | null = null;
+  movieForm: FormGroup;
 
   constructor(
     public activeModal: NgbActiveModal,
@@ -39,28 +43,50 @@ export class MovieModalComponent implements OnInit {
     private genreService: GenreService,
     private personService: PersonService,
     private filmographyTypeService: FilmographyTypeService,
+    private fb: FormBuilder,
     private router: Router
-  ) {}
+  ) {
+    this.movieForm = this.fb.group({
+      name: [''],
+      year: [''],
+      releaseDate: [''],
+      runningTime: [''],
+      country: [''],
+      language: [''],
+      summaryText: [''],
+      storyline: [''],
+      selectedGenre: ['']
+    });
+  }
 
   ngOnInit(): void {
     this.loadGenres();
     this.loadFilmographyTypes();
+    this.movieForm.patchValue(this.movie);
+  }
+
+  search = (text$: Observable<string>): Observable<Person[]> => {
+    return text$.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(term =>
+        this.personService.getPeople(term).pipe(
+          catchError(() => of([]))
+        )
+      )
+    );
+  };
+
+  formatter = (x: Person): string => x.name;
+
+  onPersonSelected(event: any): void {
+    this.selectedPerson = event.item;
   }
 
   loadGenres(): void {
     this.genreService.getGenres().subscribe(data => {
       this.genres = data;
     });
-  }
-
-  searchPeople(): void {
-    if (this.searchPeopleQuery.length > 2) {  // To avoid too many requests
-      this.personService.getPeople(this.searchPeopleQuery).subscribe(data => {
-        this.filteredPeople = data;
-      });
-    } else {
-      this.filteredPeople = [];
-    }
   }
 
   loadFilmographyTypes(): void {
@@ -102,6 +128,8 @@ export class MovieModalComponent implements OnInit {
   }
 
   saveMovie(): void {
+    this.movie = { ...this.movie, ...this.movieForm.value };
+
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {
         this.activeModal.close('saved');

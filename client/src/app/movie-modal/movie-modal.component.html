@@ -5,47 +5,47 @@
   </button>
 </div>
 <div class="modal-body">
-  <form>
+  <form [formGroup]="movieForm">
     <div class="row">
       <div class="col-md-6">
         <div class="form-group">
           <label for="movieName">Movie Name</label>
-          <input type="text" class="form-control" id="movieName" [(ngModel)]="movie.name" name="movieName" required maxlength="100">
+          <input type="text" class="form-control" id="movieName" formControlName="name" required maxlength="100">
         </div>
         <div class="form-group">
           <label for="movieYear">Year</label>
-          <input type="number" class="form-control" id="movieYear" [(ngModel)]="movie.year" name="movieYear" required min="1888" max="2100">
+          <input type="number" class="form-control" id="movieYear" formControlName="year" required min="1888" max="2100">
         </div>
         <div class="form-group">
           <label for="movieReleaseDate">Release Date</label>
-          <input type="date" class="form-control" id="movieReleaseDate" [(ngModel)]="movie.releaseDate" name="movieReleaseDate" required>
+          <input type="date" class="form-control" id="movieReleaseDate" formControlName="releaseDate" required>
         </div>
         <div class="form-group">
           <label for="movieRunningTime">Runtime (min)</label>
-          <input type="number" class="form-control" id="movieRunningTime" [(ngModel)]="movie.runningTime" name="movieRunningTime" required min="1" max="600">
+          <input type="number" class="form-control" id="movieRunningTime" formControlName="runningTime" required min="1" max="600">
         </div>
         <div class="form-group">
           <label for="movieCountry">Country</label>
-          <input type="text" class="form-control" id="movieCountry" [(ngModel)]="movie.country" name="movieCountry" required maxlength="50">
+          <input type="text" class="form-control" id="movieCountry" formControlName="country" required maxlength="50">
         </div>
         <div class="form-group">
           <label for="movieLanguage">Language</label>
-          <input type="text" class="form-control" id="movieLanguage" [(ngModel)]="movie.language" name="movieLanguage" required maxlength="50">
+          <input type="text" class="form-control" id="movieLanguage" formControlName="language" required maxlength="50">
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group">
           <label for="movieSummary">Summary</label>
-          <textarea class="form-control" id="movieSummary" [(ngModel)]="movie.summaryText" name="movieSummary" required maxlength="500"></textarea>
+          <textarea class="form-control" id="movieSummary" formControlName="summaryText" required maxlength="500"></textarea>
         </div>
         <div class="form-group">
           <label for="movieStoryline">Storyline</label>
-          <textarea class="form-control" id="movieStoryline" [(ngModel)]="movie.storyline" name="movieStoryline" required maxlength="1000"></textarea>
+          <textarea class="form-control" id="movieStoryline" formControlName="storyline" required maxlength="1000"></textarea>
         </div>
         <div class="form-group">
           <label>Genres</label>
           <div>
-            <select class="form-control" [(ngModel)]="selectedGenre" name="selectedGenre" (change)="addGenre(selectedGenre)">
+            <select class="form-control" formControlName="selectedGenre" (change)="addGenre(selectedGenre)">
               <option *ngFor="let genre of genres" [ngValue]="genre">{{ genre.name }}</option>
             </select>
             <div class="badge-container mt-2">
@@ -55,11 +55,8 @@
         </div>
         <div class="form-group">
           <label for="searchPeople">Search and Add People</label>
-          <input type="text" class="form-control" id="searchPeople" [(ngModel)]="searchPeopleQuery" name="searchPeopleQuery" (keyup)="searchPeople()">
+          <input id="searchPeople" type="text" class="form-control" [(ngModel)]="searchPeopleQuery" [ngbTypeahead]="search" (selectItem)="onPersonSelected($event)" [inputFormatter]="formatter" [resultFormatter]="formatter">
           <div class="mt-2">
-            <select class="form-control" [(ngModel)]="selectedPerson" name="selectedPerson">
-              <option *ngFor="let person of filteredPeople" [ngValue]="person">{{ person.name }}</option>
-            </select>
             <select class="form-control mt-2" [(ngModel)]="selectedFilmographyType" name="selectedFilmographyType">
               <option *ngFor="let type of filmographyTypes" [ngValue]="type">{{ type.name }}</option>
             </select>
