@@ -69,7 +69,7 @@
     <div class="form-group">
       <button type="button" class="btn btn-primary" (click)="addFilmography()">Add</button>
       <div class="badge-container mt-2">
-              <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">{{ filmography.person?.name }} ({{ filmography.filmographyType?.name }}) <span (click)="removeFilmography(filmography)">x</span></span>
+        <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">{{ filmography.person?.name }} ({{ filmography.filmographyType?.name }}) <span (click)="removeFilmography(filmography)">x</span></span>
       </div>
     </div>
   </form>
