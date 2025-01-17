@@ -1,0 +1,86 @@
+<div class="modal fade" id="movieModal" tabindex="-1" role="dialog" aria-labelledby="movieModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="movieModalLabel">{{ isEditMode ? 'Edit Movie' : 'Create Movie' }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="movieName">Movie Name</label>
+            <input type="text" class="form-control" id="movieName" [(ngModel)]="movie.name" required maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="movieYear">Year</label>
+            <input type="number" class="form-control" id="movieYear" [(ngModel)]="movie.year" required min="1888" max="2100">
+          </div>
+          <div class="form-group">
+            <label for="movieSummary">Summary</label>
+            <textarea class="form-control" id="movieSummary" [(ngModel)]="movie.summaryText" required maxlength="500"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="movieStoryline">Storyline</label>
+            <textarea class="form-control" id="movieStoryline" [(ngModel)]="movie.storyline" required maxlength="1000"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="movieCountry">Country</label>
+            <input type="text" class="form-control" id="movieCountry" [(ngModel)]="movie.country" required maxlength="50">
+          </div>
+          <div class="form-group">
+            <label for="movieLanguage">Language</label>
+            <input type="text" class="form-control" id="movieLanguage" [(ngModel)]="movie.language" required maxlength="50">
+          </div>
+          <div class="form-group">
+            <label for="movieReleaseDate">Release Date</label>
+            <input type="date" class="form-control" id="movieReleaseDate" [(ngModel)]="movie.releaseDate" required>
+          </div>
+          <div class="form-group">
+            <label for="movieRunningTime">Runtime (min)</label>
+            <input type="number" class="form-control" id="movieRunningTime" [(ngModel)]="movie.runningTime" required min="1" max="600">
+          </div>
+          <div class="form-group">
+            <label>Genres</label>
+            <div>
+              <select class="form-control" [(ngModel)]="selectedGenre" (change)="addGenre(selectedGenre)">
+                <option *ngFor="let genre of genres" [value]="genre">{{ genre.name }}</option>
+              </select>
+              <div class="badge-container mt-2">
+                <span *ngFor="let genre of movie.genres" class="badge badge-secondary mr-1">{{ genre.name }} <span (click)="removeGenre(genre)">x</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="searchPeople">Search People</label>
+            <input type="text" class="form-control" id="searchPeople" [(ngModel)]="searchPeopleQuery" (keyup)="searchPeople()">
+            <div class="mt-2">
+              <select class="form-control" [(ngModel)]="selectedPerson">
+                <option *ngFor="let person of filteredPeople" [value]="person">{{ person.name }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="filmographyType">Filmography Type</label>
+            <div class="mt-2">
+              <select class="form-control" [(ngModel)]="selectedFilmographyType">
+                <option *ngFor="let type of filmographyTypes" [value]="type">{{ type.name }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn btn-primary" (click)="addFilmography()">Add</button>
+            <div class="badge-container mt-2">
+              <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">{{ filmography.person?.name }} ({{ filmography.filmographyType?.name }}) <span (click)="removeFilmography(filmography)">x</span></span>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="saveMovie()">{{ isEditMode ? 'Save Changes' : 'Create Movie' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

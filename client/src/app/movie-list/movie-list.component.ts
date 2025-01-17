@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NgForOf } from '@angular/common';
 import { MovieService } from '../services/movie.service';
 import { Movie } from '../model/movie.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MovieModalComponent } from '../movie-modal/movie-modal.component';
 
 @Component({
   selector: 'app-movie-list',
@@ -19,7 +21,7 @@ export class MovieListComponent implements OnInit {
   movies: Movie[] = [];
   selectedMovieId: string | null = null;
 
-  constructor(private movieService: MovieService, private router: Router) {}
+  constructor(private movieService: MovieService, private router: Router, private modalService: NgbModal) {}
 
   ngOnInit(): void {
     this.updateMovieList();
@@ -51,7 +53,17 @@ export class MovieListComponent implements OnInit {
     return this.selectedMovieId != null && movie.id != null && this.selectedMovieId === movie.id.toString();
   }
 
-  addMovie(): void {
-    // Implement add movie logic here
+  addMovie(editMode: boolean, movie: Movie = new Movie()): void {
+    const modalRef = this.modalService.open(MovieModalComponent);
+    modalRef.componentInstance.isEditMode = editMode;
+    modalRef.componentInstance.movie = movie;
+
+    modalRef.result.then((result) => {
+      if (result === 'saved') {
+        this.updateMovieList();
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
   }
 }

@@ -3,9 +3,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RatingModalComponent } from '../rating-modal/rating-modal.component';
 import { MovieService } from '../services/movie.service';
 import { VoteService } from '../services/vote.service';
-import {Movie} from '../model/movie.model';
-import {Person} from '../model/person.model';
-import {DatePipe, NgForOf, NgIf} from '@angular/common';
+import { FilmographyTypeService } from '../services/filmography-type.service';
+import { Movie } from '../model/movie.model';
+import { FilmographyType } from '../model/filmography-type.model';
+import { Filmography } from '../model/filmography.model';
+import { Person } from '../model/person.model';
+import { DatePipe, NgForOf, NgIf } from '@angular/common';
+import { MovieModalComponent } from '../movie-modal/movie-modal.component';
 
 @Component({
   selector: 'app-movie-detail',
@@ -22,14 +26,17 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   selectedMovie: Movie | undefined;
   averageGrade: number | null = null;
   activeTab: number = 0;
+  filmographyTypes: FilmographyType[] = [];
 
   constructor(
     private movieService: MovieService,
     private voteService: VoteService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private filmographyTypeService: FilmographyTypeService
   ) {}
 
   ngOnInit(): void {
+    this.loadFilmographyTypes();
     this.loadMovieDetail();
   }
 
@@ -37,6 +44,12 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     if (changes['movieId'] && !changes['movieId'].isFirstChange()) {
       this.loadMovieDetail();
     }
+  }
+
+  private loadFilmographyTypes(): void {
+    this.filmographyTypeService.getFilmographyTypes().subscribe(data => {
+      this.filmographyTypes = data;
+    });
   }
 
   private loadMovieDetail(): void {
@@ -68,12 +81,12 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     }
   }
 
-  getPeopleByFilmographyType(typeId: number): Person[] {
-    if (!this.selectedMovie || !this.selectedMovie.people) {
+  getFilmographiesByType(typeId: number): Filmography[] {
+    if (!this.selectedMovie || !this.selectedMovie.filmographies) {
       return [];
     }
-    return this.selectedMovie.people.filter(
-      person => person.Filmography && person.Filmography.filmographyTypeId === typeId
+    return this.selectedMovie.filmographies.filter(
+      filmography => filmography.filmographyTypeId === typeId
     );
   }
 
@@ -87,8 +100,18 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     }
   }
 
-  editMovie(movie: Movie): void {
-    // Open edit component
+  editMovie(editMode: boolean, movie: Movie = new Movie()): void {
+    const modalRef = this.modalService.open(MovieModalComponent);
+    modalRef.componentInstance.isEditMode = editMode;
+    modalRef.componentInstance.movie = movie;
+
+    modalRef.result.then((result) => {
+      if (result === 'saved') {
+        this.loadMovieDetail();
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
   }
 
   deleteMovie(movie: Movie): void {

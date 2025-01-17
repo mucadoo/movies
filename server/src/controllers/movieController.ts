@@ -1,56 +1,53 @@
-import {Request, Response} from 'express';
-import {Op} from 'sequelize';
+import { Request, Response } from 'express';
+import { Op } from 'sequelize';
 import Movie from '../models/Movie';
 import Genre from '../models/Genre';
-import Person from '../models/Person';
 import Filmography from '../models/Filmography';
-import FilmographyType from '../models/FilmographyType';
-import {MovieGenre, Vote} from "../models";
+import {MovieGenre, Person, Vote} from '../models';
 
 // Get all movies or search movies by query
 export const getMovies = async (req: Request, res: Response): Promise<void> => {
     try {
-        const {query} = req.query as { query?: string };
+        const { query } = req.query as { query?: string };
         let whereClause = {};
 
         if (query && query.trim()) {
             whereClause = {
                 [Op.or]: [
-                    {name: {[Op.iLike]: `%${query}%`}},
-                    {summaryText: {[Op.iLike]: `%${query}%`}},
-                    {storyline: {[Op.iLike]: `%${query}%`}}
+                    { name: { [Op.iLike]: `%${query}%` } },
+                    { summaryText: { [Op.iLike]: `%${query}%` } },
+                    { storyline: { [Op.iLike]: `%${query}%` } }
                 ],
             };
         }
 
         const movies = await Movie.findAll({
-            where: whereClause,
-            include: [Genre, Vote, FilmographyType, Person]
+            where: whereClause
         });
         res.status(200).json(movies);
     } catch (err) {
         console.error('Error fetching movies:', err);
-        res.status(500).json({error: (err as Error).message});
+        res.status(500).json({ error: (err as Error).message });
     }
 };
 
 // Get a movie by ID
 export const getMovieById = async (req: Request, res: Response): Promise<void> => {
     try {
-        const {id} = req.params;
+        const { id } = req.params;
         const movie = await Movie.findByPk(id, {
-            include: [Genre, Vote, FilmographyType, Person]
+            include: [Genre, Vote, { model: Filmography, include: [Person] }]
         });
 
         if (!movie) {
-            res.status(404).json({error: 'Movie not found'});
+            res.status(404).json({ error: 'Movie not found' });
             return;
         }
 
         res.status(200).json(movie);
     } catch (err) {
         console.error('Error fetching movie:', err);
-        res.status(500).json({error: (err as Error).message});
+        res.status(500).json({ error: (err as Error).message });
     }
 };
 
@@ -68,7 +65,7 @@ export const createMovie = async (req: Request, res: Response): Promise<void> =>
             country,
             language,
             genres,
-            people
+            filmographies
         } = req.body;
         const movie = await Movie.create({
             name,
@@ -86,13 +83,13 @@ export const createMovie = async (req: Request, res: Response): Promise<void> =>
             await movie.$set('genres', genres);
         }
 
-        if (people) {
-            const filmographies = people.map((person: { id: number; filmographyTypeId: number }) => ({
+        if (filmographies) {
+            const filmographiesData = filmographies.map((filmography: { personId: number; filmographyTypeId: number }) => ({
                 movieId: movie.id,
-                personId: person.id,
-                filmographyTypeId: person.filmographyTypeId
+                personId: filmography.personId,
+                filmographyTypeId: filmography.filmographyTypeId
             }));
-            await Filmography.bulkCreate(filmographies);
+            await Filmography.bulkCreate(filmographiesData);
         }
 
         res.status(201).json(movie);
@@ -116,7 +113,7 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
             country,
             language,
             genres,
-            people
+            filmographies
         } = req.body;
         const movie = await Movie.findByPk(id);
 
@@ -142,15 +139,15 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
             await movie.$set('genres', genres);
         }
 
-        if (people) {
+        if (filmographies) {
             await Filmography.destroy({ where: { movieId: movie.id } });
 
-            const filmographies = people.map((person: { id: number; filmographyTypeId: number }) => ({
+            const filmographiesData = filmographies.map((filmography: { personId: number; filmographyTypeId: number }) => ({
                 movieId: movie.id,
-                personId: person.id,
-                filmographyTypeId: person.filmographyTypeId
+                personId: filmography.personId,
+                filmographyTypeId: filmography.filmographyTypeId
             }));
-            await Filmography.bulkCreate(filmographies);
+            await Filmography.bulkCreate(filmographiesData);
         }
 
         res.status(200).json(movie);
