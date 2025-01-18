@@ -54,16 +54,14 @@ export class MovieListComponent implements OnInit {
     return this.selectedMovieId != null && movie.id != null && this.selectedMovieId === movie.id.toString();
   }
 
-  addMovie(editMode: boolean, movie: Movie = new Movie()): void {
+  addMovie(): void {
     const modalRef = this.modalService.open(MovieModalComponent);
-    modalRef.componentInstance.isEditMode = editMode;
-    modalRef.componentInstance.movie = movie;
-    modalRef.result.then((result) => {
-      if (result === 'saved') {
-        this.updateMovieList();
-      }
-    }).catch((error) => {
-      console.log(error);
+    modalRef.componentInstance.isEditMode = false;
+    modalRef.componentInstance.movie = new Movie();
+
+    modalRef.componentInstance.movieUpdated.subscribe(() => {
+      this.updateMovieList(); // Reload the movie list
     });
   }
+
 }

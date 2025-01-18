@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
-import {FormBuilder, FormGroup, FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { NgbActiveModal, NgbTypeahead } from '@ng-bootstrap/ng-bootstrap';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Observable, of } from 'rxjs';
-import { catchError, debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
+import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { MovieService } from '../services/movie.service';
 import { GenreService } from '../services/genre.service';
 import { PersonService } from '../services/person.service';
@@ -29,9 +29,10 @@ import {NgForOf} from '@angular/common';
 export class MovieModalComponent implements OnInit {
   @Input() isEditMode: boolean = false;
   @Input() movie: Movie = new Movie();
+  @Output() movieUpdated = new EventEmitter<void>(); // Add this line
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
-  selectedGenre: Genre | null = null; // Add this line
+  selectedGenre: Genre | null = null;
   selectedFilmographyType: FilmographyType | null = null;
   searchPeopleQuery: string = '';
   selectedPerson: Person | null = null;
@@ -132,11 +133,13 @@ export class MovieModalComponent implements OnInit {
 
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {
+        this.movieUpdated.emit();
         this.activeModal.close('saved');
         this.router.navigate(['movies', this.movie.id]);
       });
     } else {
       this.movieService.createMovie(this.movie).subscribe(createdMovie => {
+        this.movieUpdated.emit();
         this.activeModal.close('saved');
         this.router.navigate(['movies', createdMovie.id]);
       });
