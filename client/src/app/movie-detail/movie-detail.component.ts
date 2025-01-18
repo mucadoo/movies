@@ -85,7 +85,9 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     if (!this.selectedMovie || !this.selectedMovie.filmographies) {
       return [];
     }
-    const uniqueTypeIds = this.selectedMovie.filmographies.map(f => f.filmographyTypeId);
+    const uniqueTypeIds = this.selectedMovie.filmographies
+      .map(f => f.filmographyTypeId)
+      .filter((id): id is number => id !== null);
     return Array.from(new Set(uniqueTypeIds));
   }
 
