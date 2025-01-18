@@ -5,7 +5,7 @@ import {voteSchema} from '../validations/vote.validation';
 
 const router = express.Router();
 
+router.get('/movie/:movieId', getVotesByMovie);
 router.post('/', validateRequest(voteSchema), createOrUpdateVote);
-router.get('/:movieId', getVotesByMovie);
 
 export default router;
