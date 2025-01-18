@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getFilmographyTypes } from '../controllers/filmographyTypeController';
+import { getFilmographyTypes } from '../controllers/filmography-type.controller';
 
 const router = Router();
 

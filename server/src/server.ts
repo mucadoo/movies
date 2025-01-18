@@ -2,11 +2,11 @@ import * as dotenv from 'dotenv';
 import express, { Application } from 'express';
 import cors from 'cors';
 import { sequelize } from './models';
-import movieRoutes from './routes/movieRoutes';
-import personRoutes from './routes/personRoutes';
-import voteRoutes from './routes/voteRoutes';
-import filmographyTypeRoutes from './routes/filmographyTypeRoutes';
-import genreRoutes from './routes/genreRoutes';
+import movieRoutes from './routes/movie.routes';
+import personRoutes from './routes/person.routes';
+import voteRoutes from './routes/vote.routes';
+import filmographyTypeRoutes from './routes/filmography-type.routes';
+import genreRoutes from './routes/genre.routes';
 import winston from 'winston';
 
 dotenv.config();

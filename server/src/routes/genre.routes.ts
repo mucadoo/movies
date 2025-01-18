@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getGenres } from '../controllers/genreController';
+import { getGenres } from '../controllers/genre.controller';
 
 const router = Router();
 
