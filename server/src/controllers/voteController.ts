@@ -26,12 +26,6 @@ export const getVotesByMovie = async (req: Request, res: Response): Promise<void
     try {
         const { movieId } = req.params;
         const votes = await Vote.findAll({ where: { movieId } });
-
-        if (votes.length === 0) {
-            res.status(404).json({ error: 'No votes found for this movie' });
-            return;
-        }
-
         res.status(200).json(votes);
     } catch (err) {
         res.status(500).json({ error: (err as Error).message });

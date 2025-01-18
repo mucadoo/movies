@@ -80,7 +80,8 @@ export const createMovie = async (req: Request, res: Response): Promise<void> =>
         } as any);
 
         if (genres) {
-            await movie.$set('genres', genres);
+            const genreIds = genres.map((genre: { id: number }) => genre.id);
+            await movie.$set('genres', genreIds);
         }
 
         if (filmographies) {
@@ -135,8 +136,9 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
         });
 
         if (genres) {
+            const genreIds = genres.map((genre: { id: number }) => genre.id);
             await movie.$set('genres', []);
-            await movie.$set('genres', genres);
+            await movie.$set('genres', genreIds);
         }
 
         if (filmographies) {

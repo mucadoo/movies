@@ -3,7 +3,6 @@ import { Op } from 'sequelize';
 import Person from '../models/Person';
 import Movie from '../models/Movie';
 import Filmography from '../models/Filmography';
-import FilmographyType from '../models/FilmographyType';
 
 // Get all people or search people by query
 export const getPeople = async (req: Request, res: Response): Promise<void> => {
@@ -21,8 +20,7 @@ export const getPeople = async (req: Request, res: Response): Promise<void> => {
         }
 
         const people = await Person.findAll({
-            where: whereClause,
-            include: [FilmographyType, Movie]
+            where: whereClause
         });
         res.status(200).json(people);
     } catch (err) {
@@ -35,7 +33,7 @@ export const getPersonById = async (req: Request, res: Response): Promise<void> 
     try {
         const { id } = req.params;
         const person = await Person.findByPk(id, {
-            include: [FilmographyType, Movie]
+            include: [{ model: Filmography, include: [Movie] }]
         });
 
         if (!person) {
