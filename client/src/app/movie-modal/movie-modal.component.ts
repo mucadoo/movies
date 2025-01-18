@@ -1,18 +1,18 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { NgbActiveModal, NgbTypeahead } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Observable, of } from 'rxjs';
-import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
-import { MovieService } from '../services/movie.service';
-import { GenreService } from '../services/genre.service';
-import { PersonService } from '../services/person.service';
-import { FilmographyTypeService } from '../services/filmography-type.service';
-import { Router } from '@angular/router';
-import { Movie } from '../model/movie.model';
-import { Genre } from '../model/genre.model';
-import { Person } from '../model/person.model';
-import { Filmography } from '../model/filmography.model';
-import { FilmographyType } from '../model/filmography-type.model';
+import {Component, Input, OnInit} from '@angular/core';
+import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {Observable, of} from 'rxjs';
+import {catchError, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators';
+import {MovieService} from '../services/movie.service';
+import {GenreService} from '../services/genre.service';
+import {PersonService} from '../services/person.service';
+import {FilmographyTypeService} from '../services/filmography-type.service';
+import {Router} from '@angular/router';
+import {Movie} from '../model/movie.model';
+import {Genre} from '../model/genre.model';
+import {Person} from '../model/person.model';
+import {Filmography} from '../model/filmography.model';
+import {FilmographyType} from '../model/filmography-type.model';
 import {NgForOf} from '@angular/common';
 
 @Component({
@@ -29,7 +29,6 @@ import {NgForOf} from '@angular/common';
 export class MovieModalComponent implements OnInit {
   @Input() isEditMode: boolean = false;
   @Input() movie: Movie = new Movie();
-  @Output() movieUpdated = new EventEmitter<void>(); // Add this line
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
   selectedGenre: Genre | null = null;
@@ -117,7 +116,7 @@ export class MovieModalComponent implements OnInit {
         this.movie.filmographies = [];
       }
       if (!this.movie.filmographies.some(f => f.personId === this.selectedPerson?.id && f.filmographyTypeId === this.selectedFilmographyType?.id)) {
-        this.movie.filmographies.push({ person: this.selectedPerson, filmographyType: this.selectedFilmographyType });
+        this.movie.filmographies.push({person: this.selectedPerson, filmographyType: this.selectedFilmographyType});
       }
     }
   }
@@ -129,17 +128,17 @@ export class MovieModalComponent implements OnInit {
   }
 
   saveMovie(): void {
-    this.movie = { ...this.movie, ...this.movieForm.value };
+    this.movie = {...this.movie, ...this.movieForm.value};
 
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {
-        this.movieUpdated.emit();
+        this.movieService.notifyMovieUpdated();
         this.activeModal.close('saved');
         this.router.navigate(['movies', this.movie.id]);
       });
     } else {
       this.movieService.createMovie(this.movie).subscribe(createdMovie => {
-        this.movieUpdated.emit();
+        this.movieService.notifyMovieUpdated();
         this.activeModal.close('saved');
         this.router.navigate(['movies', createdMovie.id]);
       });

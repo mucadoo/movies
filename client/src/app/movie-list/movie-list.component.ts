@@ -31,6 +31,10 @@ export class MovieListComponent implements OnInit {
         this.selectedMovieId = this.getCurrentMovieId();
       }
     });
+
+    this.movieService.movieUpdated$.subscribe(() => {
+      this.updateMovieList();
+    });
   }
 
   updateMovieList(): void {
@@ -58,10 +62,5 @@ export class MovieListComponent implements OnInit {
     const modalRef = this.modalService.open(MovieModalComponent);
     modalRef.componentInstance.isEditMode = false;
     modalRef.componentInstance.movie = new Movie();
-
-    modalRef.componentInstance.movieUpdated.subscribe(() => {
-      this.updateMovieList(); // Reload the movie list
-    });
   }
-
 }
