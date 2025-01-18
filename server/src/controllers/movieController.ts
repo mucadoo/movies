@@ -85,10 +85,10 @@ export const createMovie = async (req: Request, res: Response): Promise<void> =>
         }
 
         if (filmographies) {
-            const filmographiesData = filmographies.map((filmography: { personId: number; filmographyTypeId: number }) => ({
+            const filmographiesData = filmographies.map((filmography: { person: { id: number }, filmographyType: { id: number } }) => ({
                 movieId: movie.id,
-                personId: filmography.personId,
-                filmographyTypeId: filmography.filmographyTypeId
+                personId: filmography.person.id,
+                filmographyTypeId: filmography.filmographyType.id
             }));
             await Filmography.bulkCreate(filmographiesData);
         }
@@ -144,10 +144,10 @@ export const updateMovie = async (req: Request, res: Response): Promise<void> =>
         if (filmographies) {
             await Filmography.destroy({ where: { movieId: movie.id } });
 
-            const filmographiesData = filmographies.map((filmography: { personId: number; filmographyTypeId: number }) => ({
+            const filmographiesData = filmographies.map((filmography: { person: { id: number }, filmographyType: { id: number } }) => ({
                 movieId: movie.id,
-                personId: filmography.personId,
-                filmographyTypeId: filmography.filmographyTypeId
+                personId: filmography.person.id,
+                filmographyTypeId: filmography.filmographyType.id
             }));
             await Filmography.bulkCreate(filmographiesData);
         }

@@ -50,16 +50,16 @@ export const getPersonById = async (req: Request, res: Response): Promise<void> 
 // Create a new person
 export const createPerson = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { name, posterLink, resume, born, movies } = req.body;
+        const { name, posterLink, resume, born, filmographies } = req.body;
         const person = await Person.create({ name, posterLink, resume, born } as any);
 
-        if (movies) {
-            const filmographies = movies.map((movie: { id: number; filmographyTypeId: number }) => ({
-                movieId: movie.id,
+        if (filmographies) {
+            const filmographiesData = filmographies.map((filmography: { movie: { id: number }; filmographyType: { id: number } }) => ({
+                movieId: filmography.movie.id,
                 personId: person.id,
-                filmographyTypeId: movie.filmographyTypeId
+                filmographyTypeId: filmography.filmographyType.id
             }));
-            await Filmography.bulkCreate(filmographies);
+            await Filmography.bulkCreate(filmographiesData);
         }
 
         res.status(201).json(person);
@@ -72,7 +72,7 @@ export const createPerson = async (req: Request, res: Response): Promise<void> =
 export const updatePerson = async (req: Request, res: Response): Promise<void> => {
     try {
         const { id } = req.params;
-        const { name, posterLink, resume, born, movies } = req.body;
+        const { name, posterLink, resume, born, filmographies } = req.body;
         const person = await Person.findByPk(id);
 
         if (!person) {
@@ -82,15 +82,15 @@ export const updatePerson = async (req: Request, res: Response): Promise<void> =
 
         await person.update({ name, posterLink, resume, born });
 
-        if (movies) {
+        if (filmographies) {
             await Filmography.destroy({ where: { personId: person.id } }); // Remove existing Filmography entries
 
-            const filmographies = movies.map((movie: { id: number; filmographyTypeId: number }) => ({
-                movieId: movie.id,
+            const filmographiesData = filmographies.map((filmography: { movie: { id: number }; filmographyType: { id: number } }) => ({
+                movieId: filmography.movie.id,
                 personId: person.id,
-                filmographyTypeId: movie.filmographyTypeId
+                filmographyTypeId: filmography.filmographyType.id
             }));
-            await Filmography.bulkCreate(filmographies); // Create new Filmography entries
+            await Filmography.bulkCreate(filmographiesData); // Create new Filmography entries
         }
 
         res.status(200).json(person);
@@ -121,4 +121,3 @@ export const deletePerson = async (req: Request, res: Response): Promise<void> =
         res.status(500).json({ error: (err as Error).message });
     }
 };
-
