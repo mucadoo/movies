@@ -59,7 +59,7 @@ export class MovieListComponent implements OnInit {
   }
 
   addMovie(): void {
-    const modalRef = this.modalService.open(MovieModalComponent);
+    const modalRef = this.modalService.open(MovieModalComponent, { size: 'xl' });
     modalRef.componentInstance.isEditMode = false;
     modalRef.componentInstance.movie = new Movie();
   }

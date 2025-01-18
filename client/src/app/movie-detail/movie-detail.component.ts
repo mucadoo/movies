@@ -116,7 +116,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   editMovie(editMode: boolean, movie: Movie = new Movie()): void {
-    const modalRef = this.modalService.open(MovieModalComponent);
+    const modalRef = this.modalService.open(MovieModalComponent, { size: 'xl' });
     modalRef.componentInstance.isEditMode = editMode;
     modalRef.componentInstance.movie = movie;
 
