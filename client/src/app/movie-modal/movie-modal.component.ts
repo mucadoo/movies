@@ -22,6 +22,7 @@ import {FilmographyType} from '../model/filmography-type.model';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {NgMultiSelectDropDownModule} from 'ng-multiselect-dropdown';
 import {catchError, debounceTime, distinctUntilChanged, Observable, of, switchMap} from 'rxjs';
+import {filter} from 'rxjs/operators';
 
 // Custom validator to ensure at least one genre is selected
 function atLeastOneGenreValidator(): ValidatorFn {
@@ -50,7 +51,6 @@ export class MovieModalComponent implements OnInit {
   @Input() movie: Movie = new Movie();
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
-  selectedGenre: Genre | null = null;
   selectedFilmographyType: FilmographyType | null = null;
   searchPeopleQuery: string = '';
   selectedPerson: Person | null = null;
@@ -102,6 +102,7 @@ export class MovieModalComponent implements OnInit {
     return text$.pipe(
       debounceTime(300),
       distinctUntilChanged(),
+      filter(term => term.length > 2), // Limit search to terms with more than 2 characters
       switchMap(term =>
         this.personService.getPeople(term).pipe(
           catchError(() => of([]))
@@ -144,7 +145,7 @@ export class MovieModalComponent implements OnInit {
       if (!this.movie.filmographies) {
         this.movie.filmographies = [];
       }
-      if (!this.movie.filmographies.some(f => f.personId === this.selectedPerson?.id && f.filmographyTypeId === this.selectedFilmographyType?.id)) {
+      if (!this.movie.filmographies.some(f => f.person?.id === this.selectedPerson?.id && f.filmographyType?.id === this.selectedFilmographyType?.id)) {
         this.movie.filmographies.push({person: this.selectedPerson, filmographyType: this.selectedFilmographyType});
       }
     }
