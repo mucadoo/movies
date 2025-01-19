@@ -1,33 +1,33 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {NgbActiveModal, NgbDropdownModule, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
+import { Component, Input, OnInit } from '@angular/core';
+import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
 import {
   FormBuilder,
   FormGroup,
   Validators,
-  FormsModule,
-  ReactiveFormsModule,
   AbstractControl,
-  ValidatorFn
+  ValidatorFn,
+  ReactiveFormsModule,
+  FormsModule
 } from '@angular/forms';
-import {Observable, of} from 'rxjs';
-import {catchError, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators';
-import {MovieService} from '../services/movie.service';
-import {GenreService} from '../services/genre.service';
-import {PersonService} from '../services/person.service';
-import {FilmographyTypeService} from '../services/filmography-type.service';
-import {Router} from '@angular/router';
-import {Movie} from '../model/movie.model';
-import {Genre} from '../model/genre.model';
-import {Person} from '../model/person.model';
-import {Filmography} from '../model/filmography.model';
-import {FilmographyType} from '../model/filmography-type.model';
+import { MovieService } from '../services/movie.service';
+import { GenreService } from '../services/genre.service';
+import { PersonService } from '../services/person.service';
+import { FilmographyTypeService } from '../services/filmography-type.service';
+import { Router } from '@angular/router';
+import { Movie } from '../model/movie.model';
+import { Genre } from '../model/genre.model';
+import { Person } from '../model/person.model';
+import { Filmography } from '../model/filmography.model';
+import { FilmographyType } from '../model/filmography-type.model';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {NgMultiSelectDropDownModule} from 'ng-multiselect-dropdown';
+import {catchError, debounceTime, distinctUntilChanged, Observable, of, switchMap} from 'rxjs';
 
 // Custom validator to ensure at least one genre is selected
 function atLeastOneGenreValidator(): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
     const genres = control.value;
-    return genres && genres.length > 0 ? null : {atLeastOne: true};
+    return genres && genres.length > 0 ? null : { atLeastOne: true };
   };
 }
 
@@ -35,13 +35,13 @@ function atLeastOneGenreValidator(): ValidatorFn {
   selector: 'app-movie-modal',
   templateUrl: './movie-modal.component.html',
   imports: [
+    ReactiveFormsModule,
+    NgClass,
+    NgMultiSelectDropDownModule,
     FormsModule,
     NgbTypeahead,
-    NgForOf,
-    ReactiveFormsModule,
     NgIf,
-    NgClass,
-    NgbDropdownModule
+    NgForOf
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
@@ -50,11 +50,13 @@ export class MovieModalComponent implements OnInit {
   @Input() movie: Movie = new Movie();
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
+  selectedGenre: Genre | null = null;
   selectedFilmographyType: FilmographyType | null = null;
   searchPeopleQuery: string = '';
   selectedPerson: Person | null = null;
   showValidation: boolean = false;
   movieForm: FormGroup;
+  dropdownSettings = {};
 
   constructor(
     public activeModal: NgbActiveModal,
@@ -83,6 +85,15 @@ export class MovieModalComponent implements OnInit {
     this.loadGenres();
     this.loadFilmographyTypes();
     this.movieForm.patchValue(this.movie);
+    this.dropdownSettings = {
+      singleSelection: false,
+      idField: 'id',
+      textField: 'name',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 3,
+      allowSearchFilter: true
+    };
   }
 
   search = (text$: Observable<string>): Observable<Person[]> => {
@@ -115,24 +126,8 @@ export class MovieModalComponent implements OnInit {
     });
   }
 
-  isGenreSelected(genre: Genre): boolean {
-    return this.movie.genres.includes(genre);
-  }
-
-  toggleGenreSelection(genre: Genre): void {
-    if (this.isGenreSelected(genre)) {
-      this.movie.genres = this.movie.genres.filter(g => g !== genre);
-    } else {
-      this.movie.genres.push(genre);
-    }
+  onGenreSelect(): void {
     this.movieForm.get('genres')?.updateValueAndValidity();
-  }
-
-  removeGenre(genre: Genre): void {
-    if (this.movie.genres) {
-      this.movie.genres = this.movie.genres.filter(g => g !== genre);
-      this.movieForm.get('genres')?.updateValueAndValidity();
-    }
   }
 
   addFilmography(): void {
@@ -141,7 +136,7 @@ export class MovieModalComponent implements OnInit {
         this.movie.filmographies = [];
       }
       if (!this.movie.filmographies.some(f => f.personId === this.selectedPerson?.id && f.filmographyTypeId === this.selectedFilmographyType?.id)) {
-        this.movie.filmographies.push({person: this.selectedPerson, filmographyType: this.selectedFilmographyType});
+        this.movie.filmographies.push({ person: this.selectedPerson, filmographyType: this.selectedFilmographyType });
       }
     }
   }
@@ -157,14 +152,14 @@ export class MovieModalComponent implements OnInit {
     // Mark all controls as touched to trigger validation
     Object.keys(this.movieForm.controls).forEach(field => {
       const control = this.movieForm.get(field);
-      control?.markAsTouched({onlySelf: true});
+      control?.markAsTouched({ onlySelf: true });
     });
 
     if (this.movieForm.invalid || this.movie.genres.length === 0) {
       return;
     }
 
-    this.movie = {...this.movie, ...this.movieForm.value};
+    this.movie = { ...this.movie, ...this.movieForm.value };
 
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {
