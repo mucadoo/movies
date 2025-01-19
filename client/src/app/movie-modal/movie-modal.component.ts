@@ -21,7 +21,7 @@ import {Genre} from '../model/genre.model';
 import {Person} from '../model/person.model';
 import {Filmography} from '../model/filmography.model';
 import {FilmographyType} from '../model/filmography-type.model';
-import {NgForOf, NgIf} from '@angular/common';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
 
 // Custom validator to ensure at least one genre is selected
 function atLeastOneGenreValidator(): ValidatorFn {
@@ -39,7 +39,8 @@ function atLeastOneGenreValidator(): ValidatorFn {
     NgbTypeahead,
     NgForOf,
     ReactiveFormsModule,
-    NgIf
+    NgIf,
+    NgClass
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
