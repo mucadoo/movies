@@ -1,6 +1,14 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule,
+  AbstractControl,
+  ValidatorFn
+} from '@angular/forms';
 import {Observable, of} from 'rxjs';
 import {catchError, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators';
 import {MovieService} from '../services/movie.service';
@@ -13,7 +21,15 @@ import {Genre} from '../model/genre.model';
 import {Person} from '../model/person.model';
 import {Filmography} from '../model/filmography.model';
 import {FilmographyType} from '../model/filmography-type.model';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
+
+// Custom validator to ensure at least one genre is selected
+function atLeastOneGenreValidator(): ValidatorFn {
+  return (control: AbstractControl): { [key: string]: any } | null => {
+    const genres = control.value;
+    return genres && genres.length > 0 ? null : {atLeastOne: true};
+  };
+}
 
 @Component({
   selector: 'app-movie-modal',
@@ -22,7 +38,8 @@ import {NgForOf} from '@angular/common';
     FormsModule,
     NgbTypeahead,
     NgForOf,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgIf
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
@@ -47,15 +64,16 @@ export class MovieModalComponent implements OnInit {
     private router: Router
   ) {
     this.movieForm = this.fb.group({
-      name: [''],
-      year: [''],
-      releaseDate: [''],
-      runningTime: [''],
-      country: [''],
-      language: [''],
-      summaryText: [''],
-      storyline: [''],
-      selectedGenre: ['']
+      name: ['', [Validators.required, Validators.maxLength(100)]],
+      year: ['', [Validators.required, Validators.min(1888), Validators.max(2100)]],
+      releaseDate: ['', Validators.required],
+      runningTime: ['', [Validators.required, Validators.min(1), Validators.max(600)]],
+      country: ['', [Validators.required, Validators.maxLength(50)]],
+      language: ['', [Validators.required, Validators.maxLength(50)]],
+      posterLink: ['', [Validators.required, Validators.pattern(/^(ftp|http|https):\/\/[^ "]+$/)]],
+      summaryText: ['', [Validators.required, Validators.maxLength(500)]],
+      storyline: ['', [Validators.required, Validators.maxLength(1000)]],
+      genres: [[], atLeastOneGenreValidator()]
     });
   }
 
@@ -101,12 +119,14 @@ export class MovieModalComponent implements OnInit {
     }
     if (genre && !this.movie.genres.includes(genre)) {
       this.movie.genres.push(genre);
+      this.movieForm.get('genres')?.updateValueAndValidity();
     }
   }
 
   removeGenre(genre: Genre): void {
     if (this.movie.genres) {
       this.movie.genres = this.movie.genres.filter(g => g !== genre);
+      this.movieForm.get('genres')?.updateValueAndValidity();
     }
   }
 
@@ -128,6 +148,9 @@ export class MovieModalComponent implements OnInit {
   }
 
   saveMovie(): void {
+    if (this.movieForm.invalid || this.movie.genres?.length === 0) {
+      return;
+    }
     this.movie = {...this.movie, ...this.movieForm.value};
 
     if (this.isEditMode) {
