@@ -94,8 +94,13 @@
             [settings]="dropdownSettings"
             name="genres"
             [ngModelOptions]="{standalone: true}"
-            (ngModelChange)="onGenreSelect()"
-          ></ng-multiselect-dropdown>
+            (onSelect)="onGenreSelect()"
+            (onDeSelect)="onGenreSelect()"
+            (onSelectAll)="onGenreSelect()"
+            (onDeSelectAll)="onGenreSelect()"
+            (click)="onGenreTouched()"
+          >
+          </ng-multiselect-dropdown>
           <div *ngIf="showValidation && movieForm.get('genres')?.errors?.['atLeastOne']" class="invalid-feedback d-block">
             At least one genre must be selected.
           </div>
@@ -113,10 +118,10 @@
         <div class="form-group">
           <label>Filmographies</label>
           <div class="badge-container mt-2">
-          <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">
-            {{ filmography.person?.name }} ({{ filmography.filmographyType?.name }})
-            <span class="badge-remove" (click)="removeFilmography(filmography)">x</span>
-          </span>
+            <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">
+              {{ filmography.person?.name }} ({{ filmography.filmographyType?.name }})
+              <span class="badge-remove" (click)="removeFilmography(filmography)">x</span>
+            </span>
           </div>
         </div>
       </div>
@@ -129,4 +134,3 @@
     </div>
   </form>
 </div>
-

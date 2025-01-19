@@ -92,7 +92,9 @@ export class MovieModalComponent implements OnInit {
       selectAllText: 'Select All',
       unSelectAllText: 'UnSelect All',
       itemsShowLimit: 3,
-      allowSearchFilter: true
+      allowSearchFilter: true,
+      closeDropDownOnSelection: false,
+      enableCheckAll: false,
     };
   }
 
@@ -128,6 +130,11 @@ export class MovieModalComponent implements OnInit {
 
   onGenreSelect(): void {
     this.movieForm.get('genres')?.updateValueAndValidity();
+    this.movieForm.get('genres')?.markAsTouched();
+  }
+
+  onGenreTouched(): void {
+    this.movieForm.get('genres')?.markAsTouched();
   }
 
   addFilmography(): void {
