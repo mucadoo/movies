@@ -1,18 +1,45 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import {Person} from '../model/person.model';
+import { Observable, Subject, of } from 'rxjs';
+import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
+import { Person } from '../model/person.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PersonService {
   private apiUrl = 'http://localhost:3000/api/people';
+  private searchTerms = new Subject<string>();
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    this.setupSearch();
+  }
 
-  getPeople(searchTerm: string): Observable<Person[]> {
-    return this.http.get<Person[]>(`${this.apiUrl}?query=${searchTerm}`);
+  search(term: string): void {
+    this.searchTerms.next(term);
+  }
+
+  private setupSearch(): void {
+    this.searchTerms.pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+      switchMap(term => this.getPeople(term))
+    ).subscribe();
+  }
+
+  getPeople(term: string): Observable<Person[]> {
+    if (term.trim() === '') {
+      return of([]);
+    }
+    return this.http.get<Person[]>(`${this.apiUrl}?query=${term}`).pipe(
+      catchError(() => of([]))
+    );
+  }
+
+  getSearchResults(): Observable<Person[]> {
+    return this.searchTerms.asObservable().pipe(
+      switchMap(term => this.getPeople(term))
+    );
   }
 
   getPerson(id: string): Observable<Person> {
