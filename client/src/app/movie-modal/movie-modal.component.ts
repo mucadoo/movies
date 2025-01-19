@@ -130,6 +130,7 @@ export class MovieModalComponent implements OnInit {
 
   onGenreSelect(): void {
     this.movieForm.get('genres')?.setValue(this.movie.genres);
+    this.movieForm.get('genres')?.markAsTouched();
     this.movieForm.get('genres')?.updateValueAndValidity();
   }
 

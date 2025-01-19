@@ -101,7 +101,7 @@
             (click)="onGenreTouched()"
           >
           </ng-multiselect-dropdown>
-          <div *ngIf="showValidation && movieForm.get('genres')?.errors?.['atLeastOne']" class="invalid-feedback d-block">
+          <div *ngIf="movieForm.get('genres')?.invalid && movieForm.get('genres')?.touched" class="invalid-feedback d-block">
             At least one genre must be selected.
           </div>
         </div>
