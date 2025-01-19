@@ -16,6 +16,6 @@ export class Movie {
   createdAt?: string;
   updatedAt?: string;
   filmographies?: Filmography[];
-  genres?: Genre[];
+  genres: Genre[] = [];
   votes?: Vote[];
 }

@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {NgbActiveModal, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
+import {NgbActiveModal, NgbDropdownModule, NgbTypeahead} from '@ng-bootstrap/ng-bootstrap';
 import {
   FormBuilder,
   FormGroup,
@@ -40,7 +40,8 @@ function atLeastOneGenreValidator(): ValidatorFn {
     NgForOf,
     ReactiveFormsModule,
     NgIf,
-    NgClass
+    NgClass,
+    NgbDropdownModule
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
@@ -49,10 +50,10 @@ export class MovieModalComponent implements OnInit {
   @Input() movie: Movie = new Movie();
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
-  selectedGenre: Genre | null = null;
   selectedFilmographyType: FilmographyType | null = null;
   searchPeopleQuery: string = '';
   selectedPerson: Person | null = null;
+  showValidation: boolean = false;
   movieForm: FormGroup;
 
   constructor(
@@ -114,14 +115,17 @@ export class MovieModalComponent implements OnInit {
     });
   }
 
-  addGenre(genre: Genre | null): void {
-    if (!this.movie.genres) {
-      this.movie.genres = [];
-    }
-    if (genre && !this.movie.genres.includes(genre)) {
+  isGenreSelected(genre: Genre): boolean {
+    return this.movie.genres.includes(genre);
+  }
+
+  toggleGenreSelection(genre: Genre): void {
+    if (this.isGenreSelected(genre)) {
+      this.movie.genres = this.movie.genres.filter(g => g !== genre);
+    } else {
       this.movie.genres.push(genre);
-      this.movieForm.get('genres')?.updateValueAndValidity();
     }
+    this.movieForm.get('genres')?.updateValueAndValidity();
   }
 
   removeGenre(genre: Genre): void {
@@ -149,9 +153,17 @@ export class MovieModalComponent implements OnInit {
   }
 
   saveMovie(): void {
-    if (this.movieForm.invalid || this.movie.genres?.length === 0) {
+    this.showValidation = true;
+    // Mark all controls as touched to trigger validation
+    Object.keys(this.movieForm.controls).forEach(field => {
+      const control = this.movieForm.get(field);
+      control?.markAsTouched({onlySelf: true});
+    });
+
+    if (this.movieForm.invalid || this.movie.genres.length === 0) {
       return;
     }
+
     this.movie = {...this.movie, ...this.movieForm.value};
 
     if (this.isEditMode) {
