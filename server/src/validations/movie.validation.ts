@@ -14,18 +14,18 @@ export const movieSchema = Joi.object({
         Joi.object({
             id: Joi.number().integer().required(),
             name: Joi.string()
-        })
+        }).unknown()
     ).min(1).required(),
     filmographies: Joi.array().items(
         Joi.object({
             person: Joi.object({
                 id: Joi.number().integer().required(),
                 name: Joi.string()
-            }).required(),
+            }).unknown().required(),
             filmographyType: Joi.object({
                 id: Joi.number().integer().required(),
                 name: Joi.string()
-            }).required()
-        })
+            }).unknown().required()
+        }).unknown()
     )
-});
+}).unknown();
