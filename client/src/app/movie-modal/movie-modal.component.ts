@@ -101,7 +101,7 @@ export class MovieModalComponent implements OnInit {
       itemsShowLimit: 3,
       allowSearchFilter: true,
       closeDropDownOnSelection: false,
-      enableCheckAll: false,
+      enableCheckAll: false
     };
 
     this.peopleDropdownSettings = {
@@ -110,7 +110,8 @@ export class MovieModalComponent implements OnInit {
       textField: 'name',
       allowSearchFilter: true,
       allowRemoteDataSearch: true,
-      closeDropDownOnSelection: true
+      closeDropDownOnSelection: true,
+      clearSearchFilter: false
     };
 
     this.filmographyTypeDropdownSettings = {
@@ -136,7 +137,7 @@ export class MovieModalComponent implements OnInit {
   }
 
   onPeopleFilterChange($event: any) {
-    if ($event && $event.length >= 3) {
+    if ($event && $event.length >= 2) {
       this.personService.search($event);
     } else {
       this.people = [];
