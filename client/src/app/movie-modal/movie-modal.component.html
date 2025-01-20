@@ -105,12 +105,12 @@
             At least one genre must be selected.
           </div>
         </div>
-        <div class="form-group">
+        <div class="form-group" [formGroup]="movieForm">
           <label for="searchPeople">Search and Add People</label>
           <ng-multiselect-dropdown
             [placeholder]="'Search People'"
             [data]="people"
-            [(ngModel)]="selectedPerson"
+            formControlName="selectedPerson"
             [settings]="peopleDropdownSettings"
             (onFilterChange)="onPeopleFilterChange($event)">
           </ng-multiselect-dropdown>
@@ -118,7 +118,7 @@
             <ng-multiselect-dropdown
               [placeholder]="'Select Filmography Type'"
               [data]="filmographyTypes"
-              [(ngModel)]="selectedFilmographyType"
+              formControlName="selectedFilmographyType"
               [settings]="filmographyTypeDropdownSettings">
             </ng-multiselect-dropdown>
             <button type="button" class="btn btn-primary mt-2" (click)="addFilmography()">Add</button>

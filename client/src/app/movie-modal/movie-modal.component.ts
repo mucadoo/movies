@@ -13,6 +13,8 @@ import { Filmography } from '../model/filmography.model';
 import { FilmographyType } from '../model/filmography-type.model';
 import { NgClass, NgForOf, NgIf } from '@angular/common';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { catchError, debounceTime, distinctUntilChanged, Subject, Observable, of, switchMap } from 'rxjs';
+import { filter } from 'rxjs/operators';
 
 // Custom validator to ensure at least one genre is selected
 function atLeastOneGenreValidator(): ValidatorFn {
@@ -68,7 +70,9 @@ export class MovieModalComponent implements OnInit {
       posterLink: ['', [Validators.required, Validators.pattern(/^(ftp|http|https):\/\/[^ "]+$/)]],
       summaryText: ['', [Validators.required, Validators.maxLength(500)]],
       storyline: ['', [Validators.required, Validators.maxLength(1000)]],
-      genres: [[], atLeastOneGenreValidator()]
+      genres: [[], atLeastOneGenreValidator()],
+      selectedPerson: [null],
+      selectedFilmographyType: [null]
     });
   }
 
@@ -76,6 +80,9 @@ export class MovieModalComponent implements OnInit {
     this.loadGenres();
     this.loadFilmographyTypes();
     this.movieForm.patchValue(this.movie);
+
+    this.people = []; // Ensure people array is always initialized
+
     this.dropdownSettings = {
       singleSelection: false,
       idField: 'id',
@@ -93,6 +100,7 @@ export class MovieModalComponent implements OnInit {
       idField: 'id',
       textField: 'name',
       allowSearchFilter: true,
+      allowRemoteDataSearch: true // Enable remote data search
     };
 
     this.filmographyTypeDropdownSettings = {
@@ -108,8 +116,8 @@ export class MovieModalComponent implements OnInit {
   }
 
   onPeopleFilterChange($event: any) {
-    if ($event && $event.text && $event.text.length >= 3) {
-      this.personService.search($event.text);
+    if ($event && $event.length >= 3) {
+      this.personService.search($event);
     } else {
       this.people = [];
     }
@@ -139,17 +147,24 @@ export class MovieModalComponent implements OnInit {
   }
 
   addFilmography(): void {
-    if (this.selectedPerson.length > 0 && this.selectedFilmographyType.length > 0) {
-      if (!this.movie.filmographies) {
-        this.movie.filmographies = [];
+    const selectedPersons = this.movieForm.get('selectedPerson')?.value;
+    const selectedFilmographyTypes = this.movieForm.get('selectedFilmographyType')?.value;
+
+    if (selectedPersons?.length > 0 && selectedFilmographyTypes?.length > 0) {
+      const person = selectedPersons[0];
+      const filmographyType = selectedFilmographyTypes[0];
+
+      if (person && filmographyType) {
+        if (!this.movie.filmographies) {
+          this.movie.filmographies = [];
+        }
+
+        if (!this.movie.filmographies.some(f => f.person?.id === person.id && f.filmographyType?.id === filmographyType.id)) {
+          this.movie.filmographies.push({ person, filmographyType });
+        }
+
+        this.movieForm.patchValue({ selectedPerson: null, selectedFilmographyType: null });
       }
-      const person = this.selectedPerson[0];
-      const filmographyType = this.selectedFilmographyType[0];
-      if (!this.movie.filmographies.some(f => f.person?.id === person.id && f.filmographyType?.id === filmographyType.id)) {
-        this.movie.filmographies.push({ person, filmographyType });
-      }
-      this.selectedPerson = [];
-      this.selectedFilmographyType = [];
     }
   }
 
