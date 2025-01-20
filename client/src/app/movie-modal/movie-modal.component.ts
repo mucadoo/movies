@@ -218,16 +218,16 @@ export class MovieModalComponent implements OnInit {
       return;
     }
 
-    this.movie = { ...this.movie, ...this.movieForm.value };
+    const movieToSave = { ...this.movie, ...this.movieForm.value, filmographies: this.movie.filmographies };
 
     if (this.isEditMode) {
-      this.movieService.updateMovie(this.movie).subscribe(() => {
+      this.movieService.updateMovie(movieToSave).subscribe(() => {
         this.movieService.notifyMovieUpdated();
         this.activeModal.close('saved');
-        this.router.navigate(['movies', this.movie.id]);
+        this.router.navigate(['movies', movieToSave.id]);
       });
     } else {
-      this.movieService.createMovie(this.movie).subscribe(createdMovie => {
+      this.movieService.createMovie(movieToSave).subscribe(createdMovie => {
         this.movieService.notifyMovieUpdated();
         this.activeModal.close('saved');
         this.router.navigate(['movies', createdMovie.id]);

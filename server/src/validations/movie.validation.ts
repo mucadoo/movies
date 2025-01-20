@@ -27,5 +27,5 @@ export const movieSchema = Joi.object({
                 name: Joi.string()
             }).required()
         })
-    ).required()
+    )
 });
