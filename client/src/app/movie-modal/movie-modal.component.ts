@@ -1,26 +1,33 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators, AbstractControl, ValidatorFn, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { MovieService } from '../services/movie.service';
-import { GenreService } from '../services/genre.service';
-import { PersonService } from '../services/person.service';
-import { FilmographyTypeService } from '../services/filmography-type.service';
-import { Router } from '@angular/router';
-import { Movie } from '../model/movie.model';
-import { Genre } from '../model/genre.model';
-import { Person } from '../model/person.model';
-import { Filmography } from '../model/filmography.model';
-import { FilmographyType } from '../model/filmography-type.model';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-import { catchError, debounceTime, distinctUntilChanged, Subject, Observable, of, switchMap } from 'rxjs';
-import { filter } from 'rxjs/operators';
+import {Component, Input, OnInit} from '@angular/core';
+import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  AbstractControl,
+  ValidatorFn,
+  ReactiveFormsModule,
+  FormsModule
+} from '@angular/forms';
+import {MovieService} from '../services/movie.service';
+import {GenreService} from '../services/genre.service';
+import {PersonService} from '../services/person.service';
+import {FilmographyTypeService} from '../services/filmography-type.service';
+import {Router} from '@angular/router';
+import {Movie} from '../model/movie.model';
+import {Genre} from '../model/genre.model';
+import {Person} from '../model/person.model';
+import {Filmography} from '../model/filmography.model';
+import {FilmographyType} from '../model/filmography-type.model';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {NgMultiSelectDropDownModule} from 'ng-multiselect-dropdown';
+import {ToastService} from '../services/toast.service';
 
 // Custom validator to ensure at least one genre is selected
 function atLeastOneGenreValidator(): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
     const genres = control.value;
-    return genres && genres.length > 0 ? null : { atLeastOne: true };
+    return genres && genres.length > 0 ? null : {atLeastOne: true};
   };
 }
 
@@ -58,7 +65,8 @@ export class MovieModalComponent implements OnInit {
     private personService: PersonService,
     private filmographyTypeService: FilmographyTypeService,
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    protected toastService: ToastService // Inject ToastService
   ) {
     this.movieForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -160,11 +168,19 @@ export class MovieModalComponent implements OnInit {
         }
 
         if (!this.movie.filmographies.some(f => f.person?.id === person.id && f.filmographyType?.id === filmographyType.id)) {
-          this.movie.filmographies.push({ person, filmographyType });
+          this.movie.filmographies.push({person, filmographyType});
         }
 
-        this.movieForm.patchValue({ selectedPerson: null, selectedFilmographyType: null });
+        this.movieForm.patchValue({selectedPerson: null, selectedFilmographyType: null});
       }
+    } else {
+      const toast = {
+        textOrTpl: 'Please select a person and a filmography type before adding.',
+        classname: 'bg-warning text-dark',
+        delay: 3000
+      };
+      this.toastService.show(toast.textOrTpl, toast, 'center');
+      this.toastService.removeAfterDelay(toast, toast.delay);
     }
   }
 
@@ -178,14 +194,14 @@ export class MovieModalComponent implements OnInit {
     this.showValidation = true;
     Object.keys(this.movieForm.controls).forEach(field => {
       const control = this.movieForm.get(field);
-      control?.markAsTouched({ onlySelf: true });
+      control?.markAsTouched({onlySelf: true});
     });
 
     if (this.movieForm.invalid || this.movie.genres.length === 0) {
       return;
     }
 
-    this.movie = { ...this.movie, ...this.movieForm.value };
+    this.movie = {...this.movie, ...this.movieForm.value};
 
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {

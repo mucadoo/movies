@@ -6,6 +6,7 @@ import { MovieDetailComponent } from './movie-detail/movie-detail.component';
 import { PersonDetailComponent } from './person-detail/person-detail.component';
 import { MovieListComponent } from './movie-list/movie-list.component';
 import { PersonListComponent } from './person-list/person-list.component';
+import {ToastContainerComponent} from './toast-container/toast-container.component';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,8 @@ import { PersonListComponent } from './person-list/person-list.component';
     MovieListComponent,
     PersonListComponent,
     RouterLinkActive,
-    RouterLink
+    RouterLink,
+    ToastContainerComponent
   ],
   styleUrls: ['./app.component.scss']
 })
