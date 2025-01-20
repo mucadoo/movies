@@ -27,9 +27,10 @@ export class ToastContainerComponent {
       case 'bottom-left':
         return 'position-absolute bottom-0 start-0';
       case 'center':
-        return 'position-absolute top-50 start-50 translate-middle';
+        return 'position-fixed top-50 start-50 translate-middle';
       default:
         return 'position-absolute top-0 end-0'; // Default to top-right
     }
   }
+
 }
