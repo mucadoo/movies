@@ -113,7 +113,8 @@
             formControlName="selectedPerson"
             [settings]="peopleDropdownSettings"
             (onFilterChange)="onPeopleFilterChange($event)"
-            class="single-select">
+            (click)="searchFocus()"
+            class="people-dropdown single-select">
           </ng-multiselect-dropdown>
           <div class="mt-2">
             <ng-multiselect-dropdown

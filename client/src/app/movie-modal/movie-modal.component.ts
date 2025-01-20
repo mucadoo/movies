@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit} from '@angular/core';
 import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
 import {
   FormBuilder,
@@ -66,7 +66,8 @@ export class MovieModalComponent implements OnInit {
     private filmographyTypeService: FilmographyTypeService,
     private fb: FormBuilder,
     private router: Router,
-    protected toastService: ToastService // Inject ToastService
+    protected toastService: ToastService,
+    private el: ElementRef
   ) {
     this.movieForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -123,6 +124,15 @@ export class MovieModalComponent implements OnInit {
     this.personService.getSearchResults().subscribe(people => {
       this.people = people;
     });
+  }
+
+  searchFocus() {
+    setTimeout(() => {
+      const input = this.el.nativeElement.querySelector('.people-dropdown .filter-textbox > input');
+      if (input) {
+        input.focus();
+      }
+    }, 0);
   }
 
   onPeopleFilterChange($event: any) {
