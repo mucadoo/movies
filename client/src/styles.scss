@@ -1,4 +1,36 @@
 //fix for non wanted scroll bar when multi dropdown appears
 .dropdown-list{
   overflow: hidden;
+  margin-top: 0 !important;
+}
+
+.single-select .multiselect-item-checkbox {
+  padding: 0px !important;
+}
+.single-select input[type=checkbox]+div:before {
+  display: none;
+}
+
+.single-select input[type=checkbox]+div:after {
+  display: none;
+}
+
+.single-select input[type=checkbox]+div {
+  padding: 6px 10px !important;
+}
+
+.single-select input[type=checkbox]:checked+div {
+  background-color: #337ab7 !important;
+  color: #fff !important;
+}
+
+.single-select .selected-item {
+  max-width: unset !important;
+}
+
+.single-select .filter-textbox {
+  padding: 0 5px 5px 5px !important;
+  input {
+    padding: 0 5px !important;
+  }
 }

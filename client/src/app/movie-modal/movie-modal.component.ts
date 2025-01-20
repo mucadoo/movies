@@ -108,7 +108,8 @@ export class MovieModalComponent implements OnInit {
       idField: 'id',
       textField: 'name',
       allowSearchFilter: true,
-      allowRemoteDataSearch: true // Enable remote data search
+      allowRemoteDataSearch: true,
+      closeDropDownOnSelection: true
     };
 
     this.filmographyTypeDropdownSettings = {
@@ -116,6 +117,7 @@ export class MovieModalComponent implements OnInit {
       idField: 'id',
       textField: 'name',
       allowSearchFilter: true,
+      closeDropDownOnSelection: true
     };
 
     this.personService.getSearchResults().subscribe(people => {
