@@ -50,8 +50,8 @@ export class MovieModalComponent implements OnInit {
   genres: Genre[] = [];
   filmographyTypes: FilmographyType[] = [];
   people: Person[] = [];
-  selectedFilmographyType: FilmographyType[] = [];
-  selectedPerson: Person[] = [];
+  selectedFilmographyType: FilmographyType | null = null;
+  selectedPerson: Person | null = null;
   showValidation: boolean = false;
   movieForm: FormGroup;
   dropdownSettings = {};
@@ -79,9 +79,7 @@ export class MovieModalComponent implements OnInit {
       posterLink: ['', [Validators.required, Validators.pattern(/^(ftp|http|https):\/\/[^ "]+$/)]],
       summaryText: ['', [Validators.required, Validators.maxLength(500)]],
       storyline: ['', [Validators.required, Validators.maxLength(1000)]],
-      genres: [[], atLeastOneGenreValidator()],
-      selectedPerson: [null],
-      selectedFilmographyType: [null]
+      genres: [[], atLeastOneGenreValidator()]
     });
   }
 
@@ -167,24 +165,30 @@ export class MovieModalComponent implements OnInit {
     this.movieForm.get('genres')?.updateValueAndValidity();
   }
 
+  onPersonSelected(event: any): void {
+    this.selectedPerson = event;
+  }
+
+  onFilmographyTypeSelected(event: any): void {
+    this.selectedFilmographyType = event;
+  }
+
   addFilmography(): void {
-    const selectedPersons = this.movieForm.get('selectedPerson')?.value;
-    const selectedFilmographyTypes = this.movieForm.get('selectedFilmographyType')?.value;
+    if (this.selectedPerson && this.selectedFilmographyType) {
+      if (!this.movie.filmographies) {
+        this.movie.filmographies = [];
+      }
 
-    if (selectedPersons?.length > 0 && selectedFilmographyTypes?.length > 0) {
-      const person = selectedPersons[0];
-      const filmographyType = selectedFilmographyTypes[0];
-
-      if (person && filmographyType) {
-        if (!this.movie.filmographies) {
-          this.movie.filmographies = [];
-        }
-
-        if (!this.movie.filmographies.some(f => f.person?.id === person.id && f.filmographyType?.id === filmographyType.id)) {
-          this.movie.filmographies.push({person, filmographyType});
-        }
-
-        this.movieForm.patchValue({selectedPerson: null, selectedFilmographyType: null});
+      if (!this.movie.filmographies.some(f => f.person?.id === this.selectedPerson?.id && f.filmographyType?.id === this.selectedFilmographyType?.id)) {
+        this.movie.filmographies.push({ person: this.selectedPerson, filmographyType: this.selectedFilmographyType });
+      } else {
+        const toast = {
+          textOrTpl: 'Person and role already present.',
+          classname: 'bg-warning text-dark',
+          delay: 3000
+        };
+        this.toastService.show(toast.textOrTpl, toast, 'center');
+        this.toastService.removeAfterDelay(toast, toast.delay);
       }
     } else {
       const toast = {
@@ -207,14 +211,14 @@ export class MovieModalComponent implements OnInit {
     this.showValidation = true;
     Object.keys(this.movieForm.controls).forEach(field => {
       const control = this.movieForm.get(field);
-      control?.markAsTouched({onlySelf: true});
+      control?.markAsTouched({ onlySelf: true });
     });
 
     if (this.movieForm.invalid || this.movie.genres.length === 0) {
       return;
     }
 
-    this.movie = {...this.movie, ...this.movieForm.value};
+    this.movie = { ...this.movie, ...this.movieForm.value };
 
     if (this.isEditMode) {
       this.movieService.updateMovie(this.movie).subscribe(() => {

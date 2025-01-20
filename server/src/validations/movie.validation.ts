@@ -12,16 +12,19 @@ export const movieSchema = Joi.object({
     language: Joi.string().required(),
     genres: Joi.array().items(
         Joi.object({
-            id: Joi.number().integer().required()
+            id: Joi.number().integer().required(),
+            name: Joi.string()
         })
     ).min(1).required(),
     filmographies: Joi.array().items(
         Joi.object({
             person: Joi.object({
-                id: Joi.number().integer().required()
+                id: Joi.number().integer().required(),
+                name: Joi.string()
             }).required(),
             filmographyType: Joi.object({
-                id: Joi.number().integer().required()
+                id: Joi.number().integer().required(),
+                name: Joi.string()
             }).required()
         })
     ).required()
