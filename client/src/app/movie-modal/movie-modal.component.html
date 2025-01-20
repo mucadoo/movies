@@ -90,7 +90,7 @@
           <ng-multiselect-dropdown
             [placeholder]="'Select Genres'"
             [data]="genres"
-            [(ngModel)]="movie.genres"
+            [(ngModel)]="editedMovie.genres"
             [settings]="dropdownSettings"
             name="genres"
             [ngModelOptions]="{standalone: true}"
@@ -130,7 +130,7 @@
         <div class="form-group">
           <label>Filmographies</label>
           <div class="badge-container mt-2">
-            <span *ngFor="let filmography of movie.filmographies" class="badge badge-secondary mr-1">
+            <span *ngFor="let filmography of editedMovie.filmographies" class="badge badge-secondary mr-1">
               {{ filmography.person?.name }} ({{ filmography.filmographyType?.name }})
               <span class="badge-remove" (click)="removeFilmography(filmography)">x</span>
             </span>
@@ -146,3 +146,4 @@
     </div>
   </form>
 </div>
+
