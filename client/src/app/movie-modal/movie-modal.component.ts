@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, AfterViewInit} from '@angular/core';
 import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
 import {
   FormBuilder,
@@ -44,7 +44,7 @@ function atLeastOneGenreValidator(): ValidatorFn {
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
-export class MovieModalComponent implements OnInit {
+export class MovieModalComponent implements OnInit, AfterViewInit {
   @Input() isEditMode: boolean = false;
   @Input() movie: Movie = new Movie();
   genres: Genre[] = [];
@@ -88,7 +88,7 @@ export class MovieModalComponent implements OnInit {
     this.loadFilmographyTypes();
     this.movieForm.patchValue(this.movie);
 
-    this.people = []; // Ensure people array is always initialized
+    this.people = [];
 
     this.dropdownSettings = {
       singleSelection: false,
@@ -123,6 +123,20 @@ export class MovieModalComponent implements OnInit {
     this.personService.getSearchResults().subscribe(people => {
       this.people = people;
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.patchReleaseDate();
+  }
+
+  patchReleaseDate(): void {
+    this.movieForm.get('releaseDate')?.setValue(this.formatDate(this.movie.releaseDate));
+  }
+
+  formatDate(date: string | Date): string {
+    if (!date) return '';
+    const d = new Date(date);
+    return d.toISOString().split('T')[0];
   }
 
   searchFocus() {
@@ -180,7 +194,7 @@ export class MovieModalComponent implements OnInit {
       }
 
       if (!this.movie.filmographies.some(f => f.person?.id === this.selectedPerson?.id && f.filmographyType?.id === this.selectedFilmographyType?.id)) {
-        this.movie.filmographies.push({ person: this.selectedPerson, filmographyType: this.selectedFilmographyType });
+        this.movie.filmographies.push({person: this.selectedPerson, filmographyType: this.selectedFilmographyType});
       } else {
         const toast = {
           textOrTpl: 'Person and role already present.',
@@ -211,14 +225,14 @@ export class MovieModalComponent implements OnInit {
     this.showValidation = true;
     Object.keys(this.movieForm.controls).forEach(field => {
       const control = this.movieForm.get(field);
-      control?.markAsTouched({ onlySelf: true });
+      control?.markAsTouched({onlySelf: true});
     });
 
     if (this.movieForm.invalid || this.movie.genres.length === 0) {
       return;
     }
 
-    const movieToSave = { ...this.movie, ...this.movieForm.value, filmographies: this.movie.filmographies };
+    const movieToSave = {...this.movie, ...this.movieForm.value, filmographies: this.movie.filmographies};
 
     if (this.isEditMode) {
       this.movieService.updateMovie(movieToSave).subscribe(() => {
