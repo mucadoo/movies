@@ -3,7 +3,7 @@ import { Op } from 'sequelize';
 import Movie from '../models/Movie';
 import Genre from '../models/Genre';
 import Filmography from '../models/Filmography';
-import {MovieGenre, Person, Vote} from '../models';
+import {FilmographyType, MovieGenre, Person, Vote} from '../models';
 
 // Get all movies or search movies by query
 export const getMovies = async (req: Request, res: Response): Promise<void> => {
@@ -36,7 +36,7 @@ export const getMovieById = async (req: Request, res: Response): Promise<void> =
     try {
         const { id } = req.params;
         const movie = await Movie.findByPk(id, {
-            include: [Genre, Vote, { model: Filmography, include: [Person] }]
+            include: [Genre, Vote, { model: Filmography, include: [Person, FilmographyType] }]
         });
 
         if (!movie) {

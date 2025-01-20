@@ -1,15 +1,13 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { RatingModalComponent } from '../rating-modal/rating-modal.component';
-import { MovieService } from '../services/movie.service';
-import { VoteService } from '../services/vote.service';
-import { FilmographyTypeService } from '../services/filmography-type.service';
-import { Movie } from '../model/movie.model';
+import {Component, OnInit, Input, OnChanges, SimpleChanges} from '@angular/core';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {RatingModalComponent} from '../rating-modal/rating-modal.component';
+import {MovieService} from '../services/movie.service';
+import {VoteService} from '../services/vote.service';
+import {Movie} from '../model/movie.model';
 import { FilmographyType } from '../model/filmography-type.model';
-import { Filmography } from '../model/filmography.model';
-import { Person } from '../model/person.model';
-import { DatePipe, NgForOf, NgIf } from '@angular/common';
-import { MovieModalComponent } from '../movie-modal/movie-modal.component';
+import {Filmography} from '../model/filmography.model';
+import {DatePipe, NgForOf, NgIf} from '@angular/common';
+import {MovieModalComponent} from '../movie-modal/movie-modal.component';
 
 @Component({
   selector: 'app-movie-detail',
@@ -26,17 +24,15 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   selectedMovie: Movie | undefined;
   averageGrade: number | null = null;
   activeTab: number = 0;
-  filmographyTypes: FilmographyType[] = [];
 
   constructor(
     private movieService: MovieService,
     private voteService: VoteService,
-    private modalService: NgbModal,
-    private filmographyTypeService: FilmographyTypeService
-  ) {}
+    private modalService: NgbModal
+  ) {
+  }
 
   ngOnInit(): void {
-    this.loadFilmographyTypes();
     this.loadMovieDetail();
   }
 
@@ -44,12 +40,6 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     if (changes['movieId'] && !changes['movieId'].isFirstChange()) {
       this.loadMovieDetail();
     }
-  }
-
-  private loadFilmographyTypes(): void {
-    this.filmographyTypeService.getFilmographyTypes().subscribe(data => {
-      this.filmographyTypes = data;
-    });
   }
 
   private loadMovieDetail(): void {
@@ -81,19 +71,17 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     }
   }
 
-  getUniqueFilmographyTypes(): number[] {
+  getUniqueFilmographyTypes(): FilmographyType[] {
     if (!this.selectedMovie || !this.selectedMovie.filmographies) {
       return [];
     }
-    const uniqueTypeIds = this.selectedMovie.filmographies
-      .map(f => f.filmographyTypeId)
-      .filter((id): id is number => id !== null);
-    return Array.from(new Set(uniqueTypeIds));
-  }
-
-  getFilmographyTypeName(typeId: number): string {
-    const type = this.filmographyTypes.find(t => t.id === typeId);
-    return type ? type.name : '';
+    const uniqueTypes = new Map<number, FilmographyType>();
+    this.selectedMovie.filmographies.forEach(f => {
+      if (f.filmographyType) {
+        uniqueTypes.set(f.filmographyType.id, f.filmographyType);
+      }
+    });
+    return Array.from(uniqueTypes.values());
   }
 
   getFilmographiesByType(typeId: number): Filmography[] {
@@ -101,7 +89,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
       return [];
     }
     return this.selectedMovie.filmographies.filter(
-      filmography => filmography.filmographyTypeId === typeId
+      filmography => filmography.filmographyType?.id === typeId
     );
   }
 
@@ -116,7 +104,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   editMovie(editMode: boolean, movie: Movie = new Movie()): void {
-    const modalRef = this.modalService.open(MovieModalComponent, { size: 'xl' });
+    const modalRef = this.modalService.open(MovieModalComponent, {size: 'xl'});
     modalRef.componentInstance.isEditMode = editMode;
     modalRef.componentInstance.movie = movie;
 
