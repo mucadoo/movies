@@ -1,15 +1,15 @@
-import {Component, OnInit, Input, OnChanges, SimpleChanges} from '@angular/core';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
-import {RatingModalComponent} from '../rating-modal/rating-modal.component';
-import {MovieService} from '../services/movie.service';
-import {VoteService} from '../services/vote.service';
-import {Movie} from '../model/movie.model';
-import {FilmographyType} from '../model/filmography-type.model';
-import {Filmography} from '../model/filmography.model';
-import {DatePipe, NgForOf, NgIf} from '@angular/common';
-import {MovieModalComponent} from '../movie-modal/movie-modal.component';
-import {ConfirmationModalComponent} from '../confirmation-modal/confirmation-modal.component';
-import {Router} from '@angular/router';
+import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { RatingModalComponent } from '../rating-modal/rating-modal.component';
+import { MovieService } from '../services/movie.service';
+import { VoteService } from '../services/vote.service';
+import { Movie } from '../model/movie.model';
+import { FilmographyType } from '../model/filmography-type.model';
+import { Filmography } from '../model/filmography.model';
+import { DatePipe, NgForOf, NgIf } from '@angular/common';
+import { MovieModalComponent } from '../movie-modal/movie-modal.component';
+import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-movie-detail',
@@ -32,8 +32,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     private voteService: VoteService,
     private modalService: NgbModal,
     private router: Router
-  ) {
-  }
+  ) { }
 
   ngOnInit(): void {
     this.loadMovieDetail();
@@ -68,7 +67,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   private calculateAverageGrade(): void {
     if (this.selectedMovie && this.selectedMovie.votes && this.selectedMovie.votes.length > 0) {
       const totalGrade = this.selectedMovie.votes.reduce((sum, vote) => sum + vote.grade, 0);
-      this.averageGrade = totalGrade / this.selectedMovie.votes.length;
+      this.averageGrade = parseFloat((totalGrade / this.selectedMovie.votes.length).toFixed(1)); // Round to nearest tenth
     } else {
       this.averageGrade = null;
     }
@@ -108,7 +107,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   editMovie(editMode: boolean, movie: Movie = new Movie()): void {
-    const modalRef = this.modalService.open(MovieModalComponent, {size: 'xl'});
+    const modalRef = this.modalService.open(MovieModalComponent, { size: 'xl' });
     modalRef.componentInstance.isEditMode = editMode;
     modalRef.componentInstance.movie = movie;
 
@@ -136,5 +135,4 @@ export class MovieDetailComponent implements OnInit, OnChanges {
       console.log(error);
     });
   }
-
 }

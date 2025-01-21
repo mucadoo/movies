@@ -114,4 +114,20 @@
   .crew-item {
     margin-bottom: 0.2rem; // Decreased margin between cast & crew items and container bottom
   }
+
+  .rating-info {
+    display: flex;
+    align-items: center;
+    margin-top: 10px; /* Add space above the rating information */
+    color: #555; /* Match color with strong elements */
+    font-weight: 700; /* Make it bold */
+  }
+
+  .rating-info .rating-text {
+    margin-left: 8px; /* Add space between the star and the rating text */
+  }
+
+  .rating-info i {
+    color: #555; /* Match color with strong elements */
+  }
 }
