@@ -56,3 +56,54 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #aaaaaa; /* Thumb color on hover */
 }
+
+// Custom styles for Bootstrap buttons
+
+// Info Button
+.btn-info {
+  background-color: #f1f1f1; // Custom info button color
+  border-color: #bbb;
+  color: #333;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-info:hover {
+  background-color: #666; // Slightly darker on hover
+  border-color: #999;
+  color: #f1f1f1;
+}
+
+// Success Button
+.btn-success {
+  background-color: #f1f1f1;
+  border-color: #bbb;
+  color: #6B8E23;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-success:hover {
+  background-color: #6B8E23;
+  border-color: #f1f1f1;
+  color: #f1f1f1;
+}
+
+// Danger Button
+.btn-danger {
+  background-color: #f1f1f1;
+  border-color: #bbb;
+  color: #660000;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-danger:hover {
+  background-color: #660000;
+  border-color: #f1f1f1;
+  color: #f1f1f1;
+}
+
+.bi-plus-lg::before {
+  font-weight: 900 !important;
+}

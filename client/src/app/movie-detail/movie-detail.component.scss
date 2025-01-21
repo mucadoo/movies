@@ -19,24 +19,7 @@
     margin-bottom: 1.5rem; // Added margin
   }
 
-  .btn-group .btn-light {
-    background-color: #f1f1f1; // Light gray color for buttons
-    color: #333; // Dark gray color for icons
-    border: 1px solid #ddd; // Gray border for buttons
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s; // Transition for hover effects
-  }
-
-  .btn-group .btn-light:hover {
-    background-color: #888; // Medium gray background on hover
-    color: #f1f1f1; // Light gray color for icons on hover
-    border-color: #999; // Medium gray border color on hover
-  }
-
-  .btn-group .btn-light:hover i {
-    color: #f1f1f1 !important; // Ensure icon turns light gray on hover
-  }
-
-  .btn-group .btn-light:not(:last-child) {
+  .btn-group .btn-info:not(:last-child) {
     margin-right: 0.5rem; // Space between buttons
   }
 
