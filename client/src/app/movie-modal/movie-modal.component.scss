@@ -1,9 +1,9 @@
 .modal-dialog {
-  max-width: 800px; // Make the modal wider
+  max-width: 800px; /* Make the modal wider */
 }
 
 .form-group {
-  margin-bottom: 1.5rem; // Add more space between form groups
+  margin-bottom: 1.5rem; /* Add more space between form groups */
 }
 
 .badge-container {
@@ -17,14 +17,40 @@
   background-color: #007bff;
   color: #fff;
   margin-right: 0.5rem;
-  margin-bottom: 0.5rem; // Add margin bottom to badges for better spacing
+  margin-bottom: 0.5rem; /* Add margin bottom to badges for better spacing */
 }
 
 .badge-remove {
   cursor: pointer;
-  color: #dc3545; // Red color for remove icon
+  color: #dc3545; /* Red color for remove icon */
 }
 
 .badge-remove:hover {
-  color: #a71d2a; // Darker red on hover
+  color: #a71d2a; /* Darker red on hover */
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-close {
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  color: #000;
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close:hover {
+  opacity: 1;
+}
+
+.btn-close:focus {
+  outline: none;
+  box-shadow: none;
 }
