@@ -1,17 +1,14 @@
-.big-yellow-stars .star {
-  color: #ffc107; /* Yellow color */
-  font-size: 24px; /* Increase the size of the stars */
+.star {
+  position: relative;
+  display: inline-block;
+  font-size: 32px; /* Make the stars larger */
+  color: #d3d3d3;
 }
 
-.big-yellow-stars .star.filled {
+.star.full {
   color: #ffc107; /* Yellow color for filled stars */
 }
 
-.big-yellow-stars .star.empty {
-  color: #e4e5e9; /* Gray color for empty stars */
-}
-
-.big-yellow-stars .star:hover,
-.big-yellow-stars .star.filled:hover {
-  color: #ffa000; /* Darker yellow on hover */
+.star.empty {
+  color: #d3d3d3; /* Gray color for empty stars */
 }

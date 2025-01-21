@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { NgbActiveModal, NgbModule, NgbRatingConfig } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, NgForm } from '@angular/forms';
 import { VoteService } from '../services/vote.service';
@@ -16,7 +16,7 @@ import {NgClass, NgIf} from '@angular/common';
   templateUrl: './rating-modal.component.html',
   styleUrls: ['./rating-modal.component.scss']
 })
-export class RatingModalComponent {
+export class RatingModalComponent implements OnInit {
   @Input() movieId: number = 0;
   @Input() movieName: string = '';
   @Output() ratingSubmitted = new EventEmitter<void>();
@@ -29,6 +29,8 @@ export class RatingModalComponent {
     ratingConfig.max = 10;
     ratingConfig.readonly = false;
   }
+
+  ngOnInit(): void {}
 
   onEmailChange(emailInput: any): void {
     if (emailInput.valid) {
