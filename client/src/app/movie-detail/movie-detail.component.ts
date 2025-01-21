@@ -4,10 +4,12 @@ import {RatingModalComponent} from '../rating-modal/rating-modal.component';
 import {MovieService} from '../services/movie.service';
 import {VoteService} from '../services/vote.service';
 import {Movie} from '../model/movie.model';
-import { FilmographyType } from '../model/filmography-type.model';
+import {FilmographyType} from '../model/filmography-type.model';
 import {Filmography} from '../model/filmography.model';
 import {DatePipe, NgForOf, NgIf} from '@angular/common';
 import {MovieModalComponent} from '../movie-modal/movie-modal.component';
+import {ConfirmationModalComponent} from '../confirmation-modal/confirmation-modal.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-movie-detail',
@@ -28,7 +30,8 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   constructor(
     private movieService: MovieService,
     private voteService: VoteService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private router: Router
   ) {
   }
 
@@ -94,13 +97,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   openRatingModal(): void {
-    const modalRef = this.modalService.open(RatingModalComponent);
-    if (this.selectedMovie) {
-      modalRef.componentInstance.movieName = this.selectedMovie.name;
-      modalRef.componentInstance.submitRating.subscribe((event: { email: string, grade: number }) => {
-        this.submitRating(event);
-      });
-    }
+
   }
 
   editMovie(editMode: boolean, movie: Movie = new Movie()): void {
@@ -118,10 +115,19 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   deleteMovie(movie: Movie): void {
-    // Implement delete movie logic here
+    const modalRef = this.modalService.open(ConfirmationModalComponent);
+    modalRef.componentInstance.message = `Are you sure you want to delete the movie "${movie.name}"?`;
+
+    modalRef.result.then((result) => {
+      if (result === 'confirm') {
+        this.movieService.deleteMovie(String(movie.id)).subscribe(() => {
+          this.movieService.notifyMovieUpdated();
+          this.router.navigate(['/movies']);
+        });
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
   }
 
-  submitRating(event: { email: string, grade: number }): void {
-    // Handle rating submission
-  }
 }

@@ -29,7 +29,7 @@ export class MovieService {
     return this.http.put<Movie>(`${this.apiUrl}/${movie.id}`, movie);
   }
 
-  deleteMovie(id: number): Observable<void> {
+  deleteMovie(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 

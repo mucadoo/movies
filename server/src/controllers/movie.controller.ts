@@ -178,6 +178,9 @@ export const deleteMovie = async (req: Request, res: Response): Promise<void> =>
         // Manually delete associated MovieGenre entries
         await MovieGenre.destroy({ where: { movieId: id } });
 
+        // Manually delete associated Vote entries
+        await Vote.destroy({ where: { movieId: id } });
+
         // Finally, delete the movie
         await movie.destroy();
 
