@@ -23,10 +23,23 @@ export class RatingModalComponent {
   email: string = '';
   rating: number = 0;
   ratingInvalid: boolean = false;
+  buttonText: string = 'Submit';
 
   constructor(public activeModal: NgbActiveModal, ratingConfig: NgbRatingConfig, private voteService: VoteService) {
     ratingConfig.max = 10;
     ratingConfig.readonly = false;
+  }
+
+  onEmailChange(emailInput: any): void {
+    if (emailInput.valid) {
+      this.voteService.getVotesByMovie(String(this.movieId)).subscribe(votes => {
+        if (votes.some(vote => vote.email === this.email)) {
+          this.buttonText = 'Update';
+        } else {
+          this.buttonText = 'Submit';
+        }
+      });
+    }
   }
 
   onRatingChange(rate: number): void {

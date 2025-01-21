@@ -8,7 +8,7 @@
   <div class="modal-body">
     <div class="form-group">
       <label for="email">Email</label>
-      <input type="email" class="form-control" id="email" [(ngModel)]="email" name="email" required email #emailInput="ngModel" [ngClass]="{'is-invalid': emailInput.invalid && (emailInput.dirty || emailInput.touched)}">
+      <input type="email" class="form-control" id="email" [(ngModel)]="email" name="email" required email #emailInput="ngModel" (ngModelChange)="onEmailChange(emailInput)" [ngClass]="{'is-invalid': emailInput.invalid && (emailInput.dirty || emailInput.touched)}">
       <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="invalid-feedback">
         <div *ngIf="emailInput.errors?.['required']">Email is required.</div>
         <div *ngIf="emailInput.errors?.['email']">Please enter a valid email address.</div>
@@ -24,6 +24,6 @@
   </div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">Close</button>
-    <button type="submit" class="btn btn-primary">Submit</button>
+    <button type="submit" class="btn btn-primary">{{ buttonText }}</button>
   </div>
 </form>
