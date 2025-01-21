@@ -16,10 +16,15 @@
     </div>
     <div class="form-group">
       <label for="rating">Rating</label>
-      <ng-template #starTemplate let-fill="fill">
-        <span class="star" [class.full]="fill === 100" [class.empty]="fill === 0">★</span>
-      </ng-template>
-      <ngb-rating [(rate)]="rating" (rateChange)="onRatingChange($event)" [starTemplate]="starTemplate" [max]="10" [readonly]="false" class="big-yellow-stars" [ngClass]="{'is-invalid': ratingInvalid}"></ngb-rating>
+      <div class="rating-container">
+        <ng-template #starTemplate let-fill="fill">
+          <span class="star" [class.full]="fill === 100" [class.empty]="fill === 0">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star"></i>
+          </span>
+        </ng-template>
+        <ngb-rating [(rate)]="rating" (rateChange)="onRatingChange($event)" [starTemplate]="starTemplate" [max]="10" [readonly]="false" class="big-yellow-stars" [ngClass]="{'is-invalid': ratingInvalid}"></ngb-rating>
+      </div>
       <div *ngIf="ratingInvalid" class="invalid-feedback d-block">
         Rating is required.
       </div>

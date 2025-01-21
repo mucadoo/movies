@@ -1,8 +1,15 @@
+.rating-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Ensure stars appear below the email input */
+}
+
 .star {
-  position: relative;
-  display: inline-block;
-  font-size: 32px; /* Make the stars larger */
+  font-size: 35px; /* Increase the size of the stars */
+  margin: 0 2px;
   color: #d3d3d3;
+  padding: 2px;
+  border-radius: 5px;
 }
 
 .star.full {
@@ -11,4 +18,16 @@
 
 .star.empty {
   color: #d3d3d3; /* Gray color for empty stars */
+}
+
+.star .bi-star-fill, .star .bi-star {
+  display: none;
+}
+
+.star.full .bi-star-fill {
+  display: inline;
+}
+
+.star.empty .bi-star {
+  display: inline;
 }
