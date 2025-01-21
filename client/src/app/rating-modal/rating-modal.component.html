@@ -4,17 +4,26 @@
     <span aria-hidden="true">&times;</span>
   </button>
 </div>
-<div class="modal-body">
-  <div class="form-group">
-    <label for="email">Email</label>
-    <input type="email" class="form-control" id="email" [(ngModel)]="email">
+<form #ratingForm="ngForm" (ngSubmit)="onSubmit(ratingForm)">
+  <div class="modal-body">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" class="form-control" id="email" [(ngModel)]="email" name="email" required email #emailInput="ngModel" [ngClass]="{'is-invalid': emailInput.invalid && (emailInput.dirty || emailInput.touched)}">
+      <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="invalid-feedback">
+        <div *ngIf="emailInput.errors?.['required']">Email is required.</div>
+        <div *ngIf="emailInput.errors?.['email']">Please enter a valid email address.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="rating">Rating</label>
+      <ngb-rating [(rate)]="rating" name="rating" [style.fontSize.px]="24" [max]="10" class="big-yellow-stars" [ngClass]="{'is-invalid': ratingInvalid}"></ngb-rating>
+      <div *ngIf="ratingInvalid" class="invalid-feedback d-block">
+        Rating is required.
+      </div>
+    </div>
   </div>
-  <div class="form-group">
-    <label for="rating">Rating</label>
-    <ngb-rating [(rate)]="rating"></ngb-rating>  <!-- Removed max attribute -->
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">Close</button>
+    <button type="submit" class="btn btn-primary">Submit</button>
   </div>
-</div>
-<div class="modal-footer">
-  <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss()">Close</button>
-  <button type="button" class="btn btn-primary" (click)="onSubmit()">Submit</button>
-</div>
+</form>

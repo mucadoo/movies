@@ -9,7 +9,7 @@ import {Filmography} from '../model/filmography.model';
 import {DatePipe, NgForOf, NgIf} from '@angular/common';
 import {MovieModalComponent} from '../movie-modal/movie-modal.component';
 import {ConfirmationModalComponent} from '../confirmation-modal/confirmation-modal.component';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-movie-detail',
@@ -97,7 +97,13 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   }
 
   openRatingModal(): void {
-
+    const modalRef = this.modalService.open(RatingModalComponent);
+    if (this.selectedMovie) {
+      modalRef.componentInstance.movieName = this.selectedMovie.name;
+      modalRef.componentInstance.ratingSubmitted.subscribe(() => {
+        this.loadVotes();
+      });
+    }
   }
 
   editMovie(editMode: boolean, movie: Movie = new Movie()): void {

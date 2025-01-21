@@ -1,30 +1,48 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { NgbActiveModal, NgbModule, NgbRatingConfig } from '@ng-bootstrap/ng-bootstrap';
-import {FormsModule} from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
+import { VoteService } from '../services/vote.service';
+import {Vote} from '../model/vote.model';
+import {NgClass, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-rating-modal',
   imports: [
     NgbModule,
     FormsModule,
-    // Ensure NgbModule is imported here as well
+    NgIf,
+    NgClass,
   ],
   templateUrl: './rating-modal.component.html',
   styleUrls: ['./rating-modal.component.scss']
 })
 export class RatingModalComponent {
+  @Input() movieId: number = 0;
   @Input() movieName: string = '';
-  @Output() submitRating = new EventEmitter<{ email: string, grade: number }>();
+  @Output() ratingSubmitted = new EventEmitter<void>();
   email: string = '';
-  rating: number = 0;  // Ensure this is a number
+  rating: number = 0;
+  ratingInvalid: boolean = false;
 
-  constructor(public activeModal: NgbActiveModal, ratingConfig: NgbRatingConfig) {
-    ratingConfig.max = 10;  // Set the max rating to 10
+  constructor(public activeModal: NgbActiveModal, ratingConfig: NgbRatingConfig, private voteService: VoteService) {
+    ratingConfig.max = 10;
     ratingConfig.readonly = false;
   }
 
-  onSubmit(): void {
-    this.submitRating.emit({ email: this.email, grade: this.rating });
-    this.activeModal.close();
+  onSubmit(form: NgForm): void {
+    this.ratingInvalid = this.rating === 0;
+    if (form.valid && !this.ratingInvalid) {
+      const vote: Vote = {
+        email: this.email,
+        grade: this.rating,
+        movieId: this.movieId
+      };
+      this.voteService.addVote(vote).subscribe(() => {
+        this.ratingSubmitted.emit();
+        this.activeModal.close();
+      });
+    } else {
+      form.controls['email'].markAsTouched();
+    }
   }
 }
