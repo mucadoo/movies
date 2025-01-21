@@ -120,3 +120,30 @@
 .bi-plus-lg::before {
   font-weight: 900 !important;
 }
+
+//badges
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 0.4em 0.6em;
+  background-color: #777;
+  color: #f1f1f1;
+  margin-right: 0.5rem;
+}
+
+.modal-body .badge {
+  margin-bottom: 0.5rem;
+}
+
+.badge-remove {
+  cursor: pointer;
+  color: #660000; /* Red color for remove icon */
+}
+
+.badge-remove:hover {
+  color: #800000; /* Darker red on hover */
+}
