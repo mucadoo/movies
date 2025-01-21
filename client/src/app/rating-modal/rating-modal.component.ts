@@ -29,6 +29,11 @@ export class RatingModalComponent {
     ratingConfig.readonly = false;
   }
 
+  onRatingChange(rate: number): void {
+    this.rating = rate;
+    this.ratingInvalid = this.rating === 0;
+  }
+
   onSubmit(form: NgForm): void {
     this.ratingInvalid = this.rating === 0;
     if (form.valid && !this.ratingInvalid) {

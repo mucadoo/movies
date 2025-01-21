@@ -16,7 +16,7 @@
     </div>
     <div class="form-group">
       <label for="rating">Rating</label>
-      <ngb-rating [(rate)]="rating" name="rating" [style.fontSize.px]="24" [max]="10" class="big-yellow-stars" [ngClass]="{'is-invalid': ratingInvalid}"></ngb-rating>
+      <ngb-rating [(rate)]="rating" (rateChange)="onRatingChange($event)" name="rating" [style.fontSize.px]="24" [max]="10" class="big-yellow-stars" [ngClass]="{'is-invalid': ratingInvalid}"></ngb-rating>
       <div *ngIf="ratingInvalid" class="invalid-feedback d-block">
         Rating is required.
       </div>

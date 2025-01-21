@@ -99,6 +99,7 @@ export class MovieDetailComponent implements OnInit, OnChanges {
   openRatingModal(): void {
     const modalRef = this.modalService.open(RatingModalComponent);
     if (this.selectedMovie) {
+      modalRef.componentInstance.movieId = this.selectedMovie.id;
       modalRef.componentInstance.movieName = this.selectedMovie.name;
       modalRef.componentInstance.ratingSubmitted.subscribe(() => {
         this.loadVotes();

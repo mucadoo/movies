@@ -1,19 +1,17 @@
-.big-yellow-stars {
-  .star {
-    color: #ffc107; /* Yellow color */
-    font-size: 24px; /* Increase the size of the stars */
-  }
+.big-yellow-stars .star {
+  color: #ffc107; /* Yellow color */
+  font-size: 24px; /* Increase the size of the stars */
+}
 
-  .star.filled {
-    color: #ffc107; /* Yellow color for filled stars */
-  }
+.big-yellow-stars .star.filled {
+  color: #ffc107; /* Yellow color for filled stars */
+}
 
-  .star.empty {
-    color: #e4e5e9; /* Gray color for empty stars */
-  }
+.big-yellow-stars .star.empty {
+  color: #e4e5e9; /* Gray color for empty stars */
+}
 
-  .star:hover,
-  .star.filled:hover {
-    color: #ffa000; /* Darker yellow on hover */
-  }
+.big-yellow-stars .star:hover,
+.big-yellow-stars .star.filled:hover {
+  color: #ffa000; /* Darker yellow on hover */
 }
