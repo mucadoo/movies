@@ -20,12 +20,25 @@
 }
 
 .single-select input[type=checkbox]:checked+div {
-  background-color: #337ab7 !important;
+  background-color: #666 !important;
   color: #fff !important;
 }
 
 .single-select .selected-item {
   max-width: unset !important;
+}
+
+.multiselect-dropdown .selected-item {
+  background-color: #777 !important;
+}
+
+.multiselect-item-checkbox input + div:before {
+  color: #777 !important;
+  border-color: #777 !important;
+}
+
+.multiselect-item-checkbox input:checked + div:before {
+  background: #777 !important;
 }
 
 .single-select .filter-textbox {
