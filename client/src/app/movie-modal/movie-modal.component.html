@@ -26,6 +26,48 @@
           </div>
         </div>
         <div class="form-group">
+          <label for="moviePosterLink">Poster Link</label>
+          <input type="url" class="form-control" id="moviePosterLink" formControlName="posterLink" [ngClass]="{'is-invalid': movieForm.get('posterLink')?.invalid && (movieForm.get('posterLink')?.dirty || movieForm.get('posterLink')?.touched)}" required>
+          <div *ngIf="movieForm.get('posterLink')?.invalid && (movieForm.get('posterLink')?.dirty || movieForm.get('posterLink')?.touched)" class="invalid-feedback">
+            <div *ngIf="movieForm.get('posterLink')?.errors?.['required']">Poster link is required.</div>
+            <div *ngIf="movieForm.get('posterLink')?.errors?.['pattern']">Please enter a valid URL.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="movieSummary">Summary</label>
+          <textarea class="form-control medium-textarea" id="movieSummary" formControlName="summaryText" [ngClass]="{'is-invalid': movieForm.get('summaryText')?.invalid && (movieForm.get('summaryText')?.dirty || movieForm.get('summaryText')?.touched)}" required maxlength="500"></textarea>
+          <div *ngIf="movieForm.get('summaryText')?.invalid && (movieForm.get('summaryText')?.dirty || movieForm.get('summaryText')?.touched)" class="invalid-feedback">
+            <div *ngIf="movieForm.get('summaryText')?.errors?.['required']">Summary is required.</div>
+            <div *ngIf="movieForm.get('summaryText')?.errors?.['maxlength']">Summary cannot be longer than 500 characters.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="movieCountry">Country</label>
+          <input type="text" class="form-control" id="movieCountry" formControlName="country" [ngClass]="{'is-invalid': movieForm.get('country')?.invalid && (movieForm.get('country')?.dirty || movieForm.get('country')?.touched)}" required maxlength="50">
+          <div *ngIf="movieForm.get('country')?.invalid && (movieForm.get('country')?.dirty || movieForm.get('country')?.touched)" class="invalid-feedback">
+            <div *ngIf="movieForm.get('country')?.errors?.['required']">Country is required.</div>
+            <div *ngIf="movieForm.get('country')?.errors?.['maxlength']">Country cannot be longer than 50 characters.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label for="movieStoryline">Storyline</label>
+          <textarea class="form-control big-textarea" id="movieStoryline" formControlName="storyline" [ngClass]="{'is-invalid': movieForm.get('storyline')?.invalid && (movieForm.get('storyline')?.dirty || movieForm.get('storyline')?.touched)}" required maxlength="1000"></textarea>
+          <div *ngIf="movieForm.get('storyline')?.invalid && (movieForm.get('storyline')?.dirty || movieForm.get('storyline')?.touched)" class="invalid-feedback">
+            <div *ngIf="movieForm.get('storyline')?.errors?.['required']">Storyline is required.</div>
+            <div *ngIf="movieForm.get('storyline')?.errors?.['maxlength']">Storyline cannot be longer than 1000 characters.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="movieLanguage">Language</label>
+          <input type="text" class="form-control" id="movieLanguage" formControlName="language" [ngClass]="{'is-invalid': movieForm.get('language')?.invalid && (movieForm.get('language')?.dirty || movieForm.get('language')?.touched)}" required maxlength="50">
+          <div *ngIf="movieForm.get('language')?.invalid && (movieForm.get('language')?.dirty || movieForm.get('language')?.touched)" class="invalid-feedback">
+            <div *ngIf="movieForm.get('language')?.errors?.['required']">Language is required.</div>
+            <div *ngIf="movieForm.get('language')?.errors?.['maxlength']">Language cannot be longer than 50 characters.</div>
+          </div>
+        </div>
+        <div class="form-group">
           <label for="movieReleaseDate">Release Date</label>
           <input type="date" class="form-control" id="movieReleaseDate" formControlName="releaseDate" [ngClass]="{'is-invalid': movieForm.get('releaseDate')?.invalid && (movieForm.get('releaseDate')?.dirty || movieForm.get('releaseDate')?.touched)}" required>
           <div *ngIf="movieForm.get('releaseDate')?.invalid && (movieForm.get('releaseDate')?.dirty || movieForm.get('releaseDate')?.touched)" class="invalid-feedback">
@@ -39,48 +81,6 @@
             <div *ngIf="movieForm.get('runningTime')?.errors?.['required']">Runtime is required.</div>
             <div *ngIf="movieForm.get('runningTime')?.errors?.['min']">Runtime must be at least 1 minute.</div>
             <div *ngIf="movieForm.get('runningTime')?.errors?.['max']">Runtime cannot be longer than 600 minutes.</div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="movieCountry">Country</label>
-          <input type="text" class="form-control" id="movieCountry" formControlName="country" [ngClass]="{'is-invalid': movieForm.get('country')?.invalid && (movieForm.get('country')?.dirty || movieForm.get('country')?.touched)}" required maxlength="50">
-          <div *ngIf="movieForm.get('country')?.invalid && (movieForm.get('country')?.dirty || movieForm.get('country')?.touched)" class="invalid-feedback">
-            <div *ngIf="movieForm.get('country')?.errors?.['required']">Country is required.</div>
-            <div *ngIf="movieForm.get('country')?.errors?.['maxlength']">Country cannot be longer than 50 characters.</div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="movieLanguage">Language</label>
-          <input type="text" class="form-control" id="movieLanguage" formControlName="language" [ngClass]="{'is-invalid': movieForm.get('language')?.invalid && (movieForm.get('language')?.dirty || movieForm.get('language')?.touched)}" required maxlength="50">
-          <div *ngIf="movieForm.get('language')?.invalid && (movieForm.get('language')?.dirty || movieForm.get('language')?.touched)" class="invalid-feedback">
-            <div *ngIf="movieForm.get('language')?.errors?.['required']">Language is required.</div>
-            <div *ngIf="movieForm.get('language')?.errors?.['maxlength']">Language cannot be longer than 50 characters.</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="form-group">
-          <label for="moviePosterLink">Poster Link</label>
-          <input type="url" class="form-control" id="moviePosterLink" formControlName="posterLink" [ngClass]="{'is-invalid': movieForm.get('posterLink')?.invalid && (movieForm.get('posterLink')?.dirty || movieForm.get('posterLink')?.touched)}" required>
-          <div *ngIf="movieForm.get('posterLink')?.invalid && (movieForm.get('posterLink')?.dirty || movieForm.get('posterLink')?.touched)" class="invalid-feedback">
-            <div *ngIf="movieForm.get('posterLink')?.errors?.['required']">Poster link is required.</div>
-            <div *ngIf="movieForm.get('posterLink')?.errors?.['pattern']">Please enter a valid URL.</div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="movieSummary">Summary</label>
-          <textarea class="form-control" id="movieSummary" formControlName="summaryText" [ngClass]="{'is-invalid': movieForm.get('summaryText')?.invalid && (movieForm.get('summaryText')?.dirty || movieForm.get('summaryText')?.touched)}" required maxlength="500"></textarea>
-          <div *ngIf="movieForm.get('summaryText')?.invalid && (movieForm.get('summaryText')?.dirty || movieForm.get('summaryText')?.touched)" class="invalid-feedback">
-            <div *ngIf="movieForm.get('summaryText')?.errors?.['required']">Summary is required.</div>
-            <div *ngIf="movieForm.get('summaryText')?.errors?.['maxlength']">Summary cannot be longer than 500 characters.</div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="movieStoryline">Storyline</label>
-          <textarea class="form-control" id="movieStoryline" formControlName="storyline" [ngClass]="{'is-invalid': movieForm.get('storyline')?.invalid && (movieForm.get('storyline')?.dirty || movieForm.get('storyline')?.touched)}" required maxlength="1000"></textarea>
-          <div *ngIf="movieForm.get('storyline')?.invalid && (movieForm.get('storyline')?.dirty || movieForm.get('storyline')?.touched)" class="invalid-feedback">
-            <div *ngIf="movieForm.get('storyline')?.errors?.['required']">Storyline is required.</div>
-            <div *ngIf="movieForm.get('storyline')?.errors?.['maxlength']">Storyline cannot be longer than 1000 characters.</div>
           </div>
         </div>
       </div>
@@ -106,9 +106,9 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="searchPeople">Search and Add People</label>
+          <label for="searchPeople">Cast & Crew</label>
           <ng-multiselect-dropdown
-            [placeholder]="'Search People'"
+            [placeholder]="'Search Person'"
             [data]="people"
             [settings]="peopleDropdownSettings"
             (onFilterChange)="onPeopleFilterChange($event)"
@@ -116,25 +116,26 @@
             (click)="searchFocus()"
             class="people-dropdown single-select">
           </ng-multiselect-dropdown>
-          <div class="mt-2">
-            <ng-multiselect-dropdown
-              [placeholder]="'Select Filmography Type'"
-              [data]="filmographyTypes"
-              [settings]="filmographyTypeDropdownSettings"
-              (onSelect)="onFilmographyTypeSelected($event)"
-              class="single-select">
-            </ng-multiselect-dropdown>
-            <button type="button" class="btn btn-info mt-2" (click)="addFilmography()">
-              <i class="bi bi-plus-lg"></i>
-            </button>
+          <div class="row mt-2">
+            <div class="col">
+              <ng-multiselect-dropdown
+                [placeholder]="'Select Role'"
+                [data]="filmographyTypes"
+                [settings]="filmographyTypeDropdownSettings"
+                (onSelect)="onFilmographyTypeSelected($event)"
+                class="single-select">
+              </ng-multiselect-dropdown>
+            </div>
+            <div class="col-auto">
+              <button type="button" class="btn btn-info" (click)="addFilmography()">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
           </div>
-        </div>
-        <div class="form-group">
-          <label>Filmographies</label>
-          <div class="badge-container mt-2">
+          <div class="badge-container mt-3">
             <span *ngFor="let filmography of editedMovie.filmographies" class="badge badge-secondary mr-1">
               {{ filmography.person?.name }} ({{ filmography.filmographyType?.name }})
-              <span class="badge-remove" (click)="removeFilmography(filmography)">x</span>
+              <span class="badge-remove" (click)="removeFilmography(filmography)">X</span>
             </span>
           </div>
         </div>

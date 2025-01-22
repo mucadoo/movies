@@ -142,8 +142,37 @@
 .badge-remove {
   cursor: pointer;
   color: #660000; /* Red color for remove icon */
+  margin-left: 0.1rem;
 }
 
 .badge-remove:hover {
   color: #800000; /* Darker red on hover */
+}
+
+.medium-textarea {
+  height: 100px;
+}
+
+.big-textarea {
+  height: 150px;
+}
+
+.form-control:focus {
+  border-color: #6c757d;
+  box-shadow: 0 0 0 .25rem rgba(108, 117, 125, 0.25);
+}
+
+/* Style for the date input icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(50%); /* Adjusts the color of the icon */
+}
+
+/* For Firefox */
+input[type="date"]::-moz-focus-inner {
+  color: #6c757d; /* Gray color for the icon */
+}
+
+/* For IE */
+input[type="date"]::-ms-clear {
+  color: #6c757d; /* Gray color for the icon */
 }
