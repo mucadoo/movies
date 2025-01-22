@@ -158,9 +158,11 @@ export class MovieModalComponent implements OnInit {
     }, 0);
   }
 
-  onPeopleFilterChange($event: any) {
-    if ($event && $event.length >= 2) {
-      this.personService.search($event);
+  onPeopleFilterChange($event: any): void {
+    if ($event.length >= 2) {
+      this.personService.getPeople($event).subscribe(data => {
+        this.people = data;
+      });
     } else {
       this.people = [];
     }
