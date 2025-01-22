@@ -1,27 +1,19 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
-import {NgbActiveModal, NgbInputDatepicker} from '@ng-bootstrap/ng-bootstrap';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  AbstractControl,
-  ValidatorFn,
-  ReactiveFormsModule,
-  FormsModule
-} from '@angular/forms';
-import {MovieService} from '../services/movie.service';
-import {GenreService} from '../services/genre.service';
-import {PersonService} from '../services/person.service';
-import {FilmographyTypeService} from '../services/filmography-type.service';
-import {Router} from '@angular/router';
-import {Movie} from '../model/movie.model';
-import {Genre} from '../model/genre.model';
-import {Person} from '../model/person.model';
-import {Filmography} from '../model/filmography.model';
-import {FilmographyType} from '../model/filmography-type.model';
-import {NgClass, NgForOf, NgIf} from '@angular/common';
-import {NgMultiSelectDropDownModule} from 'ng-multiselect-dropdown';
-import {ToastService} from '../services/toast.service';
+import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { NgbActiveModal, NgbInputDatepicker } from '@ng-bootstrap/ng-bootstrap';
+import { FormBuilder, FormGroup, Validators, AbstractControl, ValidatorFn, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { MovieService } from '../services/movie.service';
+import { GenreService } from '../services/genre.service';
+import { PersonService } from '../services/person.service';
+import { FilmographyTypeService } from '../services/filmography-type.service';
+import { Router } from '@angular/router';
+import { Movie } from '../model/movie.model';
+import { Genre } from '../model/genre.model';
+import { Person } from '../model/person.model';
+import { Filmography } from '../model/filmography.model';
+import { FilmographyType } from '../model/filmography-type.model';
+import { NgClass, NgForOf, NgIf } from '@angular/common';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { ToastService } from '../services/toast.service';
 
 function atLeastOneGenreValidator(): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
@@ -45,6 +37,11 @@ function deepCopyAndFormat<T>(object: T): T {
     copy.releaseDate = formatNgbDateStruct(copy.releaseDate);
   }
   return copy;
+}
+
+function convertNgbDateToISO(ngbDate: { year: number, month: number, day: number }): string {
+  const date = new Date(Date.UTC(ngbDate.year, ngbDate.month - 1, ngbDate.day));
+  return date.toISOString();
 }
 
 @Component({
@@ -240,14 +237,20 @@ export class MovieModalComponent implements OnInit {
     this.showValidation = true;
     Object.keys(this.movieForm.controls).forEach(field => {
       const control = this.movieForm.get(field);
-      control?.markAsTouched({onlySelf: true});
+      control?.markAsTouched({ onlySelf: true });
     });
 
     if (this.movieForm.invalid || this.editedMovie.genres.length === 0) {
       return;
     }
 
-    const movieToSave = {...this.editedMovie, ...this.movieForm.value, filmographies: this.editedMovie.filmographies};
+    // Convert the releaseDate to ISO format
+    const movieToSave = {
+      ...this.editedMovie,
+      ...this.movieForm.value,
+      releaseDate: convertNgbDateToISO(this.movieForm.value.releaseDate),
+      filmographies: this.editedMovie.filmographies
+    };
 
     if (this.isEditMode) {
       this.movieService.updateMovie(movieToSave).subscribe(() => {

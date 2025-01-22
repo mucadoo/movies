@@ -30,6 +30,11 @@ function deepCopyAndFormat<T>(object: T): T {
   return copy;
 }
 
+function convertNgbDateToISO(ngbDate: { year: number, month: number, day: number }): string {
+  const date = new Date(Date.UTC(ngbDate.year, ngbDate.month - 1, ngbDate.day));
+  return date.toISOString();
+}
+
 @Component({
   selector: 'app-person-modal',
   templateUrl: './person-modal.component.html',
@@ -185,7 +190,12 @@ export class PersonModalComponent implements OnInit {
       return;
     }
 
-    const personToSave = { ...this.editedPerson, ...this.personForm.value };
+    // Convert the date to ISO format
+    const personToSave = {
+      ...this.editedPerson,
+      ...this.personForm.value,
+      born: convertNgbDateToISO(this.personForm.value.born)
+    };
 
     if (this.isEditMode) {
       this.personService.updatePerson(personToSave).subscribe(() => {
