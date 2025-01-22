@@ -81,10 +81,11 @@
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-.btn-info:hover {
-  background-color: #666; // Slightly darker on hover
-  border-color: #999;
-  color: #f1f1f1;
+.btn-info:hover, .btn-info:active, .btn-info:focus {
+  background-color: #666 !important; // Slightly darker on hover
+  border-color: #999 !important;
+  color: #f1f1f1 !important;
+  box-shadow: unset !important;
 }
 
 // Success Button
@@ -96,10 +97,11 @@
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-.btn-success:hover {
-  background-color: #6B8E23;
-  border-color: #f1f1f1;
-  color: #f1f1f1;
+.btn-success:hover, .btn-success:active, .btn-success:focus {
+  background-color: #6B8E23 !important;
+  border-color: #f1f1f1 !important;
+  color: #f1f1f1 !important;
+  box-shadow: unset !important;
 }
 
 // Danger Button
@@ -111,10 +113,11 @@
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-.btn-danger:hover {
-  background-color: #660000;
-  border-color: #f1f1f1;
-  color: #f1f1f1;
+.btn-danger:hover, .btn-danger:active, .btn-danger:focus {
+  background-color: #660000 !important;
+  border-color: #f1f1f1 !important;
+  color: #f1f1f1 !important;
+  box-shadow: unset !important;
 }
 
 .bi-plus-lg::before {
@@ -242,4 +245,32 @@ ngb-datepicker select option {
 
 ngb-datepicker select option:hover {
   box-shadow: 0 0 10px 100px #d6d6d6 inset !important;
+}
+
+//modal headers
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .btn-close {
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+    color: #000;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-close:hover {
+    opacity: 1;
+  }
+
+  .btn-close:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
 }
