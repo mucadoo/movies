@@ -19,7 +19,7 @@ import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-m
   ]
 })
 export class PersonDetailComponent implements OnInit, OnChanges {
-  @Input() personId: number | null = null;
+  @Input() personId: string | null = null;
   selectedPerson: Person | undefined;
   activeTab: number = 0;
 
