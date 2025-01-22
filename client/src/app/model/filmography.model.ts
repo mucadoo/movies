@@ -1,5 +1,6 @@
 import {Person} from './person.model';
 import {FilmographyType} from './filmography-type.model';
+import {Movie} from './movie.model';
 
 export interface Filmography {
   movieId?: number;
@@ -8,5 +9,6 @@ export interface Filmography {
   createdAt?: string;
   updatedAt?: string;
   person?: Person;
+  movie?: Movie;
   filmographyType?: FilmographyType;
 }

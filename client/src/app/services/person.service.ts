@@ -28,11 +28,8 @@ export class PersonService {
     ).subscribe();
   }
 
-  getPeople(term: string): Observable<Person[]> {
-    if (term.trim() === '') {
-      return of([]);
-    }
-    return this.http.get<Person[]>(`${this.apiUrl}?query=${term}`).pipe(
+  getPeople(searchTerm: string): Observable<Person[]> {
+    return this.http.get<Person[]>(`${this.apiUrl}?query=${searchTerm}`).pipe(
       catchError(() => of([]))
     );
   }
@@ -55,7 +52,7 @@ export class PersonService {
     return this.http.put<Person>(`${this.apiUrl}/${person.id}`, person);
   }
 
-  deletePerson(id: number): Observable<void> {
+  deletePerson(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
