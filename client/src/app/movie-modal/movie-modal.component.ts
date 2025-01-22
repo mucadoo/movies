@@ -26,14 +26,23 @@ import {ToastService} from '../services/toast.service';
 function atLeastOneGenreValidator(): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
     const genres = control.value;
-    return genres && genres.length > 0 ? null : {atLeastOne: true};
+    return genres && genres.length > 0 ? null : { atLeastOne: true };
+  };
+}
+
+function formatNgbDateStruct(dateString: string): { year: number, month: number, day: number } {
+  const date = new Date(dateString);
+  return {
+    year: date.getFullYear(),
+    month: date.getMonth() + 1,
+    day: date.getDate()
   };
 }
 
 function deepCopyAndFormat<T>(object: T): T {
   const copy = JSON.parse(JSON.stringify(object));
   if (copy && copy.releaseDate) {
-    copy.releaseDate = new Date(copy.releaseDate).toISOString().split('T')[0]; // Format date to YYYY-MM-DD
+    copy.releaseDate = formatNgbDateStruct(copy.releaseDate);
   }
   return copy;
 }
@@ -96,9 +105,11 @@ export class MovieModalComponent implements OnInit {
     // Create a deep copy of the movie object for editing
     this.editedMovie = deepCopyAndFormat(this.movie);
 
+    // Load genres and filmography types
     this.loadGenres();
     this.loadFilmographyTypes();
 
+    // Patch the movie form with the edited movie data
     this.movieForm.patchValue(this.editedMovie);
 
     this.people = [];
