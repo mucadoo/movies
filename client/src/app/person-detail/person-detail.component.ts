@@ -5,6 +5,8 @@ import { PersonService } from '../services/person.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 import { DatePipe, NgForOf, NgIf } from '@angular/common';
+import { PersonModalComponent } from '../person-modal/person-modal.component';
+import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
 
 @Component({
   selector: 'app-person-detail',
@@ -17,7 +19,7 @@ import { DatePipe, NgForOf, NgIf } from '@angular/common';
   ]
 })
 export class PersonDetailComponent implements OnInit, OnChanges {
-  @Input() personId: string | null = null;
+  @Input() personId: number | null = null;
   selectedPerson: Person | undefined;
   activeTab: number = 0;
 
@@ -65,5 +67,34 @@ export class PersonDetailComponent implements OnInit, OnChanges {
     return this.selectedPerson.filmographies.filter(
       filmography => filmography.filmographyType?.name === typeName
     );
+  }
+
+  editPerson(editMode: boolean, person: Person = new Person()): void {
+    const modalRef = this.modalService.open(PersonModalComponent, { size: 'xl' });
+    modalRef.componentInstance.isEditMode = editMode;
+    modalRef.componentInstance.person = person;
+
+    modalRef.result.then((result) => {
+      if (result === 'saved') {
+        this.loadPersonDetail();
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
+  }
+
+  deletePerson(person: Person): void {
+    const modalRef = this.modalService.open(ConfirmationModalComponent);
+    modalRef.componentInstance.message = `Are you sure you want to delete ${person.name}?`;
+
+    modalRef.result.then((result) => {
+      if (result === 'confirm') {
+        this.personService.deletePerson(String(person.id)).subscribe(() => {
+          this.router.navigate(['/persons']);
+        });
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
   }
 }

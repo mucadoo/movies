@@ -10,6 +10,14 @@
             <div>
               <h2>{{ selectedPerson.name }}</h2>
             </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-info mr-2" title="Edit Person" (click)="editPerson(true, selectedPerson)">
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+              <button type="button" class="btn btn-info mr-2" title="Delete Person" (click)="deletePerson(selectedPerson)">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            </div>
           </div>
           <div class="person-details">
             <p class="lead">{{ selectedPerson.resume }}</p>
