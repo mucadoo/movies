@@ -162,17 +162,84 @@
   box-shadow: 0 0 0 .25rem rgba(108, 117, 125, 0.25);
 }
 
-/* Style for the date input icon */
-input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(50%); /* Adjusts the color of the icon */
+/* Overwriting styles for gray theme */
+[ngbDatepickerDayView] {
+  background: transparent;
+
+  &:hover:not(.bg-primary),
+  &.active:not(.bg-primary) {
+    background-color: #d6d6d6; /* Darker gray for hover and active */
+  }
+
+  &.outside {
+    opacity: 0.5;
+  }
 }
 
-/* For Firefox */
-input[type="date"]::-moz-focus-inner {
-  color: #6c757d; /* Gray color for the icon */
+.ngb-dp-weekday,
+.ngb-dp-week-number {
+  color: #6c757d !important; /* Dark gray text color */
 }
 
-/* For IE */
-input[type="date"]::-ms-clear {
-  color: #6c757d; /* Gray color for the icon */
+.ngb-dp-weekdays {
+  background-color: #f1f1f1; /* Light gray background */
+}
+
+ngb-datepicker-navigation-select > .form-select::-ms-value {
+  background-color: transparent !important;
+}
+
+ngb-datepicker-navigation .ngb-dp-arrow > button {
+  color: #6c757d !important; /* Dark gray arrow color */
+}
+
+.ngb-dp-navigation-chevron {
+  border-color: #6c757d; /* Dark gray chevron color */
+}
+
+.ngb-dp-month-name {
+  background-color: #f1f1f1; /* Light gray background */
+}
+
+ngb-datepicker {
+  border: 1px solid #ccc; /* Gray border */
+}
+
+ngb-datepicker.disabled .ngb-dp-weekday,
+ngb-datepicker.disabled .ngb-dp-week-number,
+ngb-datepicker.disabled .ngb-dp-month-name {
+  color: #6c757d; /* Muted gray text */
+}
+
+.ngb-dp-header {
+  background-color: #f1f1f1; /* Light gray background */
+}
+
+/* Changing the selected day color */
+.ngb-dp-day .bg-primary {
+  background-color: #6c757d !important; /* Dark gray background for selected day */
+  color: #fff !important; /* White text for selected day */
+}
+
+/* Style the select element */
+ngb-datepicker select {
+  background-color: #f1f1f1 !important; /* Light gray background */
+  color: #333 !important; /* Dark gray text color */
+  border: 1px solid #ccc !important; /* Gray border */
+}
+
+/* Style the select element when focused */
+ngb-datepicker select:focus {
+  border-color: #6c757d !important; /* Dark gray border on focus */
+  box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25) !important; /* Subtle box shadow on focus */
+}
+
+/* Style the options within the select dropdown */
+ngb-datepicker select option {
+  background-color: #ffffff !important; /* White background for options */
+  color: #333 !important; /* Dark gray text color for options */
+}
+
+ngb-datepicker select option:hover {
+  box-shadow: 0 0 10px 100px #d6d6d6 inset !important;
 }
