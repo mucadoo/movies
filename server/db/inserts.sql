@@ -121,8 +121,8 @@ INSERT INTO filmographies (movie_id, person_id, filmography_type_id, created_at,
 ((SELECT id FROM movies WHERE name = 'Lost Highway'), (SELECT id FROM people WHERE name = 'David Lynch'), 2, NOW(), NOW()),
 ((SELECT id FROM movies WHERE name = 'The Straight Story'), (SELECT id FROM people WHERE name = 'David Lynch'), 2, NOW(), NOW()),
 ((SELECT id FROM movies WHERE name = 'Mulholland Drive'), (SELECT id FROM people WHERE name = 'David Lynch'), 2, NOW(), NOW()),
-((SELECT id FROM movies WHERE name = 'Inland Empire'), (SELECT id FROM people WHERE name = 'David Lynch'), 2, NOW(), NOW());
-
+((SELECT id FROM movies WHERE name = 'Inland Empire'), (SELECT id FROM people WHERE name = 'David Lynch'), 2, NOW(), NOW()),
+((SELECT id FROM movies WHERE name = 'Dune'), (SELECT id FROM people WHERE name = 'David Lynch'), 3, NOW(), NOW());
 
 INSERT INTO votes (email, grade, "movie_id", "created_at", "updated_at") VALUES
 ('user1@example.com', 8, (SELECT id FROM movies WHERE name = 'Eraserhead'), NOW(), NOW()),
