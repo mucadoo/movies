@@ -127,7 +127,7 @@
               </ng-multiselect-dropdown>
             </div>
             <div class="col-auto">
-              <button type="button" class="btn btn-info" (click)="addFilmography()">
+              <button type="button" class="btn btn-info" title="Add Cast/Crew" (click)="addFilmography()">
                 <i class="bi bi-plus-lg"></i>
               </button>
             </div>
@@ -135,7 +135,7 @@
           <div class="badge-container mt-3">
             <span *ngFor="let filmography of editedMovie.filmographies" class="badge badge-secondary mr-1">
               {{ filmography.person?.name }} ({{ filmography.filmographyType?.name }})
-              <span class="badge-remove" (click)="removeFilmography(filmography)">X</span>
+              <span class="badge-remove" title="Remove Cast/Crew" (click)="removeFilmography(filmography)">X</span>
             </span>
           </div>
         </div>
