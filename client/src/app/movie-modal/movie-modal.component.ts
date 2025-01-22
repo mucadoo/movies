@@ -1,5 +1,5 @@
 import {Component, ElementRef, Input, OnInit} from '@angular/core';
-import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
+import {NgbActiveModal, NgbInputDatepicker} from '@ng-bootstrap/ng-bootstrap';
 import {
   FormBuilder,
   FormGroup,
@@ -47,7 +47,8 @@ function deepCopyAndFormat<T>(object: T): T {
     NgMultiSelectDropDownModule,
     FormsModule,
     NgIf,
-    NgForOf
+    NgForOf,
+    NgbInputDatepicker
   ],
   styleUrls: ['./movie-modal.component.scss']
 })
