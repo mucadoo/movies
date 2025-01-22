@@ -10,6 +10,7 @@ import { Person } from '../model/person.model';
 export class PersonService {
   private apiUrl = 'http://localhost:3000/api/people';
   private searchTerms = new Subject<string>();
+  private personUpdatedSubject = new Subject<void>();
 
   constructor(private http: HttpClient) {
     this.setupSearch();
@@ -56,5 +57,13 @@ export class PersonService {
 
   deletePerson(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  notifyPersonUpdated(): void {
+    this.personUpdatedSubject.next();
+  }
+
+  get personUpdated$(): Observable<void> {
+    return this.personUpdatedSubject.asObservable();
   }
 }
