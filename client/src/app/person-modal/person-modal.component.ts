@@ -201,13 +201,13 @@ export class PersonModalComponent implements OnInit {
       this.personService.updatePerson(personToSave).subscribe(() => {
         this.personService.notifyPersonUpdated();
         this.activeModal.close('saved');
-        this.router.navigate(['persons', personToSave.id]);
+        this.router.navigate(['people', personToSave.id]);
       });
     } else {
       this.personService.createPerson(personToSave).subscribe(createdPerson => {
         this.personService.notifyPersonUpdated();
         this.activeModal.close('saved');
-        this.router.navigate(['persons', createdPerson.id]);
+        this.router.navigate(['people', createdPerson.id]);
       });
     }
   }

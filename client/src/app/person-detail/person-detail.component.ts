@@ -90,7 +90,7 @@ export class PersonDetailComponent implements OnInit, OnChanges {
     modalRef.result.then((result) => {
       if (result === 'confirm') {
         this.personService.deletePerson(String(person.id)).subscribe(() => {
-          this.router.navigate(['/persons']);
+          this.router.navigate(['/people']);
         });
       }
     }).catch((error) => {

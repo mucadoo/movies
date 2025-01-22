@@ -18,7 +18,7 @@ import { PersonModalComponent } from '../person-modal/person-modal.component';
 })
 export class PersonListComponent implements OnInit {
   searchPerson: string = '';
-  persons: Person[] = [];
+  people: Person[] = [];
   selectedPersonId: string | null = null;
 
   constructor(private personService: PersonService, private router: Router, private modalService: NgbModal) {}
@@ -38,7 +38,7 @@ export class PersonListComponent implements OnInit {
 
   updatePersonList(): void {
     this.personService.getPeople(this.searchPerson).subscribe(data => {
-      this.persons = data;
+      this.people = data;
       this.selectedPersonId = this.getCurrentPersonId();
     });
   }

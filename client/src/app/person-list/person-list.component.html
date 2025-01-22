@@ -13,7 +13,7 @@
     </div>
   </div>
   <div class="list-group" style="max-height: calc(100vh - 210px); overflow-y: auto;">
-    <a class="list-group-item list-group-item-action" *ngFor="let person of persons" (click)="showPerson(person)"
+    <a class="list-group-item list-group-item-action" *ngFor="let person of people" (click)="showPerson(person)"
        [class.selected]="isSelected(person)">
       <div class="media">
         <img class="mr-3 img-thumbnail" [src]="person.posterLink" alt="">
