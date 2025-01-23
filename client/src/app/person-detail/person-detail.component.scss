@@ -84,10 +84,6 @@
     margin-bottom: 0.2rem; // Adjusted margin between cast & crew title and tab title
   }
 
-  .crew-item {
-    margin-bottom: 0.2rem; // Decreased margin between cast & crew items and container bottom
-  }
-
   .rating-info {
     display: flex;
     align-items: center;
@@ -103,4 +99,28 @@
   .rating-info i {
     color: #555; /* Match color with strong elements */
   }
+
+  .filmography-container {
+    white-space: nowrap;
+  }
+
+  .filmography-item {
+    flex: 0 0 auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-color: transparent !important;
+  }
+
+  .filmography-title {
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 500;
+  }
+
 }
