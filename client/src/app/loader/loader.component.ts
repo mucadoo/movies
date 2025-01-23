@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {LoaderService} from '../services/loader.service';
+import { LoaderService } from '../services/loader.service';
 
 @Component({
   selector: 'app-loader',
@@ -14,7 +14,9 @@ export class LoaderComponent {
 
   constructor(private loaderService: LoaderService) {
     this.loaderService.isLoading.subscribe((loading) => {
-      this.loading = loading;
+      setTimeout(() => {
+        this.loading = loading;
+      });
     });
   }
 }
