@@ -47,7 +47,7 @@
         </div>
       </div>
     </div>
-    <div class="well p-3 bg-light" style="padding-bottom: 0 !important; margin-top: 0.5rem;">
+    <div *ngIf="getUniqueFilmographyTypes().length > 0" class="well p-3 bg-light" style="padding-bottom: 0 !important; margin-top: 0.5rem;">
       <h5 class="mt-0 mb-3">Cast & Crew</h5>
       <ul class="nav nav-tabs mb-1" role="tablist">
         <li *ngFor="let type of getUniqueFilmographyTypes(); let i = index" class="nav-item">
