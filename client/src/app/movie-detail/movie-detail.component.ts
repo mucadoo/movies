@@ -95,6 +95,10 @@ export class MovieDetailComponent implements OnInit, OnChanges {
     );
   }
 
+  navigateToPerson(movieId: number | undefined) {
+    this.router.navigate([`/people/${movieId}`]);
+  }
+
   openRatingModal(): void {
     const modalRef = this.modalService.open(RatingModalComponent);
     if (this.selectedMovie) {
