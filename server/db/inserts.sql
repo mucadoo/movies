@@ -1,6 +1,7 @@
 INSERT INTO "genres"("name", "updated_at", "created_at") VALUES
 ('Action', current_timestamp, current_timestamp),
 ('Adventure', current_timestamp, current_timestamp),
+('Biography', current_timestamp, current_timestamp),
 ('Crime', current_timestamp, current_timestamp),
 ('Drama', current_timestamp, current_timestamp),
 ('Fantasy', current_timestamp, current_timestamp),
@@ -16,7 +17,7 @@ INSERT INTO "genres"("name", "updated_at", "created_at") VALUES
 ('Romance', current_timestamp, current_timestamp),
 ('Saga', current_timestamp, current_timestamp),
 ('Satire', current_timestamp, current_timestamp),
-('Science fiction', current_timestamp, current_timestamp),
+('Science Fiction', current_timestamp, current_timestamp),
 ('Slice of Life', current_timestamp, current_timestamp),
 ('Speculative', current_timestamp, current_timestamp),
 ('Surrealism', current_timestamp, current_timestamp),
