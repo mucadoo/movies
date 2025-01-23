@@ -83,6 +83,10 @@ export class PersonDetailComponent implements OnInit, OnChanges {
     });
   }
 
+  navigateToMovie(movieId: number | undefined) {
+    this.router.navigate([`/movies/${movieId}`]);
+  }
+
   deletePerson(person: Person): void {
     const modalRef = this.modalService.open(ConfirmationModalComponent);
     modalRef.componentInstance.message = `Are you sure you want to delete ${person.name}?`;
@@ -97,4 +101,5 @@ export class PersonDetailComponent implements OnInit, OnChanges {
       console.log(error);
     });
   }
+
 }

@@ -38,7 +38,9 @@
       <div class="tab-content">
         <div *ngFor="let type of getUniqueFilmographyTypes(); let i = index" class="tab-pane fade" [class.show]="activeTab === i" [class.active]="activeTab === i" role="tabpanel">
           <div class="d-flex flex-row flex-nowrap overflow-auto filmography-container">
-            <div class="text-center mr-3 mb-2 p-2 border filmography-item" *ngFor="let filmography of getFilmographiesByType(type)">
+            <div class="text-center mr-3 mb-2 p-2 border filmography-item"
+                 *ngFor="let filmography of getFilmographiesByType(type)"
+                 (click)="navigateToMovie(filmography.movie?.id)">
               <img [src]="filmography.movie?.posterLink" alt="" class="img-thumbnail mb-1">
               <div class="filmography-title">{{ filmography.movie?.name }}</div>
             </div>
