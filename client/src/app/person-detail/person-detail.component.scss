@@ -39,17 +39,18 @@
 
   .nav-tabs {
     border-bottom: 1px solid #ddd;
-    margin-bottom: 0.5rem; // Decreased margin between tabs and container
+    margin-bottom: 0.5rem;
   }
 
   .nav-tabs .nav-link {
-    color: #555; // Dark gray color for tab links
-    cursor: pointer; // Add cursor pointer on hover
+    color: #555;
+    cursor: pointer;
   }
 
   .nav-tabs .nav-link.active {
     background-color: #e9ecef;
     border-color: #dee2e6 #dee2e6 #fff;
+    font-weight: 600;
   }
 
   .tab-content .tab-pane {
